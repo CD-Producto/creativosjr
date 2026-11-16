@@ -34,9 +34,44 @@ function isBusy () {
     return window.scratchJrPage === 'editor' && !!editor && editor.onHold;
 }
 
+// Al recargar por un cambio de tamano no se muestra el telon gris de "cargando":
+// el editor reaparece directamente, con menos parpadeo.
+const QUIET_KEY = 'scratchjr-web.quietReload';
+
+function quietStart () {
+    let quiet = false;
+    try {
+        quiet = window.sessionStorage.getItem(QUIET_KEY) === '1';
+        window.sessionStorage.removeItem(QUIET_KEY);
+    } catch (e) {
+        return;
+    }
+    if (!quiet || window.scratchJrPage !== 'editor') {
+        return;
+    }
+    const style = document.createElement('style');
+    style.textContent = '#backdrop, #modaldialog {opacity: 0 !important;}';
+    document.head.appendChild(style);
+    // El telon vuelve a la normalidad cuando el proyecto termino de cargar
+    // (el nucleo lo oculta), para que sirva en los demas dialogos.
+    let attempts = 100;
+    const timer = setInterval(() => {
+        const backdrop = document.getElementById('backdrop');
+        if ((backdrop && backdrop.style.display === 'none') || --attempts <= 0) {
+            clearInterval(timer);
+            style.remove();
+        }
+    }, 200);
+}
+
 function reload () {
     reloading = true;
     const page = window.scratchJrPage;
+    try {
+        window.sessionStorage.setItem(QUIET_KEY, '1');
+    } catch (e) {
+        // sin almacenamiento de sesion: se recarga con el telon normal
+    }
     if (page === 'index') {
         // "back" evita repetir la animacion de bienvenida
         window.location.href = 'index.html?back=yes';
@@ -71,6 +106,7 @@ function check () {
 }
 
 if (window.top === window && PAGES.indexOf(window.scratchJrPage) > -1) {
+    quietStart();
     window.addEventListener('resize', () => {
         clearTimeout(timer);
         timer = setTimeout(check, SETTLE_MS);

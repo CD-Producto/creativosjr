@@ -6,6 +6,7 @@
     display: none;
     width: ${css_vw(100)};
     height: ${css_vh(100)};
+    min-height: 100%; /* cubre la ventana aunque sea mas alta que la interfaz */
     -moz-user-select: -moz-none;
     -khtml-user-select: none;
     -webkit-user-select: none;

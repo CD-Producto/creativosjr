@@ -76,3 +76,81 @@ test('no se recarga mientras el nino escribe', async () => {
         await page.close();
     }
 });
+
+// Rectangulo que ocupa un elemento en la ventana.
+const box = (page, selector) => page.evaluate((s) => {
+    const b = document.querySelector(s).getBoundingClientRect();
+    return {left: b.left, top: b.top, right: b.right, bottom: b.bottom};
+}, selector);
+
+test('en una ventana angosta todo se encoge junto: nada se superpone ni se sale', async () => {
+    const page = await newPage();
+    try {
+        await openLobby(page);
+        await createProject(page);
+        await dragBlockToScripts(page, 0);
+
+        const reloaded = page.waitForEvent('load');
+        await page.setViewportSize({width: 620, height: 700});
+        await reloaded;
+        await waitForEditor(page);
+
+        // Mas angosta que 4:3: la escala la marca el ancho, no el alto
+        assert.equal(await scale(page), 620 / 1024);
+        assert.equal(await page.evaluate(() => window.ScratchJr.getBlocks().length), 1);
+
+        const stage = await box(page, '#stage');
+        const sprites = await box(page, '#library');
+        const pages = await box(page, '#pages');
+        assert.ok(sprites.right <= stage.left, 'la lista de personajes no tapa el escenario');
+        assert.ok(pages.left >= stage.right, 'la lista de paginas no tapa el escenario');
+        assert.ok(pages.right <= 620, 'la lista de paginas cabe en la ventana');
+
+        // Los bloques siguen dentro de su barra, en una sola fila
+        const palette = await box(page, '#palette');
+        const blocks = await page.evaluate(() => Array.from(document.querySelectorAll('#palette > div'), (el) => {
+            const b = el.getBoundingClientRect();
+            return {left: b.left, top: b.top, right: b.right, bottom: b.bottom};
+        }));
+        assert.ok(blocks.length >= 8);
+        for (const b of blocks) {
+            assert.ok(b.left >= palette.left && b.right <= palette.right &&
+                b.top >= palette.top - 1 && b.bottom <= palette.bottom + 1, 'cada bloque queda dentro de la barra');
+        }
+
+        // La miniatura del personaje cabe en su casilla (antes media siempre 64px)
+        const thumb = await box(page, '.spritethumb');
+        const picture = await box(page, '.spritethumb .thumbcanvas');
+        assert.ok(picture.bottom <= thumb.bottom + 1, 'la miniatura no se sale de su casilla');
+
+        // Sin barras de desplazamiento en la pagina
+        const overflow = await page.evaluate(() => ({
+            x: document.documentElement.scrollWidth - window.innerWidth,
+            y: document.documentElement.scrollHeight - window.innerHeight
+        }));
+        assert.deepEqual(overflow, {x: 0, y: 0});
+
+        // El telon de carga, oculto durante la recarga, vuelve a estar disponible
+        await page.waitForFunction(() => getComputedStyle(document.getElementById('modaldialog')).opacity !== '0' ||
+            document.getElementById('modaldialog').style.display === 'none');
+        await page.waitForTimeout(400);
+        assert.equal(await page.evaluate(() => Array.from(document.querySelectorAll('style'))
+            .some((s) => s.textContent.includes('#backdrop, #modaldialog'))), false);
+        assert.deepEqual(page.errors, []);
+    } finally {
+        await page.close();
+    }
+});
+
+test('la pantalla de inicio no recorta sus botones en una ventana angosta', async () => {
+    const page = await newPage({viewport: {width: 480, height: 800}});
+    try {
+        await page.goto('/index.html');
+        await page.waitForSelector('#startcode.show');
+        const size = await page.evaluate(() => getComputedStyle(document.getElementById('startcode')).backgroundSize);
+        assert.equal(size, 'contain');
+        assert.deepEqual(page.errors, []);
+    } finally {
+        await page.close();
+    }
+});

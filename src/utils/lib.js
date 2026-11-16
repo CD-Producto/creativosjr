@@ -5,7 +5,11 @@ export const isTablet = ('ontouchstart' in document.documentElement);
 export const DEGTOR = Math.PI / 180;
 export const WINDOW_INNER_HEIGHT = window.innerHeight;
 export const WINDOW_INNER_WIDTH = window.innerWidth;
-export const scaleMultiplier = WINDOW_INNER_HEIGHT / 768.0;
+// La interfaz esta disenada para una pantalla de 1024x768 y se escala segun el
+// alto. Si la ventana es mas angosta que esa proporcion, se escala segun el
+// ancho para que los paneles no se superpongan ni se salgan los bloques.
+export const LAYOUT_HEIGHT = Math.min(WINDOW_INNER_HEIGHT, WINDOW_INNER_WIDTH * 768.0 / 1024.0);
+export const scaleMultiplier = LAYOUT_HEIGHT / 768.0;
 export const fullscreenScaleMultiplier = 136;
 
 /* eslint-disable no-console */
@@ -656,7 +660,7 @@ export function colorToRGBA (color, opacity) {
  * turning them into pixel values.
  */
 export function css_vh (y) {
-    return (y * WINDOW_INNER_HEIGHT / 100.0) + 'px';
+    return (y * LAYOUT_HEIGHT / 100.0) + 'px';
 }
 
 export function css_vw (x) {

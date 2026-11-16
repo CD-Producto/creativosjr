@@ -136,8 +136,8 @@ div.frame {
     height: 22%;
     background: url('../assets/start/helpOn.svg');
     background-repeat: no-repeat;
-    background-size: auto 100%;
-    background-position-x: center;
+    background-size: contain;
+    background-position: center;
     -webkit-tap-highlight-color: transparent;
     z-index: 1000;
 }
@@ -145,8 +145,8 @@ div.frame {
 .gettings:active {
     background: url('../assets/start/helpOff.svg');
     background-repeat: no-repeat;
-    background-size: auto 100%;
-    background-position-x: center;
+    background-size: contain;
+    background-position: center;
 }
 
 .gettings.hide {display: none;}
@@ -178,8 +178,8 @@ div.frame {
     height: 22%;
     background: url('../assets/start/houseOn.svg');
     background-repeat: no-repeat;
-    background-size: auto 100%;
-    background-position-x: center;
+    background-size: contain;
+    background-position: center;
     -webkit-tap-highlight-color: transparent;
     z-index: 1000;
 }
@@ -190,8 +190,8 @@ div.frame {
 .startcode:active {
     background: url('../assets/start/houseOff.svg');
     background-repeat: no-repeat;
-    background-size: auto 100%;
-    background-position-x: center;
+    background-size: contain;
+    background-position: center;
 }
 
 .rays.hide, .catface.hide, .jrlogo.hide, .frame.hide {display: none;}
