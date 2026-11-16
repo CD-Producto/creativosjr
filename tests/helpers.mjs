@@ -44,6 +44,11 @@ export async function newPage (options = {}) {
     const page = await context.newPage();
     page.errors = [];
     page.on('pageerror', (error) => page.errors.push(error.message));
+    page.on('response', (response) => {
+        if (response.status() >= 400) {
+            page.errors.push(response.status() + ' ' + response.url());
+        }
+    });
     page.close = () => context.close();
     return page;
 }
@@ -79,6 +84,8 @@ export async function waitForEditor (page) {
         const sprite = window.ScratchJr && window.ScratchJr.getSprite && window.ScratchJr.getSprite();
         return !!(sprite && sprite.div && sprite.div.style.visibility !== 'hidden');
     });
+    // Al terminar de cargar, el nucleo vuelve a dibujar la paleta 100 ms despues
+    await page.waitForTimeout(400);
 }
 
 // Arrastra con el mouse el bloque numero `index` de la paleta al area de programacion.
