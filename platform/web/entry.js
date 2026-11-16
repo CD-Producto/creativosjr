@@ -4,6 +4,7 @@
 // (el puente que en iOS provee la app nativa). Aqui instalamos una version
 // hecha con APIs del navegador y luego arrancamos el nucleo sin modificarlo.
 import './tablet.js';
+import './resize.js';
 import {css_vh, css_vw, scaleMultiplier} from '../../src/utils/lib.js';
 import '../../src/entry/app.js';
 
