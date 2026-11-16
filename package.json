@@ -8,7 +8,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs --watch --serve",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "test": "node scripts/build.mjs && node --test --test-concurrency=1 \"tests/*.test.mjs\""
   },
   "dependencies": {
     "blueimp-md5": "^2.19.0",
@@ -20,6 +21,7 @@
   },
   "devDependencies": {
     "esbuild": "^0.21.5",
+    "playwright-core": "^1.65.1",
     "sharp": "^0.33.5"
   }
 }
