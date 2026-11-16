@@ -11,6 +11,7 @@ npm install
 npm run build     # genera dist/
 npm run serve     # sirve dist/ en http://localhost:8080
 npm run dev       # recompila al guardar y sirve en http://localhost:8080
+npm test          # compila y ejecuta las pruebas automáticas
 ```
 
 `dist/` es un sitio estático: se puede subir tal cual a cualquier hosting.
@@ -23,6 +24,7 @@ npm run dev       # recompila al guardar y sirve en http://localhost:8080
 | `static/` | Páginas HTML, estilos, imágenes, sonidos, traducciones y biblioteca de personajes y fondos (`svglibrary/` + `media.json`). |
 | `platform/web/` | Capa propia que reemplaza a la app nativa con APIs del navegador. |
 | `scripts/` | Compilación (`build.mjs`) y servidor local (`serve.mjs`). |
+| `tests/` | Pruebas automáticas que recorren la app en un navegador real. |
 
 ### Cómo funciona la capa web
 
@@ -35,9 +37,20 @@ mismo objeto y responde con tecnología web:
 - `audio.js` y `record.js`: sonidos y grabación con micrófono (WAV).
 - `camera.js`: cámara del editor de dibujo.
 - `share.js`: exportar e importar proyectos `.sjr` (formato de las apps oficiales).
+- `ui.js`: botones para abrir y guardar proyectos como archivo.
+- `resize.js`: guarda y recarga cuando cambia el tamaño de la ventana.
 
 Los proyectos viven en el navegador de cada equipo. Si se borran los datos
 del sitio, se pierden: por eso existe exportar/importar.
+
+## Pruebas
+
+`npm test` abre la app en el Edge instalado (o Chrome, con
+`BROWSER_CHANNEL=chrome`) y comprueba: crear, programar, ejecutar, guardar y
+reabrir un proyecto; cambio de tamaño de ventana; guardar y abrir archivos
+`.sjr`; grabación con micrófono y foto con cámara (dispositivos simulados); y
+el mismo flujo en modo táctil. Para ver el navegador mientras corre:
+`HEADED=1 npm test`.
 
 ## Origen del código
 
@@ -47,7 +60,8 @@ del sitio, se pierden: por eso existe exportar/importar.
 - La capa web es propia; se consultó como referencia
   https://github.com/jfo8000/ScratchJr-Desktop.
 
-Para comparar con el original: `git diff --no-index ../upstream/scratchjr/src src`.
+El primer commit del repositorio es ese código sin modificar. Para ver todo lo
+que cambiamos en el núcleo: `git diff 2eccadd -- src static`.
 
 ## Licencia y marcas
 
