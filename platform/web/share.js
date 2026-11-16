@@ -165,6 +165,9 @@ export async function importProject (file) {
     }
 
     if (window.Lobby && window.Lobby.refresh) {
+        // El lobby ignora los refrescos durante el segundo posterior a dibujarse
+        // (proteccion contra dobles toques); aqui el refresco si es necesario.
+        window.Lobby.busy = false;
         window.Lobby.refresh();
     }
 }

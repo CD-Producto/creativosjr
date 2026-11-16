@@ -5,6 +5,7 @@
 // hecha con APIs del navegador y luego arrancamos el nucleo sin modificarlo.
 import './tablet.js';
 import './resize.js';
+import './ui.js';
 import {css_vh, css_vw, scaleMultiplier} from '../../src/utils/lib.js';
 import '../../src/entry/app.js';
 
