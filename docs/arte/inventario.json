@@ -1,0 +1,1019 @@
+{
+  "descripcion": "Lista de personajes y fondos a dibujar. \"origen: scratchjr\" = idea tomada de la biblioteca original (solo el concepto, no el dibujo); \"nuevo\" = idea agregada. \"variantes\" = cuántas versiones distintas hacer (ej. 4 niñas diferentes).",
+  "personajes": [
+    {
+      "categoria": "Mascota",
+      "id": "mascota",
+      "elementos": [
+        {
+          "titulo": "Mascota de la marca",
+          "archivo": "p-mascota-mascota-de-la-marca",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Animales",
+      "id": "animales",
+      "elementos": [
+        {
+          "titulo": "Perro",
+          "archivo": "p-animales-perro",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Gato",
+          "archivo": "p-animales-gato",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Conejo",
+          "archivo": "p-animales-conejo",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Gallina",
+          "archivo": "p-animales-gallina",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Cerdo",
+          "archivo": "p-animales-cerdo",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Caballo",
+          "archivo": "p-animales-caballo",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Vaca",
+          "archivo": "p-animales-vaca",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Cebra",
+          "archivo": "p-animales-cebra",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Mono",
+          "archivo": "p-animales-mono",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Elefante",
+          "archivo": "p-animales-elefante",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Jirafa",
+          "archivo": "p-animales-jirafa",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "León",
+          "archivo": "p-animales-leon",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Camello",
+          "archivo": "p-animales-camello",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Oso polar",
+          "archivo": "p-animales-oso-polar",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Pingüino",
+          "archivo": "p-animales-pinguino",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Pájaro",
+          "archivo": "p-animales-pajaro",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Pato",
+          "archivo": "p-animales-pato",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Murciélago",
+          "archivo": "p-animales-murcielago",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Mariposa",
+          "archivo": "p-animales-mariposa",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Mosca",
+          "archivo": "p-animales-mosca",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Serpiente",
+          "archivo": "p-animales-serpiente",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Lagartija",
+          "archivo": "p-animales-lagartija",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Rana",
+          "archivo": "p-animales-rana",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Tortuga",
+          "archivo": "p-animales-tortuga",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Dinosaurio",
+          "archivo": "p-animales-dinosaurio",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Animales del mar",
+      "id": "animales-del-mar",
+      "elementos": [
+        {
+          "titulo": "Pez",
+          "archivo": "p-animales-del-mar-pez",
+          "variantes": 2,
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Ballena",
+          "archivo": "p-animales-del-mar-ballena",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Cangrejo",
+          "archivo": "p-animales-del-mar-cangrejo",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Caballito de mar",
+          "archivo": "p-animales-del-mar-caballito-de-mar",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Estrella de mar",
+          "archivo": "p-animales-del-mar-estrella-de-mar",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Pulpo",
+          "archivo": "p-animales-del-mar-pulpo",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Tiburón",
+          "archivo": "p-animales-del-mar-tiburon",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Personas",
+      "id": "personas",
+      "elementos": [
+        {
+          "titulo": "Niña",
+          "archivo": "p-personas-nina",
+          "variantes": 4,
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Niño",
+          "archivo": "p-personas-nino",
+          "variantes": 4,
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Chica adolescente",
+          "archivo": "p-personas-chica-adolescente",
+          "variantes": 4,
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Chico adolescente",
+          "archivo": "p-personas-chico-adolescente",
+          "variantes": 4,
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Bebé",
+          "archivo": "p-personas-bebe",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Mamá",
+          "archivo": "p-personas-mama",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Papá",
+          "archivo": "p-personas-papa",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Abuela",
+          "archivo": "p-personas-abuela",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Abuelo",
+          "archivo": "p-personas-abuelo",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Granjera",
+          "archivo": "p-personas-granjera",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Granjero",
+          "archivo": "p-personas-granjero",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Niña con ropa de nieve",
+          "archivo": "p-personas-nina-con-ropa-de-nieve",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Maestra",
+          "archivo": "p-personas-maestra",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Doctor",
+          "archivo": "p-personas-doctor",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Bombero",
+          "archivo": "p-personas-bombero",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Chef",
+          "archivo": "p-personas-chef",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Fantasía",
+      "id": "fantasia",
+      "elementos": [
+        {
+          "titulo": "Dragón",
+          "archivo": "p-fantasia-dragon",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Hada",
+          "archivo": "p-fantasia-hada",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Mago",
+          "archivo": "p-fantasia-mago",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Robot",
+          "archivo": "p-fantasia-robot",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Unicornio",
+          "archivo": "p-fantasia-unicornio",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Monstruo amigable",
+          "archivo": "p-fantasia-monstruo-amigable",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Fantasma amigable",
+          "archivo": "p-fantasia-fantasma-amigable",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Sirena",
+          "archivo": "p-fantasia-sirena",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Pirata",
+          "archivo": "p-fantasia-pirata",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Caballero",
+          "archivo": "p-fantasia-caballero",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Princesa",
+          "archivo": "p-fantasia-princesa",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Espacio",
+      "id": "espacio",
+      "elementos": [
+        {
+          "titulo": "Astronauta",
+          "archivo": "p-espacio-astronauta",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Cohete",
+          "archivo": "p-espacio-cohete",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Sol",
+          "archivo": "p-espacio-sol",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Luna llena",
+          "archivo": "p-espacio-luna-llena",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Luna creciente",
+          "archivo": "p-espacio-luna-creciente",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Tierra",
+          "archivo": "p-espacio-tierra",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Planeta",
+          "archivo": "p-espacio-planeta",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Estrella",
+          "archivo": "p-espacio-estrella",
+          "variantes": 3,
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Estrella fugaz",
+          "archivo": "p-espacio-estrella-fugaz",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Extraterrestre",
+          "archivo": "p-espacio-extraterrestre",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Platillo volador",
+          "archivo": "p-espacio-platillo-volador",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Deportes",
+      "id": "deportes",
+      "elementos": [
+        {
+          "titulo": "Ciclista",
+          "archivo": "p-deportes-ciclista",
+          "variantes": 2,
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Remero",
+          "archivo": "p-deportes-remero",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Buzo",
+          "archivo": "p-deportes-buzo",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Pelota",
+          "archivo": "p-deportes-pelota",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Pelota de básquet",
+          "archivo": "p-deportes-pelota-de-basquet",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Pelota de fútbol",
+          "archivo": "p-deportes-pelota-de-futbol",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Arco de fútbol",
+          "archivo": "p-deportes-arco-de-futbol",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Aro de básquet",
+          "archivo": "p-deportes-aro-de-basquet",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Patineta",
+          "archivo": "p-deportes-patineta",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Comida",
+      "id": "comida",
+      "elementos": [
+        {
+          "titulo": "Manzana",
+          "archivo": "p-comida-manzana",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Durazno",
+          "archivo": "p-comida-durazno",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Torta de cumpleaños",
+          "archivo": "p-comida-torta-de-cumpleanos",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Banana",
+          "archivo": "p-comida-banana",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Sandía",
+          "archivo": "p-comida-sandia",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Zanahoria",
+          "archivo": "p-comida-zanahoria",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Pizza",
+          "archivo": "p-comida-pizza",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Helado",
+          "archivo": "p-comida-helado",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Galleta",
+          "archivo": "p-comida-galleta",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Hamburguesa",
+          "archivo": "p-comida-hamburguesa",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Vehículos",
+      "id": "vehiculos",
+      "elementos": [
+        {
+          "titulo": "Auto con conductor",
+          "archivo": "p-vehiculos-auto-con-conductor",
+          "variantes": 2,
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Autobús",
+          "archivo": "p-vehiculos-autobus",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Avión con piloto",
+          "archivo": "p-vehiculos-avion-con-piloto",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Velero",
+          "archivo": "p-vehiculos-velero",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Bote de remos",
+          "archivo": "p-vehiculos-bote-de-remos",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Tren",
+          "archivo": "p-vehiculos-tren",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Helicóptero",
+          "archivo": "p-vehiculos-helicoptero",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Camión de bomberos",
+          "archivo": "p-vehiculos-camion-de-bomberos",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Globo aerostático",
+          "archivo": "p-vehiculos-globo-aerostatico",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Naturaleza y clima",
+      "id": "naturaleza-y-clima",
+      "elementos": [
+        {
+          "titulo": "Árbol",
+          "archivo": "p-naturaleza-y-clima-arbol",
+          "variantes": 4,
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Planta",
+          "archivo": "p-naturaleza-y-clima-planta",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Pasto alto",
+          "archivo": "p-naturaleza-y-clima-pasto-alto",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Cactus",
+          "archivo": "p-naturaleza-y-clima-cactus",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Narcisos",
+          "archivo": "p-naturaleza-y-clima-narcisos",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Margarita",
+          "archivo": "p-naturaleza-y-clima-margarita",
+          "variantes": 3,
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Tulipán",
+          "archivo": "p-naturaleza-y-clima-tulipan",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Ramo de flores",
+          "archivo": "p-naturaleza-y-clima-ramo-de-flores",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Hongo",
+          "archivo": "p-naturaleza-y-clima-hongo",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Nube",
+          "archivo": "p-naturaleza-y-clima-nube",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Nube de tormenta",
+          "archivo": "p-naturaleza-y-clima-nube-de-tormenta",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Tornado",
+          "archivo": "p-naturaleza-y-clima-tornado",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Arcoíris",
+          "archivo": "p-naturaleza-y-clima-arcoiris",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Roca",
+          "archivo": "p-naturaleza-y-clima-roca",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Edificios",
+      "id": "edificios",
+      "elementos": [
+        {
+          "titulo": "Casa",
+          "archivo": "p-edificios-casa",
+          "variantes": 4,
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Edificio de departamentos",
+          "archivo": "p-edificios-edificio-de-departamentos",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Escuela",
+          "archivo": "p-edificios-escuela",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Tienda",
+          "archivo": "p-edificios-tienda",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Granero",
+          "archivo": "p-edificios-granero",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Fuerte",
+          "archivo": "p-edificios-fuerte",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Castillo",
+          "archivo": "p-edificios-castillo",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Iglú",
+          "archivo": "p-edificios-iglu",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Cerca",
+          "archivo": "p-edificios-cerca",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Buzón",
+          "archivo": "p-edificios-buzon",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Hospital",
+          "archivo": "p-edificios-hospital",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Objetos",
+      "id": "objetos",
+      "elementos": [
+        {
+          "titulo": "Cama",
+          "archivo": "p-objetos-cama",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Mesa de luz",
+          "archivo": "p-objetos-mesa-de-luz",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Banquito",
+          "archivo": "p-objetos-banquito",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Mesa",
+          "archivo": "p-objetos-mesa",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Silla",
+          "archivo": "p-objetos-silla",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Lámpara",
+          "archivo": "p-objetos-lampara",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Regalo",
+          "archivo": "p-objetos-regalo",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Mochila",
+          "archivo": "p-objetos-mochila",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Libro",
+          "archivo": "p-objetos-libro",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Cofre del tesoro",
+          "archivo": "p-objetos-cofre-del-tesoro",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Llave",
+          "archivo": "p-objetos-llave",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Globo",
+          "archivo": "p-objetos-globo",
+          "origen": "nuevo"
+        }
+      ]
+    }
+  ],
+  "fondos": [
+    {
+      "categoria": "Ciudad y campo",
+      "id": "ciudad-y-campo",
+      "elementos": [
+        {
+          "titulo": "Granja",
+          "archivo": "f-ciudad-y-campo-granja",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Parque",
+          "archivo": "f-ciudad-y-campo-parque",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Barrio",
+          "archivo": "f-ciudad-y-campo-barrio",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Ciudad",
+          "archivo": "f-ciudad-y-campo-ciudad",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Plaza de juegos",
+          "archivo": "f-ciudad-y-campo-plaza-de-juegos",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Calle con semáforo",
+          "archivo": "f-ciudad-y-campo-calle-con-semaforo",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Interiores",
+      "id": "interiores",
+      "elementos": [
+        {
+          "titulo": "Aula",
+          "archivo": "f-interiores-aula",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Biblioteca",
+          "archivo": "f-interiores-biblioteca",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Teatro",
+          "archivo": "f-interiores-teatro",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Gimnasio",
+          "archivo": "f-interiores-gimnasio",
+          "variantes": 2,
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Dormitorio",
+          "archivo": "f-interiores-dormitorio",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Habitación vacía",
+          "archivo": "f-interiores-habitacion-vacia",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Cocina",
+          "archivo": "f-interiores-cocina",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Living",
+          "archivo": "f-interiores-living",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Estaciones",
+      "id": "estaciones",
+      "elementos": [
+        {
+          "titulo": "Primavera",
+          "archivo": "f-estaciones-primavera",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Verano",
+          "archivo": "f-estaciones-verano",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Otoño",
+          "archivo": "f-estaciones-otono",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Invierno",
+          "archivo": "f-estaciones-invierno",
+          "origen": "scratchjr"
+        }
+      ]
+    },
+    {
+      "categoria": "Agua",
+      "id": "agua",
+      "elementos": [
+        {
+          "titulo": "Río",
+          "archivo": "f-agua-rio",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Lago",
+          "archivo": "f-agua-lago",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Playa de día",
+          "archivo": "f-agua-playa-de-dia",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Playa al atardecer",
+          "archivo": "f-agua-playa-al-atardecer",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Playa de noche",
+          "archivo": "f-agua-playa-de-noche",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Fondo del mar",
+          "archivo": "f-agua-fondo-del-mar",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Barco pirata",
+          "archivo": "f-agua-barco-pirata",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Paisajes del mundo",
+      "id": "paisajes-del-mundo",
+      "elementos": [
+        {
+          "titulo": "Bosque",
+          "archivo": "f-paisajes-del-mundo-bosque",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Selva",
+          "archivo": "f-paisajes-del-mundo-selva",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Sabana",
+          "archivo": "f-paisajes-del-mundo-sabana",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Desierto",
+          "archivo": "f-paisajes-del-mundo-desierto",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Ártico",
+          "archivo": "f-paisajes-del-mundo-artico",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Montañas",
+          "archivo": "f-paisajes-del-mundo-montanas",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Fantasía",
+      "id": "fantasia",
+      "elementos": [
+        {
+          "titulo": "Castillo encantado",
+          "archivo": "f-fantasia-castillo-encantado",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Bosque mágico",
+          "archivo": "f-fantasia-bosque-magico",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Cueva del dragón",
+          "archivo": "f-fantasia-cueva-del-dragon",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Espacio",
+      "id": "espacio",
+      "elementos": [
+        {
+          "titulo": "Espacio",
+          "archivo": "f-espacio-espacio",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Superficie de la Luna",
+          "archivo": "f-espacio-superficie-de-la-luna",
+          "origen": "scratchjr"
+        },
+        {
+          "titulo": "Planeta extraño",
+          "archivo": "f-espacio-planeta-extrano",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Nave por dentro",
+          "archivo": "f-espacio-nave-por-dentro",
+          "origen": "nuevo"
+        }
+      ]
+    },
+    {
+      "categoria": "Deportes",
+      "id": "deportes",
+      "elementos": [
+        {
+          "titulo": "Cancha de fútbol",
+          "archivo": "f-deportes-cancha-de-futbol",
+          "origen": "nuevo"
+        },
+        {
+          "titulo": "Cancha de básquet",
+          "archivo": "f-deportes-cancha-de-basquet",
+          "origen": "nuevo"
+        }
+      ]
+    }
+  ]
+}
