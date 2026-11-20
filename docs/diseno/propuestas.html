@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CreativosJr - propuestas visuales</title>
+<!-- Maquetas estaticas para elegir el estilo antes de programarlo.
+     Uso: propuestas.html?v=a|b|c&p=lobby|editor -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --celeste: #09BAED; --azul: #006BA2; --aqua: #0089AA; --naranja: #FE9405; --amarillo: #FFEF55;
+    --tinta: #1E3A4F; --gris: #8A9BA8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 800px; overflow: hidden; }
+body { font-family: Montserrat, sans-serif; color: var(--tinta); background: var(--bg); }
+svg.i { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Variante A: Limpio ---------- */
+.a { --bg: #F3F9FC; --bar: #fff; --barInk: var(--tinta); --panel: #fff; --panel2: #fff; --code: #fff;
+     --radius: 20px; --border: 0; --shadow: 0 4px 18px rgba(0, 107, 162, .10);
+     --btn: #EAF7FD; --btnInk: var(--azul); --palette: var(--celeste); --stageBorder: 0; }
+/* ---------- Variante B: Pegatina ---------- */
+.b { --bg: #DDF4FC; --bar: #fff; --barInk: var(--tinta); --panel: #fff; --panel2: #fff; --code: #fff;
+     --radius: 18px; --border: 3px solid var(--tinta); --shadow: 4px 5px 0 var(--tinta);
+     --btn: #fff; --btnInk: var(--tinta); --palette: var(--celeste); --stageBorder: 3px solid var(--tinta); }
+/* ---------- Variante C: Paneles de color ---------- */
+.c { --bg: #fff; --bar: var(--azul); --barInk: #fff; --panel: #E1F5FC; --panel2: #E1F5FC; --code: #FFF4E3;
+     --radius: 24px; --border: 0; --shadow: none;
+     --btn: rgba(255,255,255,.16); --btnInk: #fff; --palette: #fff; --stageBorder: 6px solid var(--naranja); }
+
+/* ---------- Barra superior ---------- */
+.top { height: 70px; background: var(--bar); color: var(--barInk); display: flex; align-items: center;
+       gap: 10px; padding: 0 18px; box-shadow: 0 2px 10px rgba(0,0,0,.06); position: relative; z-index: 2; }
+.b .top { border-bottom: 3px solid var(--tinta); box-shadow: none; }
+.logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 26px; letter-spacing: -.5px; }
+.logo img { height: 52px; }
+.logo .jr { color: var(--naranja); }
+.c .logo .cr { color: #fff; }
+.logo .cr { color: var(--azul); }
+.btn { height: 48px; min-width: 48px; border-radius: 14px; background: var(--btn); color: var(--btnInk);
+       display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px;
+       font-weight: 700; font-size: 15px; border: var(--border); }
+.b .btn { box-shadow: 0 3px 0 var(--tinta); }
+.btn.primary { background: var(--naranja); color: #fff; }
+.b .btn.primary { color: #fff; }
+.btn.flag { background: #2DBE6C; color: #fff; width: 64px; height: 52px; }
+.btn.stopb { background: #F2554F; color: #fff; width: 52px; height: 52px; }
+.btn.flag svg, .btn.stopb svg { width: 30px; height: 30px; }
+.sep { width: 2px; height: 34px; background: currentColor; opacity: .15; margin: 0 4px; }
+.grow { flex: 1; }
+.pname { height: 46px; border-radius: 23px; background: rgba(255,255,255,.95); color: var(--tinta);
+         display: flex; align-items: center; gap: 8px; padding: 0 16px; font-weight: 700; font-size: 17px;
+         border: 2px solid #CFEAF5; min-width: 220px; }
+.b .pname { border: 3px solid var(--tinta); }
+.pname svg { width: 20px; height: 20px; color: var(--gris); margin-left: auto; }
+
+/* ---------- Lobby ---------- */
+.lobby main { padding: 26px 34px; }
+.hello { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.hello h1 { font-size: 30px; font-weight: 800; color: var(--azul); }
+.hello .bubble { background: #fff; border-radius: 18px; padding: 10px 16px; font-weight: 600; font-size: 15px;
+                 border: var(--border); box-shadow: var(--shadow); }
+.c .hello .bubble { background: var(--panel); }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.card { background: var(--panel); border-radius: var(--radius); border: var(--border); box-shadow: var(--shadow);
+        padding: 12px; }
+.thumb { height: 150px; border-radius: calc(var(--radius) - 8px); overflow: hidden; position: relative; }
+.card .name { font-weight: 700; font-size: 16px; margin: 10px 4px 8px; }
+.actions { display: flex; gap: 6px; }
+.actions span { flex: 1; height: 38px; border-radius: 11px; background: #fff; color: var(--azul);
+                display: flex; align-items: center; justify-content: center; }
+.a .actions span { background: #EAF7FD; }
+.b .actions span { border: 2px solid var(--tinta); color: var(--tinta); }
+.actions span.del { color: #E0524C; }
+.actions svg { width: 21px; height: 21px; }
+.new { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+       background: var(--naranja); color: #fff; font-weight: 800; font-size: 19px; min-height: 248px; }
+.c .new { background: var(--naranja); }
+.new .plus { width: 76px; height: 76px; border-radius: 50%; background: rgba(255,255,255,.25);
+             display: flex; align-items: center; justify-content: center; }
+.new .plus svg { width: 44px; height: 44px; stroke-width: 3.4; }
+
+/* Escenas de muestra dentro de miniaturas y escenario */
+.scene { position: absolute; inset: 0; background: #BFEBFA; }
+.scene::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: #9BDB7A; }
+.scene.night { background: #2B3F7A; } .scene.night::after { background: #4C5FA0; }
+.scene.beach { background: #FFE6B8; } .scene.beach::after { background: #6FD0EE; height: 35%; }
+.scene.room { background: #FDF1E3; } .scene.room::after { background: #E3B98B; height: 25%; }
+.scene .sun { position: absolute; width: 18%; aspect-ratio: 1; border-radius: 50%; background: var(--amarillo);
+              top: 10%; right: 10%; }
+.scene img, .scene .star { position: absolute; z-index: 1; }
+.scene .star { color: var(--amarillo); }
+
+/* ---------- Editor ---------- */
+.editor .row { display: flex; gap: 14px; padding: 14px 16px 10px; height: 446px; }
+.side { width: 200px; background: var(--panel); border-radius: var(--radius); border: var(--border);
+        box-shadow: var(--shadow); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.side.right { width: 156px; background: var(--panel2); }
+.side h3 { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; color: var(--azul);
+           display: flex; align-items: center; justify-content: space-between; }
+.add { width: 34px; height: 34px; border-radius: 10px; background: var(--naranja); color: #fff;
+       display: flex; align-items: center; justify-content: center; }
+.b .add { border: 2px solid var(--tinta); }
+.add svg { width: 20px; height: 20px; stroke-width: 3.2; }
+.sprite { height: 76px; border-radius: 14px; background: #fff; border: 2px solid #DCEFF7; position: relative;
+          display: flex; align-items: center; gap: 8px; padding: 6px 8px; font-weight: 700; font-size: 14px; }
+.b .sprite { border: 2px solid var(--tinta); }
+.sprite.on { border: 3px solid var(--naranja); background: #FFF7EA; }
+.sprite img { height: 60px; }
+.sprite .pic { width: 60px; display: flex; justify-content: center; }
+.sprite .edit { margin-left: auto; color: var(--azul); }
+.sprite .edit svg { width: 22px; height: 22px; }
+.sprite .x { position: absolute; top: -9px; right: -9px; width: 24px; height: 24px; border-radius: 50%;
+             background: #fff; color: #7D8C97; border: 2px solid #C9D3DA; display: flex; align-items: center;
+             justify-content: center; }
+.sprite .x svg { width: 13px; height: 13px; stroke-width: 3.4; }
+.hint { font-size: 11px; color: var(--gris); font-weight: 600; text-align: center; }
+.stagewrap { flex: 1; display: flex; align-items: center; justify-content: center; }
+.stage { width: 556px; height: 417px; border-radius: 18px; overflow: hidden; position: relative;
+         border: var(--stageBorder); box-shadow: var(--shadow); }
+.a .stage { box-shadow: 0 6px 24px rgba(0, 107, 162, .18); }
+.page { height: 86px; border-radius: 12px; position: relative; overflow: hidden; border: 2px solid #DCEFF7; }
+.b .page { border: 2px solid var(--tinta); }
+.page.on { border: 3px solid var(--naranja); }
+.page .n { position: absolute; top: 5px; left: 5px; width: 22px; height: 22px; border-radius: 50%; z-index: 2;
+           background: var(--azul); color: #fff; font-size: 12px; font-weight: 800; display: flex;
+           align-items: center; justify-content: center; }
+.palette { margin: 0 16px; height: 88px; border-radius: var(--radius); background: var(--palette);
+           border: var(--border); box-shadow: var(--shadow); display: flex; align-items: center; padding: 0 10px;
+           gap: 10px; overflow: hidden; position: relative; }
+.c .palette { background: #fff; border: 3px solid #E1F5FC; }
+.cats { display: flex; gap: 6px; padding-right: 10px; border-right: 2px solid rgba(255,255,255,.5); height: 70px;
+        align-items: center; }
+.c .cats { border-right-color: #E1F5FC; }
+.cat { width: 46px; height: 52px; border-radius: 12px; background: rgba(255,255,255,.25); display: flex;
+       align-items: center; justify-content: center; }
+.c .cat { background: #F1F8FB; }
+.cat.on { background: #fff; box-shadow: 0 0 0 3px var(--naranja); }
+.cat img { width: 38px; }
+.blocks { display: flex; gap: 6px; overflow: hidden; flex: 1; padding: 4px 0 12px; margin-top: 4px; }
+.blk { width: 66px; height: 57px; position: relative; flex: none; }
+.blk img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.blk .num { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); background: #fff;
+            border-radius: 8px; font-size: 10px; font-weight: 700; padding: 0 6px; border: 1px solid #9ADFF5; }
+.scrollbar { position: absolute; left: 340px; right: 24px; bottom: 6px; height: 5px; border-radius: 3px;
+             background: rgba(255,255,255,.35); }
+.scrollbar::before { content: ''; position: absolute; left: 0; width: 55%; top: 0; bottom: 0; border-radius: 3px;
+                     background: rgba(255,255,255,.95); }
+.c .scrollbar { background: #E1F5FC; } .c .scrollbar::before { background: var(--celeste); }
+.code { margin: 10px 16px 0; height: 160px; border-radius: var(--radius); background: var(--code);
+        border: var(--border); box-shadow: var(--shadow); position: relative; padding: 14px 18px; }
+.code .tools { position: absolute; top: 10px; right: 12px; display: flex; gap: 8px; }
+.code .tools .btn { height: 40px; font-size: 13px; }
+.a .code .tools .btn { background: #EAF7FD; }
+.c .code .tools .btn { background: #fff; color: var(--azul); }
+.code .who { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; color: var(--azul);
+             text-transform: uppercase; letter-spacing: .6px; }
+.code .who img { height: 30px; }
+.script { position: absolute; left: 120px; top: 62px; display: flex; }
+.script .blk { margin-right: -9px; width: 76px; height: 66px; }
+.script .blk.start { width: 85px; }
+</style>
+</head>
+<body>
+<script>
+const params = new URLSearchParams(location.search);
+const variant = params.get('v') || 'a';
+const screen = params.get('p') || 'lobby';
+document.body.className = variant + ' ' + screen;
+const A = '../../static/assets/';
+
+// Iconos planos de trazo grueso
+const P = {
+    home: 'M4 11.5 12 4l8 7.5M6.5 10v9.5h4v-5h3v5h4V10',
+    flag: 'M6 21V4m0 1h11l-2.5 4 2.5 4H6',
+    stop: 'M7 7h10v10H7z',
+    save: 'M12 4v10m0 0-4-4m4 4 4-4M5 15v4h14v-4',
+    folder: 'M3.5 7.5V18a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 19 8h-7l-2-2.5H5A1.5 1.5 0 0 0 3.5 7z',
+    plus: 'M12 5v14M5 12h14',
+    pencil: 'M5 19l1-4 9.5-9.5a2.1 2.1 0 0 1 3 3L9 18l-4 1z',
+    copy: 'M8 8h11v11H8zM5 16V5h11',
+    trash: 'M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7',
+    x: 'M6 6l12 12M18 6 6 18',
+    full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+    grid: 'M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16',
+    bg: 'M3.5 5h17v14h-17zM3.5 15l5-5 5 5 3-3 4 4',
+    text: 'M5 18 9.5 6h1L15 18M6.6 14h7.2M16.5 11h3.5M18.25 9.25v3.5',
+    reset: 'M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4.5H9',
+    undo: 'M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11',
+    redo: 'M15 14l5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13',
+    gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8',
+    brush: 'M14.5 4.5l5 5-7 7-5-5zM7.5 11.5 4 20l8.5-3.5'
+};
+const icon = (n, filled) => `<svg class="i" viewBox="0 0 24 24"${filled ? ' style="fill:currentColor"' : ''}><path d="${P[n]}"/></svg>`;
+const star = (size, x, y) => `<svg class="star" viewBox="0 0 24 24" style="width:${size}%;left:${x}%;top:${y}%">
+  <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="currentColor"
+  stroke="#1E3A4F" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+const mascot = (h, x, y) => `<img src="mascota.png" style="height:${h}%;left:${x}%;top:${y}%">`;
+const logo = `<div class="logo"><img src="mascota.png"><span><span class="cr">Creativos</span><span class="jr">Jr</span></span></div>`;
+const blk = (shape, ic, num) => `<div class="blk"><img src="${A}blocks/${shape}.svg"><img src="${A}blockicons/${ic}.svg">${num ? '<span class="num">1</span>' : ''}</div>`;
+
+let html = '';
+if (screen === 'lobby') {
+    const card = (name, scene) => `<div class="card"><div class="thumb">${scene}</div><div class="name">${name}</div>
+      <div class="actions"><span title="Cambiar nombre">${icon('pencil')}</span><span title="Duplicar">${icon('copy')}</span>
+      <span title="Guardar archivo">${icon('save')}</span><span class="del" title="Eliminar">${icon('trash')}</span></div></div>`;
+    html = `<div class="top">${logo}<div class="grow"></div>
+        <span class="btn">${icon('folder')} Abrir archivo</span>
+        <span class="btn" title="Ajustes">${icon('gear')}</span></div>
+      <main><div class="hello"><h1>Mis proyectos</h1><div class="bubble">¡Hola! ¿Qué vamos a crear hoy?</div></div>
+      <div class="grid">
+        <div class="card new"><div class="plus">${icon('plus')}</div>Nuevo proyecto</div>
+        ${card('Mi primer juego', `<div class="scene"><div class="sun"></div>${mascot(70, 36, 12)}</div>`)}
+        ${card('Viaje al espacio', `<div class="scene night">${star(14, 12, 14)}${star(9, 70, 20)}${mascot(60, 40, 18)}</div>`)}
+        ${card('Día de playa', `<div class="scene beach"><div class="sun"></div>${star(16, 20, 52)}</div>`)}
+        ${card('Cuento de mi casa', `<div class="scene room">${mascot(66, 52, 14)}</div>`)}
+        ${card('La carrera', `<div class="scene">${star(16, 18, 40)}${star(16, 62, 40)}</div>`)}
+      </div></main>`;
+} else {
+    html = `<div class="top">
+        <span class="btn" title="Mis proyectos">${icon('home')}</span>
+        <div class="pname">Mi primer juego ${icon('pencil')}</div>
+        <div class="grow"></div>
+        <span class="btn flag">${icon('flag', true)}</span><span class="btn stopb">${icon('stop', true)}</span>
+        <div class="grow"></div>
+        <span class="btn" title="Pantalla completa">${icon('full')}</span>
+        <span class="btn" title="Cuadrícula">${icon('grid')}</span>
+        <span class="btn" title="Fondo">${icon('bg')}</span>
+        <span class="btn" title="Texto">${icon('text')}</span>
+        <span class="btn" title="Volver a empezar">${icon('reset')}</span>
+        <div class="sep"></div>
+        <span class="btn primary">${icon('save')} Guardar</span></div>
+      <div class="row">
+        <div class="side"><h3>Personajes <span class="add">${icon('plus')}</span></h3>
+          <div class="sprite on"><div class="pic"><img src="mascota.png"></div>Creativo<span class="edit">${icon('brush')}</span>
+            <span class="x">${icon('x')}</span></div>
+          <div class="sprite"><div class="pic">${star(0, 0, 0).replace('class="star"', 'class="star" style="position:static;width:46px;color:#FFEF55"')}</div>Estrella<span class="edit">${icon('brush')}</span></div>
+          <div class="grow"></div>
+          <div class="hint">La “x” aparece al pasar el mouse</div>
+        </div>
+        <div class="stagewrap"><div class="stage"><div class="scene"><div class="sun"></div>
+          ${mascot(40, 22, 34)}${star(12, 66, 50)}</div></div></div>
+        <div class="side right"><h3>Escenas <span class="add">${icon('plus')}</span></h3>
+          <div class="page on"><span class="n">1</span><div class="scene"><div class="sun"></div>${mascot(48, 22, 30)}</div></div>
+          <div class="page"><span class="n">2</span><div class="scene night">${star(22, 40, 30)}</div></div>
+        </div>
+      </div>
+      <div class="palette">
+        <div class="cats">
+          <div class="cat"><img src="${A}categories/StartOn.svg"></div>
+          <div class="cat on"><img src="${A}categories/MotionOn.svg"></div>
+          <div class="cat"><img src="${A}categories/LooksOn.svg"></div>
+          <div class="cat"><img src="${A}categories/SoundOn.svg"></div>
+          <div class="cat"><img src="${A}categories/FlowOn.svg"></div>
+          <div class="cat"><img src="${A}categories/StopOn.svg"></div>
+        </div>
+        <div class="blocks">${['Foward', 'Back', 'Up', 'Down', 'Right', 'Left', 'Hop', 'Home', 'Foward', 'Back']
+            .map((b) => blk('blueCmd', b, true)).join('')}</div>
+        <div class="scrollbar"></div>
+      </div>
+      <div class="code">
+        <div class="who"><img src="mascota.png"> Código de Creativo</div>
+        <div class="tools"><span class="btn">${icon('undo')} Deshacer</span><span class="btn">${icon('redo')} Rehacer</span></div>
+        <div class="script">
+          <div class="blk start"><img src="${A}blocks/start.svg"><img src="${A}blockicons/greenFlag.svg" style="width:76px"></div>
+          ${blk('blueCmd', 'Foward')}${blk('blueCmd', 'Foward')}${blk('blueCmd', 'Hop')}${blk('blueCmd', 'Right')}
+        </div>
+      </div>`;
+}
+document.body.insertAdjacentHTML('beforeend', html);
+</script>
+</body>
+</html>
