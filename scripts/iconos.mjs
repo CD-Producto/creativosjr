@@ -1,0 +1,46 @@
+// Genera los iconos planos de CreativosJr en static/assets/cjr/.
+// Trazo grueso y redondeado (ver docs/diseno/propuestas.html).
+// Uso: node scripts/iconos.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const out = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'static', 'assets', 'cjr');
+
+const P = {
+    home: 'M4 11.5 12 4l8 7.5M6.5 10v9.5h4v-5h3v5h4V10',
+    flag: 'M6 21V4m0 1h11l-2.5 4 2.5 4H6',
+    stop: 'M7 7h10v10H7z',
+    save: 'M12 4v10m0 0-4-4m4 4 4-4M5 15v4h14v-4',
+    folder: 'M3.5 7.5V18a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 19 8h-7l-2-2.5H5A1.5 1.5 0 0 0 3.5 7z',
+    plus: 'M12 5v14M5 12h14',
+    pencil: 'M5 19l1-4 9.5-9.5a2.1 2.1 0 0 1 3 3L9 18l-4 1z',
+    copy: 'M8 8h11v11H8zM5 16V5h11',
+    trash: 'M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7',
+    x: 'M6 6l12 12M18 6 6 18',
+    full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+    grid: 'M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16',
+    bg: 'M3.5 5h17v14h-17zM3.5 15l5-5 5 5 3-3 4 4',
+    text: 'M5 18 9.5 6h1L15 18M6.6 14h7.2M16.5 11h3.5M18.25 9.25v3.5',
+    reset: 'M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4.5H9',
+    undo: 'M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11',
+    redo: 'M15 14l5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13',
+    brush: 'M14.5 4.5l5 5-7 7-5-5zM7.5 11.5 4 20l8.5-3.5'
+};
+
+// Iconos rellenos (bandera y detener se leen mejor con relleno)
+const FILLED = ['flag', 'stop'];
+
+const COLORS = {white: '#FFFFFF', blue: '#006BA2', gray: '#7D8C97', orange: '#C46F00'};
+
+fs.mkdirSync(out, {recursive: true});
+for (const [name, d] of Object.entries(P)) {
+    for (const [colorName, color] of Object.entries(COLORS)) {
+        const fill = FILLED.includes(name) ? color : 'none';
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">' +
+            `<path d="${d}" fill="${fill}" stroke="${color}" stroke-width="2.6" stroke-linecap="round" ` +
+            'stroke-linejoin="round"/></svg>\n';
+        fs.writeFileSync(path.join(out, `${name}-${colorName}.svg`), svg);
+    }
+}
+console.log('iconos generados en', out);

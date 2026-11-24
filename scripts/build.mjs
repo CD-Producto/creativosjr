@@ -55,6 +55,8 @@ const buildOptions = {
     absWorkingDir: root,
     // Algunas dependencias antiguas (intl) esperan el global de Node.
     define: {global: 'window'},
+    // Los estilos propios se importan como texto y se insertan desde JS
+    loader: {'.css': 'text'},
     alias: {
         // snapsvg no es compatible con empaquetadores modernos; snapsvg-cjs es
         // la misma biblioteca publicada como CommonJS.

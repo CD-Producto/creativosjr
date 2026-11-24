@@ -357,6 +357,8 @@ export default class Palette {
             var sel = div.childNodes[i];
             sel.childNodes[0].style.visibility = (sel.index != n) ? 'visible' : 'hidden';
             sel.childNodes[1].style.visibility = (sel.index == n) ? 'visible' : 'hidden';
+            // Marca la categoria elegida para poder darle estilo (boton presionado)
+            sel.classList.toggle('selected', sel.index == n);
         }
         var pal = gn('palette');
         gn('blockspalette').style.background = currentSel.bkg;

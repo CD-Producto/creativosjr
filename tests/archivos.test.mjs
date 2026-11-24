@@ -11,32 +11,24 @@ import {
 before(setup);
 after(teardown);
 
-// La ficha del proyecto pide resolver una suma antes de compartir ("para padres").
-async function solveParentalGate (page) {
-    const problem = await page.textContent('.parentalgateproblem');
-    const answer = String(problem.split('+').reduce((sum, n) => sum + Number(n), 0));
-    await page.locator('.parentalgatechoice', {hasText: new RegExp('^' + answer + '$')}).click();
-}
-
 test('guardar un proyecto como archivo y abrirlo en otro equipo', async () => {
     const folder = await mkdtemp(path.join(tmpdir(), 'scratchjr-'));
     const file = path.join(folder, 'proyecto.sjr');
     const first = await newPage({acceptDownloads: true});
     const second = await newPage();
     try {
-        // Equipo 1: crear un proyecto y guardarlo como archivo desde su ficha
+        // Equipo 1: crear un proyecto, ponerle nombre y guardarlo como archivo
+        // con el boton de la barra superior (sin la suma "para padres")
         await openLobby(first);
         await createProject(first);
         await dragBlockToScripts(first, 0);
-        await first.click('#projectinfo');
-        await first.click('#infoboxParentsSectionButton');
-        await solveParentalGate(first);
-        assert.equal((await first.textContent('#infoboxShareButtonEmail')).trim(), 'Guardar archivo');
-        assert.equal(await first.locator('#infoboxShareButtonAirdrop').count(), 0);
+        await first.fill('#cjr-topbar .pnamefield', 'Mi juego');
+        assert.equal((await first.textContent('#cjr-save')).trim(), 'Guardar');
         const download = first.waitForEvent('download');
-        await first.click('#infoboxShareButtonEmail');
+        await first.click('#cjr-save');
         const saved = await download;
-        assert.match(saved.suggestedFilename(), /\.sjr$/);
+        // El nucleo quita los espacios del nombre del archivo
+        assert.equal(saved.suggestedFilename(), 'Mijuego.sjr', 'el archivo lleva el nombre del proyecto');
         await saved.saveAs(file);
         assert.ok((await stat(file)).size > 500, 'el archivo tiene contenido');
 
@@ -50,6 +42,7 @@ test('guardar un proyecto como archivo y abrirlo en otro equipo', async () => {
 
         const projects = await query(second, 'select id, name, isgift from projects');
         assert.equal(projects.length, 1);
+        assert.equal(projects[0].name, 'Mi juego');
         assert.equal(projects[0].isgift, '1', 'se marca como proyecto recibido');
         const scripts = await savedScripts(second, projects[0].id);
         assert.equal(scripts[0][0][0], 'forward', 'el programa llego completo');

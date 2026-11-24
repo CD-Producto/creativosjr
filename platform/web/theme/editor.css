@@ -1,0 +1,231 @@
+/* Piel de CreativosJr para el editor (propuesta E, docs/diseno/propuestas.html).
+ *
+ * Se aplica sobre los estilos originales sin cambiarlos: todas las reglas
+ * empiezan con html.cjr para ganarles en prioridad. --u es "1 pixel de
+ * diseno": la interfaz esta pensada para 1024x768 y se escala igual que el
+ * nucleo (lib.js: scaleMultiplier).
+ *
+ * Solo cambia el aspecto y la ubicacion visual. La logica de arrastre del
+ * nucleo calcula posiciones con offsetTop/offsetLeft, por eso aqui se usan
+ * margenes y posiciones (no transform) para mover cosas.
+ */
+
+html.cjr {
+    --azul: #006BA2; --azulOsc: #00557F; --celeste: #09BAED; --naranja: #FE9405; --tinta: #1E3A4F;
+    --fondo: #F5FAFC;
+    --or: #FFEEDB; --orB: #FBCB91; --orL: #FCE1C1; --orD: #EE8A0C;
+    --cel: #DDF4FC; --celB: #9EDCF2; --celL: #C6EBF8; --celD: #09A3D3;
+    --az: rgba(0, 107, 162, .09); --azB: rgba(0, 107, 162, .30);
+    --sombra: 0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(0, 80, 120, .12);
+    --pad: calc(14 * var(--u));
+}
+html.cjr, html.cjr body, html.cjr #frame { background: var(--fondo) !important; }
+html.cjr body, html.cjr #frame { font-family: Montserrat, Roboto, sans-serif; color: var(--tinta); }
+
+/* ---------- Barra superior ---------- */
+#cjr-topbar {
+    position: relative; z-index: 30; display: flex; align-items: center; gap: calc(8 * var(--u));
+    height: calc(54 * var(--u)); padding: 0 var(--pad); background: var(--azul);
+    box-shadow: 0 calc(2 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, .10);
+}
+#cjr-topbar .grow { flex: 1; }
+#cjr-topbar .sep { width: calc(2 * var(--u)); height: calc(30 * var(--u)); background: rgba(255, 255, 255, .2);
+                   margin: 0 calc(4 * var(--u)); }
+/* Botones movidos desde el nucleo y botones propios comparten forma */
+html.cjr #cjr-topbar > div:is(#flip, #go, #cjr-stop, #full, #grid, #setbkg, #addtext, #resetall) {
+    position: relative !important; top: auto !important; left: auto !important; right: auto !important;
+    flex: none; margin: 0; width: calc(40 * var(--u)); height: calc(40 * var(--u));
+    border-radius: calc(12 * var(--u)); cursor: pointer;
+    background: rgba(255, 255, 255, .16) var(--icon) center / calc(22 * var(--u)) no-repeat !important;
+}
+html.cjr #cjr-topbar > div:is(#flip, #go, #cjr-stop, #full, #grid, #setbkg, #addtext, #resetall):active { background-color: rgba(255, 255, 255, .30) !important; }
+html.cjr #cjr-topbar #flip { --icon: url(assets/cjr/home-white.svg); }
+html.cjr #cjr-topbar #full { --icon: url(assets/cjr/full-white.svg); }
+html.cjr #cjr-topbar #grid { --icon: url(assets/cjr/grid-white.svg); }
+html.cjr #cjr-topbar > div#grid.on { background-color: rgba(255, 255, 255, .34) !important; }
+html.cjr #cjr-topbar #setbkg { --icon: url(assets/cjr/bg-white.svg); }
+html.cjr #cjr-topbar #addtext { --icon: url(assets/cjr/text-white.svg); }
+html.cjr #cjr-topbar #resetall { --icon: url(assets/cjr/reset-white.svg); }
+html.cjr #cjr-topbar > div#go {
+    --icon: url(assets/cjr/flag-white.svg);
+    width: calc(56 * var(--u)); height: calc(44 * var(--u)); background-color: #2DBE6C !important;
+    background-size: calc(26 * var(--u)) !important; box-shadow: 0 calc(3 * var(--u)) 0 #1E8C4E;
+}
+html.cjr #cjr-topbar > div#cjr-stop {
+    --icon: url(assets/cjr/stop-white.svg);
+    width: calc(46 * var(--u)); height: calc(44 * var(--u)); background-color: #F2554F !important;
+    background-size: calc(24 * var(--u)) !important; box-shadow: 0 calc(3 * var(--u)) 0 #B8322D;
+}
+html.cjr #cjr-topbar > div#go:active, html.cjr #cjr-topbar > div#cjr-stop:active { transform: translateY(calc(3 * var(--u)));
+    box-shadow: none; }
+#cjr-save {
+    display: flex; align-items: center; gap: calc(8 * var(--u)); height: calc(40 * var(--u));
+    padding: 0 calc(14 * var(--u)); border-radius: calc(12 * var(--u)); cursor: pointer;
+    background: var(--naranja); color: #fff; font-weight: 700; font-size: calc(15 * var(--u));
+    box-shadow: 0 calc(3 * var(--u)) 0 #C46F00;
+}
+#cjr-save::before { content: ''; width: calc(22 * var(--u)); height: calc(22 * var(--u));
+                    background: url(assets/cjr/save-white.svg) center / contain no-repeat; }
+#cjr-save:active { transform: translateY(calc(3 * var(--u))); box-shadow: none; }
+/* Nombre del proyecto (el campo original de la ficha del proyecto) */
+html.cjr #cjr-topbar form#title {
+    position: relative; top: auto; left: auto; right: auto; display: flex; align-items: center; margin: 0;
+    padding: 0; border: 0; background: none; box-shadow: none; -webkit-box-shadow: none;
+    width: calc(230 * var(--u));
+    height: calc(40 * var(--u));
+}
+html.cjr #cjr-topbar .pnamefield {
+    width: 100%; height: 100%; box-sizing: border-box; margin: 0; border: 0; outline: none;
+    border-radius: calc(20 * var(--u)); padding: 0 calc(38 * var(--u)) 0 calc(16 * var(--u));
+    background: rgba(255, 255, 255, .95) url(assets/cjr/pencil-gray.svg) right calc(12 * var(--u)) center /
+        calc(18 * var(--u)) no-repeat;
+    font-family: inherit; font-weight: 700; font-size: calc(16 * var(--u)); color: var(--tinta); text-align: left;
+    -webkit-user-select: text; user-select: text;
+}
+html.cjr #cjr-topbar .pnamefield:focus { box-shadow: 0 0 0 calc(3 * var(--u)) var(--celeste); }
+/* La ficha del proyecto ya no hace falta: nombre y guardar estan en la barra */
+html.cjr #projectinfo, html.cjr #infobox { display: none !important; }
+
+/* ---------- Zona superior: personajes, escenario, escenas ---------- */
+html.cjr .topsection { position: relative; height: calc(418 * var(--u)); background: none; }
+html.cjr .leftpanel, html.cjr .rightpanel {
+    position: absolute; top: var(--pad); height: calc(392 * var(--u)); width: calc(176 * var(--u));
+    box-sizing: border-box; border-radius: calc(22 * var(--u)); box-shadow: var(--sombra); z-index: 2;
+}
+html.cjr .leftpanel { left: var(--pad); background: var(--or); border: calc(3 * var(--u)) solid var(--orB); }
+html.cjr .rightpanel { right: var(--pad); background: var(--cel); border: calc(3 * var(--u)) solid var(--celB); }
+/* Titulo de cada panel (el texto viene de data-title) */
+html.cjr .leftpanel::before, html.cjr .rightpanel::before {
+    content: attr(data-title); position: absolute; top: calc(14 * var(--u)); left: calc(14 * var(--u));
+    font-weight: 800; font-size: calc(13 * var(--u)); letter-spacing: .06em; text-transform: uppercase;
+}
+html.cjr .leftpanel::before { color: #B35F00; }
+html.cjr .rightpanel::before { color: #00789F; }
+
+/* Lista de personajes */
+html.cjr #library { top: calc(48 * var(--u)) !important; left: 0 !important; width: 100%; overflow: visible; }
+html.cjr #library .spritethumbs { width: 100%; max-height: calc(326 * var(--u)); }
+html.cjr #library .spritethumbs .spritecc { margin: calc(6 * var(--u)) calc(10 * var(--u)) 0;
+                                             width: calc(150 * var(--u)); }
+html.cjr #library .scrollbar { display: none !important; }
+html.cjr .spritethumb, html.cjr .spritethumb.on, html.cjr .spritethumb.off, html.cjr .spritethumb.on.target,
+html.cjr .spritethumb.off.target {
+    width: 100%; height: calc(70 * var(--u)); margin: 0 0 calc(8 * var(--u)); box-sizing: border-box;
+    background: #fff; border: calc(1.5 * var(--u)) solid var(--orL); border-radius: calc(14 * var(--u));
+}
+html.cjr .spritethumb.on { border: calc(3 * var(--u)) solid var(--orD); box-shadow: 0 calc(3 * var(--u)) 0 var(--orB); }
+html.cjr .spritethumb.target { border-style: dashed; border-color: var(--orD); }
+html.cjr .spritethumb .thumbcanvas { margin: calc(2 * var(--u)); }
+html.cjr .spritethumb .sname, html.cjr .spritethumb.on .sname, html.cjr .spritethumb.off .sname {
+    left: calc(68 * var(--u)); top: calc(22 * var(--u)); width: calc(48 * var(--u)); text-align: left;
+    font-family: inherit; font-size: calc(12 * var(--u)); line-height: calc(20 * var(--u)); color: var(--tinta);
+}
+html.cjr .spritethumb.on .sname { top: calc(20.5 * var(--u)); left: calc(66.5 * var(--u)); }
+html.cjr .spritethumb .brush, html.cjr .spritethumb .brush:active {
+    left: auto; right: calc(4 * var(--u)); top: calc(15 * var(--u)); width: calc(34 * var(--u));
+    height: calc(34 * var(--u)); border-radius: calc(10 * var(--u));
+    background: var(--or) url(assets/cjr/brush-orange.svg) center / calc(20 * var(--u)) no-repeat;
+}
+html.cjr .spritethumb .brush:active { background-color: var(--orB); }
+/* Boton "+" de personajes: arriba a la derecha del panel */
+html.cjr #library .addsprite {
+    position: absolute; top: calc(-38 * var(--u)); right: calc(12 * var(--u)); margin: 0;
+    width: calc(32 * var(--u)); height: calc(32 * var(--u)); border-radius: calc(10 * var(--u)); cursor: pointer;
+    background: var(--naranja) url(assets/cjr/plus-white.svg) center / calc(20 * var(--u)) no-repeat;
+    box-shadow: 0 calc(3 * var(--u)) 0 #C46F00;
+}
+html.cjr #library .addsprite:active { transform: translateY(calc(3 * var(--u))); box-shadow: none; }
+
+/* Lista de escenas */
+html.cjr .pages { margin: 0; width: 100%; }
+html.cjr .pagescc { top: calc(44 * var(--u)); left: calc(12 * var(--u)); width: calc(146 * var(--u)); }
+html.cjr .pagethumb, html.cjr .pagethumb.on, html.cjr .pagethumb.off {
+    background: #fff; border-radius: calc(12 * var(--u)); box-sizing: border-box;
+    border: calc(1.5 * var(--u)) solid var(--celL); margin-bottom: calc(8 * var(--u));
+}
+html.cjr .pagethumb.on { border: calc(3 * var(--u)) solid var(--celD); box-shadow: 0 calc(3 * var(--u)) 0 var(--celB); }
+html.cjr .pagethumb.drop { background: var(--cel); border: calc(3 * var(--u)) dashed var(--celD); }
+html.cjr .pagethumb .pagenum, html.cjr .pagethumb.on .pagenum, html.cjr .pagethumb.off .pagenum {
+    background: var(--celD); border-radius: 50%; text-shadow: none; font-family: inherit;
+    width: calc(22 * var(--u)); height: calc(22 * var(--u)); padding: 0; line-height: calc(22 * var(--u));
+    text-align: center; font-size: calc(12 * var(--u));
+}
+
+/* Escenario: "la pantalla", con marco azul de la marca */
+html.cjr #stageframe { margin-top: calc(-58 * var(--u)); }
+html.cjr #stageframe .stage {
+    border-radius: calc(12 * var(--u));
+    box-shadow: 0 0 0 calc(8 * var(--u)) var(--azul), 0 0 0 calc(11 * var(--u)) var(--azulOsc),
+        0 calc(10 * var(--u)) calc(26 * var(--u)) rgba(0, 80, 120, .25);
+}
+
+/* ---------- Paleta de bloques ---------- */
+html.cjr #blockspalette {
+    margin: 0 var(--pad); padding: calc(10 * var(--u)) 0; box-sizing: content-box;
+    background: #fff !important; border: calc(3 * var(--u)) solid var(--azB); border-bottom: 0;
+    border-radius: calc(22 * var(--u)) calc(22 * var(--u)) 0 0;
+}
+html.cjr #blockspalette .papercut { display: none; }
+html.cjr #blockspalette .categoryselector {
+    width: calc(340 * var(--u)); height: calc(84 * var(--u)); margin: calc(-10 * var(--u)) 0;
+    background: var(--az); border-right: calc(3 * var(--u)) solid var(--azB);
+    border-radius: calc(19 * var(--u)) 0 0 0; overflow: visible; vertical-align: top;
+}
+html.cjr #blockspalette .categoryselector .catbkg { display: none; }
+/* Categorias con relieve: borde inferior grueso que desaparece al presionar */
+html.cjr #selectors > div:not(.catbkg) {
+    top: calc(12 * var(--u)) !important; width: calc(46 * var(--u)) !important; height: calc(48 * var(--u)) !important;
+    margin-left: calc(-2 * var(--u)); border-radius: calc(13 * var(--u)); overflow: hidden; cursor: pointer;
+    background: var(--c); box-shadow: 0 calc(6 * var(--u)) 0 var(--cd);
+}
+html.cjr #selectors > div:not(.catbkg) img {
+    width: calc(60 * var(--u)) !important; height: calc(67 * var(--u)) !important;
+    left: calc(-7 * var(--u)); top: calc(-8 * var(--u));
+}
+html.cjr #selectors > div:not(.catbkg) img:first-child { visibility: hidden !important; }
+html.cjr #selectors > div:not(.catbkg) img:last-child { visibility: visible !important; }
+html.cjr #selectors > div.selected {
+    top: calc(18 * var(--u)) !important;
+    box-shadow: 0 0 0 calc(3 * var(--u)) #fff, 0 0 0 calc(6 * var(--u)) var(--azul);
+}
+html.cjr #selectors > div:nth-child(2) { --c: #FFD43B; --cd: #C9A100; }
+html.cjr #selectors > div:nth-child(3) { --c: #4B8FE2; --cd: #2B62A8; }
+html.cjr #selectors > div:nth-child(4) { --c: #C589DA; --cd: #8F55A6; }
+html.cjr #selectors > div:nth-child(5) { --c: #5CC56E; --cd: #2F8C42; }
+html.cjr #selectors > div:nth-child(6) { --c: #F6A54A; --cd: #C26F14; }
+html.cjr #selectors > div:nth-child(7) { --c: #EE3B3B; --cd: #A81F22; }
+/* Categorias y bloques siempre en la misma fila; si no entran todos los
+   bloques, se recortan (el desplazamiento horizontal queda pendiente) */
+html.cjr #blockspalette { white-space: nowrap; }
+html.cjr #blockspalette .palette {
+    margin-left: calc(10 * var(--u)); vertical-align: top; max-width: calc(100% - 356 * var(--u));
+}
+
+/* Deshacer / rehacer: arriba a la derecha del area de codigo */
+html.cjr #undocontrols {
+    top: calc(96 * var(--u)); right: calc(14 * var(--u)); width: auto; height: calc(40 * var(--u));
+    display: flex; gap: calc(8 * var(--u)); z-index: 20;
+}
+html.cjr #undocontrols > div {
+    width: calc(44 * var(--u)); height: calc(40 * var(--u)); border-radius: calc(12 * var(--u)); opacity: 1;
+    background: var(--az) url(assets/cjr/undo-blue.svg) center / calc(22 * var(--u)) no-repeat !important;
+}
+html.cjr #undocontrols > div.redobutton { background-image: url(assets/cjr/redo-blue.svg) !important; }
+html.cjr #undocontrols > div.disable { opacity: .4; }
+html.cjr #undocontrols > div.pressed { background-color: var(--azB) !important; }
+
+/* ---------- Area de programas ---------- */
+html.cjr #scripts {
+    left: var(--pad); right: var(--pad); box-sizing: border-box;
+    border: calc(3 * var(--u)) solid var(--azB); border-top: calc(2 * var(--u)) dashed var(--azB); border-bottom: 0;
+    background: #fff radial-gradient(circle, rgba(0, 107, 162, .16) calc(1.3 * var(--u)), transparent calc(1.6 * var(--u)))
+        0 0 / calc(22 * var(--u)) calc(22 * var(--u));
+}
+
+/* Miniatura para agregar una escena: boton "+" punteado */
+html.cjr .pagethumb#emptypage {
+    height: calc(56 * var(--u)); background: transparent url(assets/cjr/plus-blue.svg) center / calc(26 * var(--u))
+        no-repeat; border: calc(2.5 * var(--u)) dashed var(--celB); cursor: pointer;
+}
+html.cjr .pagethumb#emptypage .empty { display: none; }
+html.cjr .pagethumb#emptypage:active { background-color: var(--celL); }

@@ -1,0 +1,182 @@
+// Piel visual de CreativosJr para el editor.
+//
+// Los estilos estan en theme/editor.css. Aqui se arma la barra superior y se
+// mueven a ella los botones que el nucleo crea en otros lugares (inicio,
+// bandera, pantalla completa, cuadricula, fondo, texto, reiniciar) y el campo
+// del nombre del proyecto. Se agregan dos botones propios: Detener y Guardar.
+
+import css from './theme/editor.css';
+import {scaleMultiplier} from '../../src/utils/lib.js';
+import ScratchJr from '../../src/editor/ScratchJr.js';
+import UI from '../../src/editor/ui/UI.js';
+import Project from '../../src/editor/ui/Project.js';
+import Alert from '../../src/editor/ui/Alert.js';
+import IO from '../../src/tablet/IO.js';
+import OS from '../../src/tablet/OS.js';
+import {text} from './ui.js';
+
+const TOOLS = ['full', 'grid', 'setbkg', 'addtext', 'resetall'];
+
+function whenReady (test, callback, attempts = 150) {
+    const value = test();
+    if (value) {
+        callback(value);
+    } else if (attempts > 0) {
+        setTimeout(() => whenReady(test, callback, attempts - 1), 100);
+    }
+}
+
+function element (tag, id, className) {
+    const el = document.createElement(tag);
+    if (id) {
+        el.id = id;
+    }
+    if (className) {
+        el.className = className;
+    }
+    return el;
+}
+
+// La barra se crea antes que el resto del editor: el nucleo calcula el alto
+// del area de programas segun lo que queda debajo.
+function createTopBar (frame) {
+    const bar = element('div', 'cjr-topbar');
+    bar.appendChild(element('div', 'cjr-slot-home'));
+    bar.appendChild(element('div', 'cjr-slot-name'));
+    bar.appendChild(element('div', null, 'grow'));
+    bar.appendChild(element('div', 'cjr-slot-go'));
+    const stop = element('div', 'cjr-stop');
+    stop.onclick = (e) => {
+        if (window.ScratchJr && !ScratchJr.onHold) {
+            ScratchJr.stopStripsFromTop(e);
+        }
+    };
+    bar.appendChild(stop);
+    bar.appendChild(element('div', null, 'grow'));
+    bar.appendChild(element('div', 'cjr-slot-tools'));
+    bar.appendChild(element('div', null, 'sep'));
+    const save = element('div', 'cjr-save');
+    save.onclick = saveFile;
+    bar.appendChild(save);
+    frame.insertBefore(bar, frame.firstChild);
+    return bar;
+}
+
+// Reemplaza un marcador de la barra por el elemento del nucleo.
+function place (slotId, el) {
+    const slot = document.getElementById(slotId);
+    if (slot) {
+        slot.replaceWith(el);
+    } else {
+        // Ya ubicado antes (por ejemplo al volver de pantalla completa)
+        document.getElementById('cjr-topbar').insertBefore(el, document.getElementById('cjr-stop'));
+    }
+}
+
+function moveTools () {
+    const bar = document.getElementById('cjr-topbar');
+    const go = document.getElementById('go');
+    go.title = text('play');
+    if (document.getElementById('cjr-slot-go')) {
+        place('cjr-slot-go', go);
+    } else {
+        bar.insertBefore(go, document.getElementById('cjr-stop'));
+    }
+    // La bandera siempre inicia (en el original, si ya corria, la detenia)
+    go.onclick = (e) => ScratchJr.runStrips(e);
+
+    const anchor = document.getElementById('cjr-slot-tools') || bar.querySelector('.sep');
+    for (const id of TOOLS) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.title = text(id);
+            bar.insertBefore(el, anchor);
+        }
+    }
+    const slot = document.getElementById('cjr-slot-tools');
+    if (slot) {
+        slot.remove();
+    }
+}
+
+function setupBar () {
+    // Los textos se ponen aqui: el idioma se carga junto con el editor
+    const save = document.getElementById('cjr-save');
+    save.textContent = text('saveShort');
+    save.title = text('save');
+    document.getElementById('cjr-stop').title = text('stop');
+
+    const flip = document.getElementById('flip');
+    flip.title = text('home');
+    place('cjr-slot-home', flip);
+
+    // Campo del nombre: el mismo que usaba la ficha del proyecto
+    const form = document.getElementById('title');
+    if (form) {
+        place('cjr-slot-name', form);
+        const input = form.querySelector('input');
+        whenReady(() => Project.metadata && Project.metadata.name, (name) => {
+            input.value = name;
+        });
+        input.onblur = () => {
+            if (input.value !== Project.metadata.name) {
+                UI.handleTextFieldSave(true);
+            }
+        };
+    }
+    moveTools();
+
+    document.querySelector('.leftpanel').setAttribute('data-title', text('sprites'));
+    document.querySelector('.rightpanel').setAttribute('data-title', text('scenes'));
+
+    // Al salir de pantalla completa el nucleo devuelve la bandera y el boton
+    // de pantalla completa al escenario: los traemos de vuelta a la barra.
+    // (No se agregan clases a esos botones: el nucleo compara className.)
+    const bar = document.getElementById('cjr-topbar');
+    const enter = UI.enterFullScreen;
+    UI.enterFullScreen = function () {
+        enter.apply(UI, arguments);
+        bar.style.display = 'none';
+    };
+    const quit = UI.quitFullScreen;
+    UI.quitFullScreen = function () {
+        quit.apply(UI, arguments);
+        bar.style.display = '';
+        moveTools();
+    };
+}
+
+// Guardar el proyecto como archivo .sjr (lo que antes hacia "correo" tras la
+// suma para padres).
+function saveFile (e) {
+    if (ScratchJr.onHold) {
+        return;
+    }
+    const input = document.querySelector('#title input');
+    if (input && input.value && input.value !== Project.metadata.name) {
+        UI.handleTextFieldSave(true);
+    }
+    ScratchJr.onHold = true;
+    ScratchJr.stopStripsFromTop(e);
+    Project.prepareToSave(ScratchJr.currentProject, () => {
+        Alert.close();
+        IO.compressProject(ScratchJr.currentProject, (fullName) => {
+            ScratchJr.onHold = false;
+            OS.sendSjrToShareDialog(fullName, '', '', 0);
+        });
+    });
+}
+
+if (window.scratchJrPage === 'editor') {
+    const root = document.documentElement;
+    root.classList.add('cjr');
+    root.style.setProperty('--u', scaleMultiplier + 'px');
+    const style = document.createElement('style');
+    style.textContent = css;
+    document.head.appendChild(style);
+
+    document.addEventListener('DOMContentLoaded', () => {
+        createTopBar(document.getElementById('frame'));
+        whenReady(() => document.getElementById('go') && document.getElementById('flip'), setupBar);
+    });
+}

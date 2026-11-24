@@ -19,10 +19,24 @@ const TEXT = {
     ca: {save: 'Desa el fitxer', open: 'Obre un projecte desat', error: 'No s\'ha pogut obrir el fitxer.'}
 };
 
-function text (key) {
+// Textos de la barra del editor (CreativosJr). Si falta un idioma se usa ingles.
+Object.assign(TEXT.es, {
+    saveShort: 'Guardar', play: 'Jugar', stop: 'Detener', home: 'Mis proyectos', full: 'Pantalla completa',
+    grid: 'Cuadrícula', setbkg: 'Elegir fondo', addtext: 'Agregar texto', resetall: 'Volver a empezar',
+    sprites: 'Personajes', scenes: 'Escenas'
+});
+Object.assign(TEXT.en, {
+    saveShort: 'Save', play: 'Play', stop: 'Stop', home: 'My projects', full: 'Full screen',
+    grid: 'Grid', setbkg: 'Choose background', addtext: 'Add text', resetall: 'Start over',
+    sprites: 'Characters', scenes: 'Scenes'
+});
+Object.assign(TEXT.pt, {saveShort: 'Guardar', sprites: 'Personagens', scenes: 'Cenas'});
+Object.assign(TEXT['pt-br'], {saveShort: 'Salvar', sprites: 'Personagens', scenes: 'Cenas'});
+
+export function text (key) {
     const locale = String(Localization.currentLocale || 'en').toLowerCase();
     const table = TEXT[locale] || TEXT[locale.split('-')[0]] || TEXT.en;
-    return table[key];
+    return table[key] || TEXT.en[key];
 }
 
 // Espera a que el nucleo haya creado un elemento (lo hace al terminar de cargar).

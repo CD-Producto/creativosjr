@@ -6,6 +6,7 @@
 import './tablet.js';
 import './resize.js';
 import './ui.js';
+import './theme.js';
 import {css_vh, css_vw, scaleMultiplier} from '../../src/utils/lib.js';
 import '../../src/entry/app.js';
 
