@@ -28,7 +28,7 @@ html.cjr body, html.cjr #frame { font-family: Montserrat, Roboto, sans-serif; co
 /* ---------- Barra superior ---------- */
 #cjr-topbar {
     position: relative; z-index: 30; display: flex; align-items: center; gap: calc(8 * var(--u));
-    height: calc(54 * var(--u)); padding: 0 var(--pad); background: var(--azul);
+    height: calc(62 * var(--u)); padding: 0 var(--pad); background: var(--azul);
     box-shadow: 0 calc(2 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, .10);
 }
 #cjr-topbar .grow { flex: 1; }
@@ -112,7 +112,9 @@ html.cjr .rightpanel::before { color: #00789F; }
 
 /* Lista de personajes */
 html.cjr #library { top: calc(48 * var(--u)) !important; left: 0 !important; width: 100%; overflow: visible; }
-html.cjr #library .spritethumbs { width: 100%; max-height: calc(326 * var(--u)); }
+html.cjr #library .spritethumbs { width: 100%; max-height: calc(326 * var(--u));
+    /* Barra de scroll visible (el nucleo la ocultaba): el nino ve que hay mas */
+    scrollbar-width: thin; scrollbar-color: #F2B062 transparent; }
 html.cjr #library .spritethumbs .spritecc { margin: calc(6 * var(--u)) calc(12 * var(--u)) 0;
                                              width: calc(100% - 24 * var(--u)); }
 html.cjr #library .scrollbar { display: none !important; }
@@ -174,7 +176,10 @@ html.cjr .pagethumb .pagenum, html.cjr .pagethumb.on .pagenum, html.cjr .pagethu
 }
 
 /* Escenario: "la pantalla", con marco azul de la marca */
-html.cjr #stageframe { margin-top: calc(-58 * var(--u)); }
+/* Escenario centrado en el espacio entre la barra y la paleta, y en el
+   ancho de la ventana (el marco del nucleo deja a la izquierda lugar para
+   los numeros de la cuadricula, por eso se corre a la izquierda) */
+html.cjr #stageframe { margin-top: calc(-46 * var(--u)); left: calc(-16.5 * var(--u)); }
 html.cjr #stageframe .stage {
     border-radius: calc(12 * var(--u));
     box-shadow: 0 0 0 calc(8 * var(--u)) var(--azul), 0 0 0 calc(11 * var(--u)) var(--azulOsc),
@@ -183,13 +188,13 @@ html.cjr #stageframe .stage {
 
 /* ---------- Paleta de bloques ---------- */
 html.cjr #blockspalette {
-    margin: 0 var(--pad); padding: calc(10 * var(--u)) 0; box-sizing: content-box;
+    margin: 0 var(--pad); padding: calc(6 * var(--u)) 0; box-sizing: content-box;
     background: #fff !important; border: calc(3 * var(--u)) solid var(--azB); border-bottom: 0;
     border-radius: calc(22 * var(--u)) calc(22 * var(--u)) 0 0;
 }
 html.cjr #blockspalette .papercut { display: none; }
 html.cjr #blockspalette .categoryselector {
-    width: calc(340 * var(--u)); height: calc(84 * var(--u)); margin: calc(-10 * var(--u)) 0;
+    width: calc(340 * var(--u)); height: calc(76 * var(--u)); margin: calc(-6 * var(--u)) 0;
     background: var(--az); border-right: calc(3 * var(--u)) solid var(--azB);
     border-radius: calc(19 * var(--u)) 0 0 0; overflow: visible; vertical-align: top;
 }
@@ -199,7 +204,7 @@ html.cjr #blockspalette .categoryselector .catbkg { display: none; }
    dibujo blanco sale de scripts/categorias.mjs; las imagenes originales del
    nucleo se ocultan pero siguen ahi (el clic las usa). */
 html.cjr #selectors > div:not(.catbkg) {
-    top: calc(14 * var(--u)) !important; width: calc(46 * var(--u)) !important; height: calc(46 * var(--u)) !important;
+    top: calc(10 * var(--u)) !important; width: calc(46 * var(--u)) !important; height: calc(46 * var(--u)) !important;
     margin-left: calc(-1 * var(--u)); border-radius: calc(11 * var(--u)); cursor: pointer;
     background: var(--c) var(--i) center / 78% no-repeat;
     box-shadow: 0 calc(6 * var(--u)) 0 var(--cd), 0 calc(7 * var(--u)) calc(4 * var(--u)) rgba(0, 60, 100, .18),
@@ -208,7 +213,7 @@ html.cjr #selectors > div:not(.catbkg) {
 html.cjr #selectors > div:not(.catbkg) img { opacity: 0 !important; width: 100% !important; height: 100% !important;
     left: 0; top: 0; }
 html.cjr #selectors > div.selected {
-    top: calc(19 * var(--u)) !important; background-color: var(--cd);
+    top: calc(15 * var(--u)) !important; background-color: var(--cd);
     box-shadow: 0 calc(1 * var(--u)) 0 var(--cd), inset 0 calc(3 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, .22);
 }
 html.cjr #selectors > div:nth-child(2) { --c: #FFC933; --cd: #D99E00; --i: url(assets/cjr/cat-start.svg); }
@@ -226,7 +231,7 @@ html.cjr #blockspalette .palette {
 
 /* Deshacer / rehacer: arriba a la derecha del area de codigo */
 html.cjr #undocontrols {
-    top: calc(96 * var(--u)); right: calc(14 * var(--u)); width: auto; height: calc(40 * var(--u));
+    top: calc(88 * var(--u)); right: calc(14 * var(--u)); width: auto; height: calc(40 * var(--u));
     display: flex; gap: calc(8 * var(--u)); z-index: 20;
 }
 html.cjr #undocontrols > div {
