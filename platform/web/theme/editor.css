@@ -15,8 +15,12 @@ html.cjr {
     --fondo: #F5FAFC;
     --or: #FFEEDB; --orB: #FBCB91; --orL: #FCE1C1; --orD: #EE8A0C;
     --cel: #DDF4FC; --celB: #9EDCF2; --celL: #C6EBF8; --celD: #09A3D3;
-    --az: rgba(0, 107, 162, .09); --azB: rgba(0, 107, 162, .30);
-    --sombra: 0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(0, 80, 120, .12);
+    /* Tonos de la zona de codigo: celeste, como el panel de escenas */
+    --az: #E9F8FD; --azB: var(--celB);
+    /* Una sola sombra, chica y suave, para todas las secciones (paneles,
+       escenario y zona de codigo): con todo tan cerca, una sombra grande
+       ensucia el fondo */
+    --sombra: 0 calc(2 * var(--u)) calc(8 * var(--u)) rgba(0, 80, 120, .10);
     --pad: calc(14 * var(--u));
     /* Ancho de los paneles laterales: ocupan el espacio libre a los lados
        del escenario (que mide unos 520 de ancho), con un tope */
@@ -29,7 +33,7 @@ html.cjr body, html.cjr #frame { font-family: Montserrat, Roboto, sans-serif; co
 #cjr-topbar {
     position: relative; z-index: 30; display: flex; align-items: center; gap: calc(8 * var(--u));
     height: calc(62 * var(--u)); padding: 0 var(--pad); background: var(--azul);
-    box-shadow: 0 calc(2 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, .10);
+    box-shadow: var(--sombra);
 }
 #cjr-topbar .grow { flex: 1; }
 #cjr-topbar .sep { width: calc(2 * var(--u)); height: calc(30 * var(--u)); background: rgba(255, 255, 255, .2);
@@ -155,15 +159,15 @@ html.cjr #library .addsprite:active { transform: translateY(calc(3 * var(--u)));
    ya cuenta con el scrollTop de #pages al arrastrar una escena) */
 html.cjr #pages {
     top: calc(40 * var(--u)); left: 0; right: auto !important; margin: 0; width: 100%;
-    height: calc(100% - 48 * var(--u)); overflow-x: hidden; overflow-y: auto;
+    height: calc(100% - 42 * var(--u)); overflow-x: hidden; overflow-y: auto;
     scrollbar-width: thin; scrollbar-color: var(--celB) transparent;
 }
-html.cjr #pagecc { position: relative; top: 0; left: 0; width: 100%; height: auto; padding: calc(4 * var(--u)) 0 calc(6 * var(--u));
+html.cjr #pagecc { position: relative; top: 0; left: 0; width: 100%; height: auto; padding: calc(2 * var(--u)) 0 calc(4 * var(--u));
     text-align: center; }
 html.cjr #pagecc .pagethumb { position: relative; text-align: left; vertical-align: top; }
 html.cjr .pagethumb, html.cjr .pagethumb.on, html.cjr .pagethumb.off {
     background: #fff; border-radius: calc(12 * var(--u)); box-sizing: border-box;
-    border: calc(1.5 * var(--u)) solid var(--celL); margin-bottom: calc(8 * var(--u));
+    border: calc(1.5 * var(--u)) solid var(--celL); margin-bottom: calc(5 * var(--u));
 }
 html.cjr .pagethumb.on { border: calc(3 * var(--u)) solid var(--celD); box-shadow: 0 calc(3 * var(--u)) 0 var(--celB); }
 html.cjr .pagethumb.drop { background: var(--cel); border: calc(3 * var(--u)) dashed var(--celD); }
@@ -185,13 +189,16 @@ html.cjr #stageframe { margin-top: calc(-46 * var(--u)); left: calc(-16.5 * var(
 html.cjr #stageframe .stage {
     border-radius: calc(12 * var(--u));
     box-shadow: 0 0 0 calc(8 * var(--u)) var(--azul), 0 0 0 calc(11 * var(--u)) var(--azulOsc),
-        0 calc(10 * var(--u)) calc(26 * var(--u)) rgba(0, 80, 120, .25);
+        var(--sombra);
 }
 
 /* ---------- Paleta de bloques ---------- */
 html.cjr #blockspalette {
     margin: 0 var(--pad); padding: calc(6 * var(--u)) 0; box-sizing: content-box;
     background: #fff !important; border: calc(3 * var(--u)) solid var(--azB); border-bottom: 0;
+    /* paleta y area de codigo son una sola tarjeta: la sombra de cada una se
+       recorta donde se juntan */
+    box-shadow: var(--sombra); clip-path: inset(calc(-20 * var(--u)) calc(-20 * var(--u)) 0 calc(-20 * var(--u)));
     border-radius: calc(22 * var(--u)) calc(22 * var(--u)) 0 0;
 }
 html.cjr #blockspalette .papercut { display: none; }
@@ -248,8 +255,9 @@ html.cjr #undocontrols > div.pressed { background-color: var(--azB) !important; 
 html.cjr #scripts {
     left: var(--pad); right: var(--pad); box-sizing: border-box;
     border: calc(3 * var(--u)) solid var(--azB); border-top: calc(2 * var(--u)) dashed var(--azB);
+    box-shadow: var(--sombra); clip-path: inset(0 calc(-20 * var(--u)) calc(-20 * var(--u)) calc(-20 * var(--u)));
     border-radius: 0 0 calc(22 * var(--u)) calc(22 * var(--u));
-    background: #fff radial-gradient(circle, rgba(0, 107, 162, .16) calc(1.3 * var(--u)), transparent calc(1.6 * var(--u)))
+    background: #fff radial-gradient(circle, rgba(9, 163, 211, .28) calc(1.3 * var(--u)), transparent calc(1.6 * var(--u)))
         0 0 / calc(22 * var(--u)) calc(22 * var(--u));
 }
 
