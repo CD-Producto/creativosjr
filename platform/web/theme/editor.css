@@ -18,6 +18,9 @@ html.cjr {
     --az: rgba(0, 107, 162, .09); --azB: rgba(0, 107, 162, .30);
     --sombra: 0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(0, 80, 120, .12);
     --pad: calc(14 * var(--u));
+    /* Ancho de los paneles laterales: ocupan el espacio libre a los lados
+       del escenario (que mide unos 520 de ancho), con un tope */
+    --panel: min(calc((100vw - 520 * var(--u)) / 2 - 3 * var(--pad)), calc(250 * var(--u)));
 }
 html.cjr, html.cjr body, html.cjr #frame { background: var(--fondo) !important; }
 html.cjr body, html.cjr #frame { font-family: Montserrat, Roboto, sans-serif; color: var(--tinta); }
@@ -86,10 +89,15 @@ html.cjr #cjr-topbar .pnamefield:focus { box-shadow: 0 0 0 calc(3 * var(--u)) va
 /* La ficha del proyecto ya no hace falta: nombre y guardar estan en la barra */
 html.cjr #projectinfo, html.cjr #infobox { display: none !important; }
 
+/* El nucleo arrastra los bloques dentro de #dragDiv suponiendo que esta en
+   la esquina del editor; sin esto queda debajo de la barra y el bloque
+   arrastrado aparece desfasado hacia abajo. */
+html.cjr #dragDiv { top: 0; left: 0; }
+
 /* ---------- Zona superior: personajes, escenario, escenas ---------- */
 html.cjr .topsection { position: relative; height: calc(418 * var(--u)); background: none; }
 html.cjr .leftpanel, html.cjr .rightpanel {
-    position: absolute; top: var(--pad); height: calc(392 * var(--u)); width: calc(176 * var(--u));
+    position: absolute; top: var(--pad); height: calc(392 * var(--u)); width: var(--panel);
     box-sizing: border-box; border-radius: calc(22 * var(--u)); box-shadow: var(--sombra); z-index: 2;
 }
 html.cjr .leftpanel { left: var(--pad); background: var(--or); border: calc(3 * var(--u)) solid var(--orB); }
@@ -105,8 +113,8 @@ html.cjr .rightpanel::before { color: #00789F; }
 /* Lista de personajes */
 html.cjr #library { top: calc(48 * var(--u)) !important; left: 0 !important; width: 100%; overflow: visible; }
 html.cjr #library .spritethumbs { width: 100%; max-height: calc(326 * var(--u)); }
-html.cjr #library .spritethumbs .spritecc { margin: calc(6 * var(--u)) calc(10 * var(--u)) 0;
-                                             width: calc(150 * var(--u)); }
+html.cjr #library .spritethumbs .spritecc { margin: calc(6 * var(--u)) calc(12 * var(--u)) 0;
+                                             width: calc(100% - 24 * var(--u)); }
 html.cjr #library .scrollbar { display: none !important; }
 html.cjr .spritethumb, html.cjr .spritethumb.on, html.cjr .spritethumb.off, html.cjr .spritethumb.on.target,
 html.cjr .spritethumb.off.target {
@@ -117,8 +125,9 @@ html.cjr .spritethumb.on { border: calc(3 * var(--u)) solid var(--orD); box-shad
 html.cjr .spritethumb.target { border-style: dashed; border-color: var(--orD); }
 html.cjr .spritethumb .thumbcanvas { margin: calc(2 * var(--u)); }
 html.cjr .spritethumb .sname, html.cjr .spritethumb.on .sname, html.cjr .spritethumb.off .sname {
-    left: calc(68 * var(--u)); top: calc(22 * var(--u)); width: calc(48 * var(--u)); text-align: left;
-    font-family: inherit; font-size: calc(12 * var(--u)); line-height: calc(20 * var(--u)); color: var(--tinta);
+    left: calc(68 * var(--u)); top: calc(22 * var(--u)); width: calc(100% - 112 * var(--u)); text-align: left;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-family: inherit; font-weight: 600; font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); color: var(--tinta);
 }
 html.cjr .spritethumb.on .sname { top: calc(20.5 * var(--u)); left: calc(66.5 * var(--u)); }
 html.cjr .spritethumb .brush, html.cjr .spritethumb .brush:active {
@@ -137,8 +146,10 @@ html.cjr #library .addsprite {
 html.cjr #library .addsprite:active { transform: translateY(calc(3 * var(--u))); box-shadow: none; }
 
 /* Lista de escenas */
-html.cjr .pages { margin: 0; width: 100%; }
-html.cjr .pagescc { top: calc(44 * var(--u)); left: calc(12 * var(--u)); width: calc(146 * var(--u)); }
+/* Escenas centradas en el panel (el nucleo corre la lista con right: 1vw) */
+html.cjr #pages { left: 0; right: auto !important; margin: 0; width: 100%; }
+html.cjr #pagecc { top: calc(44 * var(--u)); left: 0; width: 100%; text-align: center; }
+html.cjr #pagecc .pagethumb { text-align: left; vertical-align: top; }
 html.cjr .pagethumb, html.cjr .pagethumb.on, html.cjr .pagethumb.off {
     background: #fff; border-radius: calc(12 * var(--u)); box-sizing: border-box;
     border: calc(1.5 * var(--u)) solid var(--celL); margin-bottom: calc(8 * var(--u));
@@ -172,28 +183,29 @@ html.cjr #blockspalette .categoryselector {
     border-radius: calc(19 * var(--u)) 0 0 0; overflow: visible; vertical-align: top;
 }
 html.cjr #blockspalette .categoryselector .catbkg { display: none; }
-/* Categorias con relieve: borde inferior grueso que desaparece al presionar */
+/* Categorias: cuadros de color con relieve (borde inferior grueso mas
+   oscuro). La elegida queda hundida: sin relieve y un poco mas abajo. El
+   dibujo blanco sale de scripts/categorias.mjs; las imagenes originales del
+   nucleo se ocultan pero siguen ahi (el clic las usa). */
 html.cjr #selectors > div:not(.catbkg) {
-    top: calc(12 * var(--u)) !important; width: calc(46 * var(--u)) !important; height: calc(48 * var(--u)) !important;
-    margin-left: calc(-2 * var(--u)); border-radius: calc(13 * var(--u)); overflow: hidden; cursor: pointer;
-    background: var(--c); box-shadow: 0 calc(6 * var(--u)) 0 var(--cd);
+    top: calc(14 * var(--u)) !important; width: calc(46 * var(--u)) !important; height: calc(46 * var(--u)) !important;
+    margin-left: calc(-1 * var(--u)); border-radius: calc(11 * var(--u)); cursor: pointer;
+    background: var(--c) var(--i) center / 78% no-repeat;
+    box-shadow: 0 calc(6 * var(--u)) 0 var(--cd), 0 calc(7 * var(--u)) calc(4 * var(--u)) rgba(0, 60, 100, .18),
+        inset 0 calc(2 * var(--u)) 0 rgba(255, 255, 255, .35);
 }
-html.cjr #selectors > div:not(.catbkg) img {
-    width: calc(60 * var(--u)) !important; height: calc(67 * var(--u)) !important;
-    left: calc(-7 * var(--u)); top: calc(-8 * var(--u));
-}
-html.cjr #selectors > div:not(.catbkg) img:first-child { visibility: hidden !important; }
-html.cjr #selectors > div:not(.catbkg) img:last-child { visibility: visible !important; }
+html.cjr #selectors > div:not(.catbkg) img { opacity: 0 !important; width: 100% !important; height: 100% !important;
+    left: 0; top: 0; }
 html.cjr #selectors > div.selected {
-    top: calc(18 * var(--u)) !important;
-    box-shadow: 0 0 0 calc(3 * var(--u)) #fff, 0 0 0 calc(6 * var(--u)) var(--azul);
+    top: calc(19 * var(--u)) !important; background-color: var(--cd);
+    box-shadow: 0 calc(1 * var(--u)) 0 var(--cd), inset 0 calc(3 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, .22);
 }
-html.cjr #selectors > div:nth-child(2) { --c: #FFD43B; --cd: #C9A100; }
-html.cjr #selectors > div:nth-child(3) { --c: #4B8FE2; --cd: #2B62A8; }
-html.cjr #selectors > div:nth-child(4) { --c: #C589DA; --cd: #8F55A6; }
-html.cjr #selectors > div:nth-child(5) { --c: #5CC56E; --cd: #2F8C42; }
-html.cjr #selectors > div:nth-child(6) { --c: #F6A54A; --cd: #C26F14; }
-html.cjr #selectors > div:nth-child(7) { --c: #EE3B3B; --cd: #A81F22; }
+html.cjr #selectors > div:nth-child(2) { --c: #FFC933; --cd: #D99E00; --i: url(assets/cjr/cat-start.svg); }
+html.cjr #selectors > div:nth-child(3) { --c: #4B8FE2; --cd: #2D66B4; --i: url(assets/cjr/cat-motion.svg); }
+html.cjr #selectors > div:nth-child(4) { --c: #C77FDB; --cd: #9150A8; --i: url(assets/cjr/cat-looks.svg); }
+html.cjr #selectors > div:nth-child(5) { --c: #4CC464; --cd: #2C8E40; --i: url(assets/cjr/cat-sound.svg); }
+html.cjr #selectors > div:nth-child(6) { --c: #F7A13C; --cd: #C86E0E; --i: url(assets/cjr/cat-flow.svg); }
+html.cjr #selectors > div:nth-child(7) { --c: #EE3B3B; --cd: #B0242A; --i: url(assets/cjr/cat-stop.svg); }
 /* Categorias y bloques siempre en la misma fila; si no entran todos los
    bloques, se recortan (el desplazamiento horizontal queda pendiente) */
 html.cjr #blockspalette { white-space: nowrap; }
@@ -217,15 +229,20 @@ html.cjr #undocontrols > div.pressed { background-color: var(--azB) !important; 
 /* ---------- Area de programas ---------- */
 html.cjr #scripts {
     left: var(--pad); right: var(--pad); box-sizing: border-box;
-    border: calc(3 * var(--u)) solid var(--azB); border-top: calc(2 * var(--u)) dashed var(--azB); border-bottom: 0;
+    border: calc(3 * var(--u)) solid var(--azB); border-top: calc(2 * var(--u)) dashed var(--azB);
+    border-radius: 0 0 calc(22 * var(--u)) calc(22 * var(--u));
     background: #fff radial-gradient(circle, rgba(0, 107, 162, .16) calc(1.3 * var(--u)), transparent calc(1.6 * var(--u)))
         0 0 / calc(22 * var(--u)) calc(22 * var(--u));
 }
 
 /* Miniatura para agregar una escena: boton "+" punteado */
 html.cjr .pagethumb#emptypage {
-    height: calc(56 * var(--u)); background: transparent url(assets/cjr/plus-blue.svg) center / calc(26 * var(--u))
+    width: calc(145 * var(--u)); height: calc(56 * var(--u)); background: transparent url(assets/cjr/plus-blue.svg) center / calc(26 * var(--u))
         no-repeat; border: calc(2.5 * var(--u)) dashed var(--celB); cursor: pointer;
 }
 html.cjr .pagethumb#emptypage .empty { display: none; }
 html.cjr .pagethumb#emptypage:active { background-color: var(--celL); }
+
+/* Flechas que avisan que hay codigo fuera de la vista: dentro del area de
+   codigo (el nucleo pone la de abajo fija al borde de la ventana) */
+html.cjr .scripts .bottomarrow { position: absolute; bottom: calc(6 * var(--u)); }

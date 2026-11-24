@@ -38,6 +38,47 @@ test('la barra tiene los botones del editor y vuelven a ella despues de pantalla
     }
 });
 
+test('el bloque arrastrado desde la paleta queda bajo el cursor', async () => {
+    const page = await newPage();
+    try {
+        await openLobby(page);
+        await createProject(page);
+        const box = await page.locator('#palette > div').nth(2).boundingBox();
+        const grab = {x: box.x + 20, y: box.y + 20};
+        await page.mouse.move(grab.x, grab.y);
+        await page.mouse.down();
+        const to = {x: grab.x - 150, y: grab.y + 200};
+        await page.mouse.move(grab.x - 50, grab.y + 60, {steps: 5});
+        await page.mouse.move(to.x, to.y, {steps: 5});
+        const dragged = await page.evaluate(() => {
+            const r = document.getElementById('dragDiv').firstElementChild.getBoundingClientRect();
+            return {x: r.x, y: r.y};
+        });
+        // El punto donde se tomo el bloque sigue a unos 20,20 de su esquina (el
+        // ultimo movimiento puede no haberse aplicado aun). Antes del arreglo
+        // quedaba 54 px mas abajo.
+        assert.ok(Math.abs(to.x - dragged.x - 20) <= 12, 'x: ' + (to.x - dragged.x));
+        assert.ok(Math.abs(to.y - dragged.y - 20) <= 12, 'y: ' + (to.y - dragged.y));
+        await page.mouse.up();
+        assert.deepEqual(page.errors, []);
+    } finally {
+        await page.close();
+    }
+});
+
+test('el area de codigo termina antes del borde de la ventana', async () => {
+    const page = await newPage();
+    try {
+        await openLobby(page);
+        await createProject(page);
+        const bottom = await page.evaluate(() => document.getElementById('scripts').getBoundingClientRect().bottom);
+        const height = await page.evaluate(() => window.innerHeight);
+        assert.ok(bottom < height - 4 && bottom > height - 40, bottom + ' / ' + height);
+    } finally {
+        await page.close();
+    }
+});
+
 test('el nombre del proyecto se edita en la barra y se guarda', async () => {
     const page = await newPage();
     try {

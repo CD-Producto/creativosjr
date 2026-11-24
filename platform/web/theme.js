@@ -11,6 +11,7 @@ import ScratchJr from '../../src/editor/ScratchJr.js';
 import UI from '../../src/editor/ui/UI.js';
 import Project from '../../src/editor/ui/Project.js';
 import Alert from '../../src/editor/ui/Alert.js';
+import Thumbs from '../../src/editor/ui/Thumbs.js';
 import IO from '../../src/tablet/IO.js';
 import OS from '../../src/tablet/OS.js';
 import {text} from './ui.js';
@@ -125,6 +126,8 @@ function setupBar () {
         };
     }
     moveTools();
+    fitScripts();
+    chooseBackgroundOnNewScene();
 
     document.querySelector('.leftpanel').setAttribute('data-title', text('sprites'));
     document.querySelector('.rightpanel').setAttribute('data-title', text('scenes'));
@@ -143,6 +146,31 @@ function setupBar () {
         quit.apply(UI, arguments);
         bar.style.display = '';
         moveTools();
+    };
+}
+
+// El nucleo estira el area de codigo hasta el borde de la ventana; la
+// acortamos para que se vea su borde inferior con el mismo margen que los
+// costados. (El contenido sigue usando el tamano original y se recorta.)
+function fitScripts () {
+    const scripts = document.getElementById('scripts');
+    if (!scripts) {
+        return;
+    }
+    const margin = 14 * scaleMultiplier;
+    const height = window.innerHeight - scripts.getBoundingClientRect().top - margin;
+    scripts.style.height = Math.round(height) + 'px';
+}
+
+// Agregar una escena abre la biblioteca de fondos para elegir el de la nueva
+// escena (en el original agregaba una escena en blanco).
+function chooseBackgroundOnNewScene () {
+    const add = Thumbs.clickOnEmptyPage;
+    Thumbs.clickOnEmptyPage = function (e) {
+        add.apply(Thumbs, arguments);
+        if (!ScratchJr.onHold) {
+            UI.addBackground(e);
+        }
     };
 }
 
