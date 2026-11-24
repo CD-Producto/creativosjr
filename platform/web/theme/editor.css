@@ -117,9 +117,14 @@ html.cjr #library .spritethumbs { width: 100%; max-height: calc(326 * var(--u));
     overflow-y: auto; }
 /* (el nucleo usa overflow scroll, que deja las flechas aunque no haya nada
    que desplazar; con auto la barra aparece solo si hace falta) */
-html.cjr #library .spritethumbs::-webkit-scrollbar { width: calc(7 * var(--u)) !important; }
-html.cjr #library .spritethumbs::-webkit-scrollbar-thumb { background: #FFCF95; border-radius: calc(4 * var(--u)); }
-html.cjr #library .spritethumbs::-webkit-scrollbar-thumb:hover { background: #FFDDB3; }
+/* Barra delgada con forma de pastilla, separada del borde del panel */
+html.cjr #library .spritethumbs::-webkit-scrollbar { width: calc(12 * var(--u)) !important; background: transparent; }
+html.cjr #library .spritethumbs::-webkit-scrollbar-track { margin: calc(4 * var(--u)) 0; }
+html.cjr #library .spritethumbs::-webkit-scrollbar-thumb {
+    background: #FFCF95; background-clip: padding-box; border-radius: calc(6 * var(--u));
+    border: calc(3 * var(--u)) solid transparent; border-left-width: calc(2 * var(--u)); border-right-width: calc(4 * var(--u));
+}
+html.cjr #library .spritethumbs::-webkit-scrollbar-thumb:hover { background-color: #FFDDB3; }
 html.cjr #library .spritethumbs::-webkit-scrollbar-button { display: none; }
 @supports not selector(::-webkit-scrollbar) {
     html.cjr #library .spritethumbs { scrollbar-width: thin; scrollbar-color: #FFCF95 transparent; }
