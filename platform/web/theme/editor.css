@@ -112,23 +112,11 @@ html.cjr .rightpanel::before { color: #00789F; }
 
 /* Lista de personajes */
 html.cjr #library { top: calc(48 * var(--u)) !important; left: 0 !important; width: 100%; overflow: visible; }
-html.cjr #library .spritethumbs { width: 100%; max-height: calc(326 * var(--u));
-    /* Barra de scroll visible (el nucleo la ocultaba): el nino ve que hay mas */
-    overflow-y: auto; }
-/* (el nucleo usa overflow scroll, que deja las flechas aunque no haya nada
-   que desplazar; con auto la barra aparece solo si hace falta) */
-/* Barra delgada con forma de pastilla, separada del borde del panel */
-html.cjr #library .spritethumbs::-webkit-scrollbar { width: calc(12 * var(--u)) !important; background: transparent; }
-html.cjr #library .spritethumbs::-webkit-scrollbar-track { margin: calc(4 * var(--u)) 0; }
-html.cjr #library .spritethumbs::-webkit-scrollbar-thumb {
-    background: #FFCF95; background-clip: padding-box; border-radius: calc(6 * var(--u));
-    border: calc(3 * var(--u)) solid transparent; border-left-width: calc(2 * var(--u)); border-right-width: calc(4 * var(--u));
-}
-html.cjr #library .spritethumbs::-webkit-scrollbar-thumb:hover { background-color: #FFDDB3; }
-html.cjr #library .spritethumbs::-webkit-scrollbar-button { display: none; }
-@supports not selector(::-webkit-scrollbar) {
-    html.cjr #library .spritethumbs { scrollbar-width: thin; scrollbar-color: #FFCF95 transparent; }
-}
+/* Barra de scroll visible (el nucleo la ocultaba), igual a la de Escenas
+   pero naranja. overflow auto: el nucleo usa scroll, que deja las flechas
+   aunque no haya nada que desplazar. */
+html.cjr #library .spritethumbs { width: 100%; max-height: calc(326 * var(--u)); overflow-y: auto;
+    scrollbar-width: thin; scrollbar-color: #FFCF95 transparent; }
 html.cjr #library .spritethumbs .spritecc { margin: calc(6 * var(--u)) calc(12 * var(--u)) 0;
                                              width: calc(100% - 24 * var(--u)); }
 html.cjr #library .scrollbar { display: none !important; }
