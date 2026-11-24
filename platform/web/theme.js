@@ -12,6 +12,7 @@ import UI from '../../src/editor/ui/UI.js';
 import Project from '../../src/editor/ui/Project.js';
 import Alert from '../../src/editor/ui/Alert.js';
 import Thumbs from '../../src/editor/ui/Thumbs.js';
+import Events from '../../src/utils/Events.js';
 import IO from '../../src/tablet/IO.js';
 import OS from '../../src/tablet/OS.js';
 import {text} from './ui.js';
@@ -128,6 +129,7 @@ function setupBar () {
     moveTools();
     fitScripts();
     chooseBackgroundOnNewScene();
+    nativeSpriteScroll();
 
     document.querySelector('.leftpanel').setAttribute('data-title', text('sprites'));
     document.querySelector('.rightpanel').setAttribute('data-title', text('scenes'));
@@ -171,6 +173,40 @@ function chooseBackgroundOnNewScene () {
         if (!ScratchJr.onHold) {
             UI.addBackground(e);
         }
+    };
+}
+
+// Lista de personajes: el nucleo la desplaza moviendo la lista (style.top) y
+// ademas el contenedor tiene scroll nativo (rueda del mouse). Mezclados, al
+// volver arriba con la rueda el primer personaje quedaba cortado. Aqui todo
+// usa solo el scroll nativo: mostrar el personaje elegido y arrastrar con el
+// dedo mueven scrollTop.
+function nativeSpriteScroll () {
+    const list = () => document.getElementById('spritecc');
+    UI.spriteInView = function (spr) {
+        const thumb = spr && spr.thumbnail;
+        const sc = list();
+        if (!thumb || !sc) {
+            return;
+        }
+        const box = sc.parentNode;
+        sc.style.top = '0px';
+        const top = sc.offsetTop + thumb.offsetTop;
+        const bottom = top + thumb.offsetHeight;
+        if (top < box.scrollTop) {
+            box.scrollTop = top - sc.offsetTop;
+        } else if (bottom > box.scrollTop + box.clientHeight) {
+            box.scrollTop = bottom - box.clientHeight + sc.offsetTop;
+        }
+        UI.needsScroll();
+    };
+    UI.spriteScolling = function (e) {
+        const pt = Events.getTargetPoint(e);
+        const delta = Events.dragmousey - pt.y;
+        Events.dragmousey = pt.y;
+        const sc = list();
+        sc.style.top = '0px';
+        sc.parentNode.scrollTop += delta;
     };
 }
 
