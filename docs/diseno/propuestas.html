@@ -76,6 +76,47 @@ svg.i { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-widt
                             border: 8px solid transparent; border-right-color: var(--yelB); border-left: 0; }
 .d .hello img.guide { height: 66px; margin-right: -6px; }
 
+/* ---------- Variante E: la D con los ajustes del equipo ----------
+   Se aplica junto con .d (clase "d e"). */
+.e { --or: #FFEEDB; --orB: #FBCB91; --orL: #FCE1C1; --orD: #EE8A0C;
+     --cel: #DDF4FC; --celB: #9EDCF2; --celL: #C6EBF8; --celD: #09A3D3;
+     --az: rgba(0, 107, 162, .09); --azB: rgba(0, 107, 162, .30); --azL: rgba(0, 107, 162, .16); }
+.e .top { height: 56px; }
+.e .btn { height: 40px; min-width: 40px; border-radius: 12px; }
+.e .btn svg { width: 22px; height: 22px; }
+.e .btn.flag { width: 56px; height: 44px; } .e .btn.stopb { width: 46px; height: 44px; }
+.e .btn.flag svg, .e .btn.stopb svg { width: 26px; height: 26px; }
+.e .pname { height: 40px; font-size: 16px; }
+.e .editor .row, .e.editor .row { height: 452px; }
+.e .side, .e .side.right { width: 178px; }
+.e .side { background: var(--or); border: 3px solid var(--orB); }
+.e .side h3 { color: #B35F00; }
+.e .sprite { border: 1.5px solid var(--orL); gap: 4px; padding: 6px; font-size: 13px; }
+.e .sprite .pic { width: 52px; } .e .sprite img { height: 54px; }
+.e .sprite.on { border: 3px solid var(--orD); box-shadow: 0 3px 0 var(--orB); }
+.e .sprite .edit { color: #C46F00; }
+.e .side.right { background: var(--cel); border-color: var(--celB); }
+.e .side.right h3 { color: #00789F; }
+.e .page { border: 1.5px solid var(--celL); }
+.e .page.on { border: 3px solid var(--celD); box-shadow: 0 3px 0 var(--celB); }
+.e .page .n { background: var(--celD); }
+/* Zona de programar en azul de la marca, clarito */
+.e .palette { border-color: var(--azB); height: 96px; }
+.e .cats { background: var(--az); border-right-color: var(--azB); gap: 8px; }
+/* Categorias con relieve: borde inferior grueso que desaparece al presionar */
+.e .cat { width: 46px; height: 46px; border-radius: 13px; background: var(--c); box-shadow: 0 6px 0 var(--cd);
+          transform: translateY(-3px); overflow: hidden; }
+.e .cat img { width: 56px; max-width: none; }
+.e .cat.on { transform: translateY(3px); box-shadow: 0 0 0 var(--cd), 0 0 0 3px #fff, 0 0 0 6px var(--azul); }
+.e .cat.k1 { --c: #FFD43B; --cd: #C9A100; } .e .cat.k2 { --c: #4B8FE2; --cd: #2B62A8; }
+.e .cat.k3 { --c: #C589DA; --cd: #8F55A6; } .e .cat.k4 { --c: #5CC56E; --cd: #2F8C42; }
+.e .cat.k5 { --c: #F6A54A; --cd: #C26F14; } .e .cat.k6 { --c: #EE3B3B; --cd: #A81F22; }
+.e .scrollbar { background: rgba(0, 107, 162, .08); }
+.e .scrollbar::before { background: var(--azB); }
+.e .code { border-color: var(--azB); height: 176px;
+           background: #fff radial-gradient(circle, rgba(0, 107, 162, .18) 1.3px, transparent 1.6px) 0 0 / 22px 22px; }
+.e .code .tools .btn, .e .code .who { background: var(--az); color: var(--azul); }
+
 /* ---------- Barra superior ---------- */
 .top { height: 70px; background: var(--bar); color: var(--barInk); display: flex; align-items: center;
        gap: 10px; padding: 0 18px; box-shadow: 0 2px 10px rgba(0,0,0,.06); position: relative; z-index: 2; }
@@ -214,7 +255,7 @@ svg.i { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-widt
 const params = new URLSearchParams(location.search);
 const variant = params.get('v') || 'a';
 const screen = params.get('p') || 'lobby';
-document.body.className = variant + ' ' + screen;
+document.body.className = (variant === 'e' ? 'd e' : variant) + ' ' + screen;
 const A = '../../static/assets/';
 
 // Iconos planos de trazo grueso
@@ -255,7 +296,7 @@ if (screen === 'lobby') {
     html = `<div class="top">${logo}<div class="grow"></div>
         <span class="btn">${icon('folder')} Abrir archivo</span>
         <span class="btn" title="Ajustes">${icon('gear')}</span></div>
-      <main><div class="hello"><h1>Mis proyectos</h1>${variant === 'd' ? '<img class="guide" src="mascota.png">' : ''}<div class="bubble">¡Hola! ¿Qué vamos a crear hoy?</div></div>
+      <main><div class="hello"><h1>Mis proyectos</h1>${variant === 'd' || variant === 'e' ? '<img class="guide" src="mascota.png">' : ''}<div class="bubble">¡Hola! ¿Qué vamos a crear hoy?</div></div>
       <div class="grid">
         <div class="card new"><div class="plus">${icon('plus')}</div>Nuevo proyecto</div>
         ${card('Mi primer juego', `<div class="scene"><div class="sun"></div>${mascot(70, 36, 12)}</div>`)}
@@ -295,12 +336,12 @@ if (screen === 'lobby') {
       </div>
       <div class="palette">
         <div class="cats">
-          <div class="cat"><img src="${A}categories/StartOn.svg"></div>
-          <div class="cat on"><img src="${A}categories/MotionOn.svg"></div>
-          <div class="cat"><img src="${A}categories/LooksOn.svg"></div>
-          <div class="cat"><img src="${A}categories/SoundOn.svg"></div>
-          <div class="cat"><img src="${A}categories/FlowOn.svg"></div>
-          <div class="cat"><img src="${A}categories/StopOn.svg"></div>
+          <div class="cat k1"><img src="${A}categories/StartOn.svg"></div>
+          <div class="cat on k2"><img src="${A}categories/MotionOn.svg"></div>
+          <div class="cat k3"><img src="${A}categories/LooksOn.svg"></div>
+          <div class="cat k4"><img src="${A}categories/SoundOn.svg"></div>
+          <div class="cat k5"><img src="${A}categories/FlowOn.svg"></div>
+          <div class="cat k6"><img src="${A}categories/StopOn.svg"></div>
         </div>
         <div class="blocks">${['Foward', 'Back', 'Up', 'Down', 'Right', 'Left', 'Hop', 'Home', 'Foward', 'Back']
             .map((b) => blk('blueCmd', b, true)).join('')}</div>
