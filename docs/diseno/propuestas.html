@@ -30,6 +30,52 @@ svg.i { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-widt
      --radius: 24px; --border: 0; --shadow: none;
      --btn: rgba(255,255,255,.16); --btnInk: #fff; --palette: #fff; --stageBorder: 6px solid var(--naranja); }
 
+/* ---------- Variante D: Paneles de color 2 (C + sombras de A) ----------
+   Cada zona tiene su color suave y un borde del mismo tono, mas oscuro.
+   El naranja queda solo para botones importantes. */
+.d { --bg: #F5FAFC; --bar: var(--azul); --barInk: #fff;
+     --radius: 22px; --border: 0; --shadow: 0 6px 18px rgba(0, 80, 120, .12);
+     --btn: rgba(255,255,255,.16); --btnInk: #fff;
+     --yel: #FFF6CF; --yelB: #EDD36B; --yelD: #C9A400;
+     --aq: #DDF3F6; --aqB: #9FD8E0; --aqD: #0089AA;
+     --cel: #D3F1FB; --celB: #8ED7F0; --celD: #09A3D3; }
+.d .side { background: var(--yel); border: 3px solid var(--yelB); }
+.d .side.right { background: var(--aq); border-color: var(--aqB); }
+.d .side h3 { color: #7A6200; }
+.d .side.right h3 { color: #006F86; }
+.d .sprite { border: 2px solid var(--yelB); }
+.d .sprite.on { border: 3px solid var(--yelD); background: #fff; box-shadow: 0 3px 0 var(--yelB); }
+.d .sprite .edit { color: #9A7B00; }
+.d .page { border: 2px solid var(--aqB); }
+.d .page.on { border: 3px solid var(--aqD); box-shadow: 0 3px 0 var(--aqB); }
+.d .page .n { background: var(--aqD); }
+/* El escenario es "la pantalla": marco azul de la marca */
+.d .stage { border: 8px solid var(--azul); box-shadow: 0 0 0 3px #00557F, var(--shadow); border-radius: 22px; }
+/* Paleta y codigo forman una sola tarjeta: "Programar" */
+.d .palette { background: #fff; border: 3px solid var(--celB); border-bottom: 0; padding: 0; gap: 0;
+              border-radius: var(--radius) var(--radius) 0 0; box-shadow: none; height: 92px; }
+.d .cats { background: var(--cel); height: 100%; padding: 0 12px; border-right: 3px solid var(--celB); }
+.d .cat { background: rgba(255,255,255,.55); }
+.d .cat.on { background: #fff; box-shadow: 0 0 0 3px var(--celD); }
+.d .blocks { padding-left: 12px; }
+.d .scrollbar { left: 352px; background: #E3F5FB; }
+.d .scrollbar::before { background: var(--celB); }
+.d .code { margin-top: 0; border: 3px solid var(--celB); border-top: 2px dashed var(--celB);
+           border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow); height: 166px;
+           background: #fff radial-gradient(circle, #D6EEF7 1.3px, transparent 1.6px) 0 0 / 22px 22px; }
+.d .code .tools .btn { background: var(--cel); color: var(--azul); }
+.d .code .who { background: var(--cel); border-radius: 12px; padding: 4px 12px 4px 6px; display: inline-flex; }
+/* Lobby */
+.d .card { background: #fff; border: 3px solid var(--celB); }
+.d .card .thumb { border: 2px solid #E3F5FB; }
+.d .actions span { background: var(--cel); color: var(--azul); }
+.d .actions span.del { background: #FDE7E6; color: #D9443E; }
+.d .new { background: var(--naranja); border: 3px solid #E07F00; }
+.d .hello .bubble { background: var(--yel); border: 3px solid var(--yelB); position: relative; }
+.d .hello .bubble::before { content: ''; position: absolute; left: -11px; top: 50%; margin-top: -8px;
+                            border: 8px solid transparent; border-right-color: var(--yelB); border-left: 0; }
+.d .hello img.guide { height: 66px; margin-right: -6px; }
+
 /* ---------- Barra superior ---------- */
 .top { height: 70px; background: var(--bar); color: var(--barInk); display: flex; align-items: center;
        gap: 10px; padding: 0 18px; box-shadow: 0 2px 10px rgba(0,0,0,.06); position: relative; z-index: 2; }
@@ -37,7 +83,7 @@ svg.i { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-widt
 .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 26px; letter-spacing: -.5px; }
 .logo img { height: 52px; }
 .logo .jr { color: var(--naranja); }
-.c .logo .cr { color: #fff; }
+.c .logo .cr, .d .logo .cr { color: #fff; }
 .logo .cr { color: var(--azul); }
 .btn { height: 48px; min-width: 48px; border-radius: 14px; background: var(--btn); color: var(--btnInk);
        display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px;
@@ -209,7 +255,7 @@ if (screen === 'lobby') {
     html = `<div class="top">${logo}<div class="grow"></div>
         <span class="btn">${icon('folder')} Abrir archivo</span>
         <span class="btn" title="Ajustes">${icon('gear')}</span></div>
-      <main><div class="hello"><h1>Mis proyectos</h1><div class="bubble">¡Hola! ¿Qué vamos a crear hoy?</div></div>
+      <main><div class="hello"><h1>Mis proyectos</h1>${variant === 'd' ? '<img class="guide" src="mascota.png">' : ''}<div class="bubble">¡Hola! ¿Qué vamos a crear hoy?</div></div>
       <div class="grid">
         <div class="card new"><div class="plus">${icon('plus')}</div>Nuevo proyecto</div>
         ${card('Mi primer juego', `<div class="scene"><div class="sun"></div>${mascot(70, 36, 12)}</div>`)}
