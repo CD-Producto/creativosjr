@@ -1,0 +1,75 @@
+// Subir una imagen PNG como personaje y como fondo (platform/web/upload.js).
+
+import {test, before, after} from 'node:test';
+import assert from 'node:assert/strict';
+import {setup, teardown, newPage, openLobby, createProject} from './helpers.mjs';
+
+before(setup);
+after(teardown);
+
+// PNG de prueba: un circulo rojo sobre fondo transparente
+async function makePng (page, w, h) {
+    const base64 = await page.evaluate(([w, h]) => {
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#E53935';
+        ctx.beginPath();
+        ctx.arc(w / 2, h / 2, Math.min(w, h) / 3, 0, Math.PI * 2);
+        ctx.fill();
+        return c.toDataURL('image/png').split(',')[1];
+    }, [w, h]);
+    return {name: 'pelota roja.png', mimeType: 'image/png', buffer: Buffer.from(base64, 'base64')};
+}
+
+async function uploadFrom (page, openLibrary, file) {
+    await page.click(openLibrary);
+    await page.waitForSelector('#cjr-upload', {state: 'visible'});
+    const chooser = page.waitForEvent('filechooser');
+    await page.click('#cjr-upload');
+    await (await chooser).setFiles(file);
+    await page.waitForFunction(() => document.querySelector('#layer1 image'));
+}
+
+async function saveDrawing (page) {
+    await page.click('#donecheck');
+    await page.waitForFunction(() => document.getElementById('paintframe').className.includes('disappear'));
+    await page.waitForTimeout(800);
+}
+
+test('subir un PNG como personaje: queda con su nombre y recortado por su silueta', async () => {
+    const page = await newPage();
+    try {
+        await openLobby(page);
+        await createProject(page);
+        await uploadFrom(page, '#library .addsprite', await makePng(page, 300, 200));
+        assert.equal(await page.inputValue('form[name=spriteform] input'), 'Pelota roja');
+        // La figura que recorta la imagen sigue la forma del circulo, no un rectangulo
+        const points = await page.evaluate(() =>
+            document.querySelector('#layer1 path[id^=pathborder_image]').getAttribute('d').split('L').length);
+        assert.ok(points > 8, 'contorno con ' + points + ' puntos');
+        await saveDrawing(page);
+        await page.waitForFunction(() => document.querySelectorAll('#spritecc .spritethumb').length === 2);
+        const name = await page.evaluate(() => window.ScratchJr.getSprite().name);
+        assert.equal(name, 'Pelota roja');
+        assert.deepEqual(page.errors, []);
+    } finally {
+        await page.close();
+    }
+});
+
+test('subir un PNG como fondo', async () => {
+    const page = await newPage();
+    try {
+        await openLobby(page);
+        await createProject(page);
+        await uploadFrom(page, '#setbkg', await makePng(page, 800, 600));
+        await saveDrawing(page);
+        const bkg = await page.evaluate(() => window.ScratchJr.stage.currentPage.md5);
+        assert.ok(bkg && bkg.endsWith('.svg'), 'fondo ' + bkg);
+        assert.deepEqual(page.errors, []);
+    } finally {
+        await page.close();
+    }
+});

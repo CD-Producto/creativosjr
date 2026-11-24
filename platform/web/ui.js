@@ -23,12 +23,14 @@ const TEXT = {
 Object.assign(TEXT.es, {
     saveShort: 'Guardar', play: 'Jugar', stop: 'Detener', home: 'Mis proyectos', full: 'Pantalla completa',
     grid: 'Cuadrícula', setbkg: 'Elegir fondo', addtext: 'Agregar texto', resetall: 'Volver a empezar',
-    sprites: 'Personajes', scenes: 'Escenas'
+    sprites: 'Personajes', scenes: 'Escenas',
+    upload: 'Subir imagen', uploadError: 'No se pudo usar esa imagen.', character: 'Personaje'
 });
 Object.assign(TEXT.en, {
     saveShort: 'Save', play: 'Play', stop: 'Stop', home: 'My projects', full: 'Full screen',
     grid: 'Grid', setbkg: 'Choose background', addtext: 'Add text', resetall: 'Start over',
-    sprites: 'Characters', scenes: 'Scenes'
+    sprites: 'Characters', scenes: 'Scenes',
+    upload: 'Upload image', uploadError: 'That image could not be used.', character: 'Character'
 });
 Object.assign(TEXT.pt, {saveShort: 'Guardar', sprites: 'Personagens', scenes: 'Cenas'});
 Object.assign(TEXT['pt-br'], {saveShort: 'Salvar', sprites: 'Personagens', scenes: 'Cenas'});
