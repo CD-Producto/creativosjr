@@ -65,6 +65,24 @@ test('el idioma se elige en una ventana emergente', async () => {
     }
 });
 
+test('acerca de: atribucion a ScratchJr y licencias', async () => {
+    const page = await newPage();
+    try {
+        await openLobby(page);
+        await page.click('#cjr-about');
+        assert.match(await page.textContent('.cjr-about-dialog blockquote'), /ScratchJr/);
+        assert.equal(await page.locator('.cjr-about-dialog .cjr-link').count(), 12);
+        // La licencia de ScratchJr esta incluida en la app
+        const license = await page.evaluate(async () => (await fetch('legal/ScratchJr-LICENSE.txt')).text());
+        assert.match(license, /Massachusetts Institute of Technology/);
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('.cjr-modal').count(), 0);
+        assert.deepEqual(page.errors, []);
+    } finally {
+        await page.close();
+    }
+});
+
 test('cambiar el nombre, duplicar y eliminar desde la tarjeta', async () => {
     const page = await newPage();
     try {

@@ -66,7 +66,6 @@ export async function query (page, stmt, values = []) {
 
 export async function openLobby (page) {
     await page.goto('/index.html');
-    await page.click('#startcode.show');
     await page.waitForURL('**/home.html*');
     await page.waitForSelector('#newproject');
 }

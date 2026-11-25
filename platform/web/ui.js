@@ -24,7 +24,16 @@ Object.assign(TEXT.es, {
     grid: 'Cuadrícula', setbkg: 'Elegir fondo', addtext: 'Agregar texto', resetall: 'Volver a empezar',
     sprites: 'Personajes', scenes: 'Escenas',
     upload: 'Subir imagen', uploadError: 'No se pudo usar esa imagen.', character: 'Personaje',
-    openShort: 'Abrir archivo', language: 'Idioma', close: 'Cerrar', hello: '¡Hola! ¿Qué vamos a crear hoy?',
+    openShort: 'Abrir archivo', language: 'Idioma', close: 'Cerrar', about: 'Acerca de CreativosJr',
+    aboutStatement: 'CreativosJr es la versión de ScratchJr de Creativos Digitales para sus clases. Está basada en el ' +
+        'código abierto de ScratchJr, pero no es un producto oficial de ScratchJr ni está afiliada a sus creadores.',
+    aboutCreators: 'ScratchJr, un entorno de programación visual para niños pequeños, fue creado por el grupo de ' +
+        'investigación DevTech de la Universidad Tufts (hoy en Boston College), el grupo Lifelong Kindergarten del ' +
+        'MIT Media Lab y Playful Invention Company. Hoy lo mantienen DevTech y la Scratch Foundation, que lo ofrecen ' +
+        'gratis y abierto para que todos los niños puedan aprender a programar. ¡Gracias!',
+    aboutOrgs: 'ScratchJr y sus creadores', aboutLicenses: 'Licencias del software',
+    aboutTrademark: 'Scratch, ScratchJr y el Gato de Scratch son marcas del MIT. Aquí solo se nombran para indicar ' +
+        'el origen del código.', hello: '¡Hola! ¿Qué vamos a crear hoy?',
     newProject: 'Nuevo proyecto', rename: 'Cambiar nombre', duplicate: 'Duplicar', download: 'Descargar archivo',
     delete: 'Eliminar', cancel: 'Cancelar', deleteAsk: '¿Eliminar el proyecto «%s»?', copyName: '%s (copia)'
 });
@@ -33,7 +42,17 @@ Object.assign(TEXT.en, {
     grid: 'Grid', setbkg: 'Choose background', addtext: 'Add text', resetall: 'Start over',
     sprites: 'Characters', scenes: 'Scenes',
     upload: 'Upload image', uploadError: 'That image could not be used.', character: 'Character',
-    openShort: 'Open file', language: 'Language', close: 'Close', hello: 'Hi! What shall we create today?',
+    openShort: 'Open file', language: 'Language', close: 'Close', about: 'About CreativosJr',
+    aboutStatement: 'CreativosJr is the version of ScratchJr that Creativos Digitales uses in its classes. It is ' +
+        'based on the open-source ScratchJr code, but it is not an official ScratchJr product and is not affiliated ' +
+        'with its creators.',
+    aboutCreators: 'ScratchJr, a visual programming environment for young children, was created by the DevTech ' +
+        'Research Group at Tufts University (now at Boston College), the Lifelong Kindergarten Group at the MIT Media ' +
+        'Lab and Playful Invention Company. It is now run by DevTech and the Scratch Foundation, who keep it free and ' +
+        'open so every child can learn to code. Thank you!',
+    aboutOrgs: 'ScratchJr and its creators', aboutLicenses: 'Software licenses',
+    aboutTrademark: 'Scratch, ScratchJr and the Scratch Cat are trademarks of MIT. They are named here only to ' +
+        'describe where the code comes from.', hello: 'Hi! What shall we create today?',
     newProject: 'New project', rename: 'Rename', duplicate: 'Duplicate', download: 'Download file',
     delete: 'Delete', cancel: 'Cancel', deleteAsk: 'Delete the project “%s”?', copyName: '%s (copy)'
 });

@@ -28,8 +28,8 @@ test('en una tablet: crear, programar con el dedo, ejecutar y guardar', async ()
     const page = await newPage({hasTouch: true, isMobile: true, viewport: {width: 1280, height: 800}});
     try {
         await page.goto('/index.html');
-        await page.tap('#startcode.show');
         await page.waitForURL('**/home.html*');
+        await page.waitForSelector('#newproject');
         await page.tap('#newproject');
         await waitForEditor(page);
 

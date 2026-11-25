@@ -8,7 +8,6 @@ import MediaLib from '../tablet/MediaLib';
 import {indexMain} from './index';
 import {homeMain} from './home';
 import {editorMain} from './editor';
-import {gettingStartedMain} from './gettingstarted';
 
 function loadSettings (settingsRoot, whenDone) {
     IO.requestFromServer(settingsRoot + 'settings.json', (result) => {
@@ -23,8 +22,7 @@ window.onload = () => {
     // are asynchronously loaded. This is overwritten per HTML page below.
     let entryFunction = () => {};
 
-    // Root directory for includes. Needed in case we are in the inapp-help
-    // directory (and root becomes '../')
+    // Directorio raiz de settings, idiomas y biblioteca
     let root = './';
 
     // scratchJrPage is defined in the HTML pages
@@ -33,13 +31,7 @@ window.onload = () => {
     // Load CSS and set root/entryFunction for all pages
     switch (page) {
     case 'index':
-        // Index page (splash screen)
-        preprocessAndLoadCss('css', 'css/font.css');
-        preprocessAndLoadCss('css', 'css/base.css');
-        preprocessAndLoadCss('css', 'css/start.css');
-        preprocessAndLoadCss('css', 'css/thumbs.css');
-        /* For parental gate. These CSS properties should be refactored */
-        preprocessAndLoadCss('css', 'css/editor.css');
+        // Arranque: prepara la app y pasa a "Mis proyectos"
         entryFunction = () => OS.waitForInterface(function () {
             var assets = Object.keys(MediaLib.keys).join(',');
             OS.registerLibraryAssets(MediaLib.version, assets, indexMain);
@@ -64,13 +56,6 @@ window.onload = () => {
         preprocessAndLoadCss('css', 'css/librarymodal.css');
         preprocessAndLoadCss('css', 'css/paintlook.css');
         entryFunction = () => OS.waitForInterface(editorMain);
-        break;
-    case 'gettingStarted':
-        // Getting started video page
-        preprocessAndLoadCss('css', 'css/font.css');
-        preprocessAndLoadCss('css', 'css/base.css');
-        preprocessAndLoadCss('css', 'css/gs.css');
-        entryFunction = () => OS.waitForInterface(gettingStartedMain);
         break;
     }
 

@@ -65,9 +65,6 @@ function createBar () {
     bar.id = 'cjr-lobbybar';
     const logo = element('div', 'cjr-logo', bar);
     logo.innerHTML = '<img src="assets/cjr/mascota.png" alt=""><span><b>Creativos</b><i>Jr</i></span>';
-    logo.onclick = () => {
-        window.location.href = 'index.html?back=yes';
-    };
     element('div', 'grow', bar);
     const open = button('cjr-open', text('open'), bar, () => {
         share.pickAndImport().catch((e) => {
@@ -80,25 +77,52 @@ function createBar () {
     const language = button('cjr-language', text('language'), bar, openLanguages);
     language.id = 'cjr-language';
     language.textContent = currentLanguage();
+    const about = button('cjr-about', text('about'), bar, openAbout);
+    about.id = 'cjr-about';
 }
+
+// Ventana emergente generica: fondo oscuro y difuminado, X para cerrar;
+// tambien se cierra con Escape o tocando afuera.
+function modal (className, title) {
+    const back = element('div', 'cjr-modal', document.body);
+    const box = element('div', 'cjr-dialog ' + className, back);
+    const onKey = (e) => {
+        if (e.key === 'Escape') {
+            close();
+        }
+    };
+    const close = () => {
+        back.remove();
+        document.removeEventListener('keydown', onKey);
+    };
+    document.addEventListener('keydown', onKey);
+    back.addEventListener('click', (e) => {
+        if (e.target === back) {
+            close();
+        }
+    });
+    const x = element('button', 'cjr-close', box);
+    x.title = text('close');
+    x.onclick = close;
+    element('h2', null, box).textContent = title;
+    return {box, close};
+}
+
+// Bandera de cada idioma (assets/cjr/flags)
+const FLAGS = {es: 'es', en: 'gb', it: 'it', fr: 'fr', pt: 'pt', 'pt-br': 'br'};
 
 // Ventana emergente para elegir el idioma
 function openLanguages () {
     ScratchAudio.sndFX('tap.wav');
-    const back = element('div', 'cjr-modal', document.body);
-    const box = element('div', 'cjr-dialog cjr-languages', back);
-    const close = () => back.remove();
-    const x = element('button', 'cjr-close', box);
-    x.title = text('close');
-    x.onclick = close;
-    const title = element('h2', null, box);
-    title.textContent = text('language');
+    const {box, close} = modal('cjr-languages', text('language'));
     const list = element('div', 'cjr-language-list', box);
     const locales = window.Settings.supportedLocales;
     const current = currentLanguage();
     for (const name of Object.keys(locales)) {
         const option = element('button', name === current ? 'selected' : '', list);
-        option.textContent = name;
+        const flag = element('span', 'flag', option);
+        flag.style.backgroundImage = 'url(assets/cjr/flags/' + (FLAGS[locales[name].toLowerCase()] || 'es') + '.svg)';
+        element('span', 'name', option).textContent = name;
         option.onclick = () => {
             if (name === current) {
                 close();
@@ -108,17 +132,54 @@ function openLanguages () {
             window.location.reload();
         };
     }
-    back.addEventListener('click', (e) => {
-        if (e.target === back) {
-            close();
-        }
-    });
-    document.addEventListener('keydown', function onKey (e) {
-        if (e.key === 'Escape') {
-            close();
-            document.removeEventListener('keydown', onKey);
-        }
-    });
+}
+
+// Acerca de: atribucion a ScratchJr y licencias de lo que usa la app
+const LINKS = [
+    ['ScratchJr', 'scratchjr.org', 'https://www.scratchjr.org'],
+    ['Scratch Foundation', 'scratchfoundation.org', 'https://www.scratchfoundation.org'],
+    ['DevTech Research Group', 'Boston College', 'https://sites.bc.edu/devtech/'],
+    ['Lifelong Kindergarten', 'MIT Media Lab', 'https://www.media.mit.edu/groups/lifelong-kindergarten/']
+];
+
+const COMPONENTS = [
+    ['ScratchJr', 'BSD 3-Clause', 'legal/ScratchJr-LICENSE.txt'],
+    ['Montserrat', 'SIL Open Font License 1.1', 'assets/fonts/Montserrat-OFL.txt'],
+    ['ImageTracer.js', 'Unlicense', 'https://github.com/jankovicsandras/imagetracerjs'],
+    ['sql.js', 'MIT', 'https://github.com/sql-js/sql.js'],
+    ['JSZip', 'MIT', 'https://github.com/Stuk/jszip'],
+    ['Snap.svg', 'Apache 2.0 / MIT', 'https://github.com/adobe-webplatform/Snap.svg'],
+    ['intl-messageformat', 'BSD 3-Clause', 'https://github.com/formatjs/formatjs'],
+    ['blueimp-md5', 'MIT', 'https://github.com/blueimp/JavaScript-MD5']
+];
+
+function link (parent, href, title, detail) {
+    const a = element('a', 'cjr-link', parent);
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    element('b', null, a).textContent = title;
+    element('small', null, a).textContent = detail;
+    return a;
+}
+
+function openAbout () {
+    ScratchAudio.sndFX('tap.wav');
+    const {box} = modal('cjr-about-dialog', text('about'));
+    const body = element('div', 'cjr-about-body', box);
+    element('blockquote', null, body).textContent = text('aboutStatement');
+    element('p', null, body).textContent = text('aboutCreators');
+    element('h3', null, body).textContent = text('aboutOrgs');
+    const orgs = element('div', 'cjr-links', body);
+    for (const [title, detail, href] of LINKS) {
+        link(orgs, href, title, detail);
+    }
+    element('h3', null, body).textContent = text('aboutLicenses');
+    const licenses = element('div', 'cjr-links', body);
+    for (const [title, license, href] of COMPONENTS) {
+        link(licenses, href, title, license);
+    }
+    element('p', 'cjr-trademark', body).textContent = text('aboutTrademark');
 }
 
 // Saludo junto al titulo "Mis proyectos". Cuando exista la mascota infantil

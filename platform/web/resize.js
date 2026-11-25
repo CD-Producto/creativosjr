@@ -72,10 +72,7 @@ function reload () {
     } catch (e) {
         // sin almacenamiento de sesion: se recarga con el telon normal
     }
-    if (page === 'index') {
-        // "back" evita repetir la animacion de bienvenida
-        window.location.href = 'index.html?back=yes';
-    } else if (page === 'editor' && window.ScratchJr && window.ScratchJr.saveProject) {
+    if (page === 'editor' && window.ScratchJr && window.ScratchJr.saveProject) {
         window.ScratchJr.saveProject(null, () => window.location.reload());
     } else {
         window.location.reload();

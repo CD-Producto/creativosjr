@@ -80,10 +80,6 @@ export default class Lobby {
         Home.init();
     }
 
-    static goHome () {
-        window.location.href = 'index.html?back=true';
-    }
-
     static refresh () {
         if (gn('wrapc') !== null) { // Check if we're on the lobby page
             Lobby.setPage('home');

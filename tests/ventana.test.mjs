@@ -142,13 +142,12 @@ test('en una ventana angosta todo se encoge junto: nada se superpone ni se sale'
     }
 });
 
-test('la pantalla de inicio no recorta sus botones en una ventana angosta', async () => {
-    const page = await newPage({viewport: {width: 480, height: 800}});
+test('la app abre directo en Mis proyectos', async () => {
+    const page = await newPage();
     try {
         await page.goto('/index.html');
-        await page.waitForSelector('#startcode.show');
-        const size = await page.evaluate(() => getComputedStyle(document.getElementById('startcode')).backgroundSize);
-        assert.equal(size, 'contain');
+        await page.waitForURL('**/home.html*');
+        await page.waitForSelector('#newproject');
         assert.deepEqual(page.errors, []);
     } finally {
         await page.close();
