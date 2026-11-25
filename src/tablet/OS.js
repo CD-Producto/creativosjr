@@ -2,7 +2,6 @@ import {isiOS, isAndroid, gn} from '../utils/lib';
 import IO from './IO';
 import iOS from './iOS';
 import Android from './Android';
-import Lobby from '../lobby/Lobby';
 import Alert from '../editor/ui/Alert';
 import ScratchAudio from '../utils/ScratchAudio';
 
@@ -277,11 +276,6 @@ export default class OS {
 
     static pageError (desc) {
         console.log('XCODE ERROR:', desc); // eslint-disable-line no-console
-        if (window.location.href.indexOf('home.html') > -1) {
-            if (Lobby.errorTimer) {
-                Lobby.errorLoading(desc);
-            }
-        }
     }
 }
 

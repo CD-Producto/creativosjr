@@ -17,29 +17,14 @@
     "categoryStopColor": "#D62222",
     "paletteBlockShadowOpacity": 0.8,
     "autoSaveInterval": 30000,
-    "defaultLocale": "en",
-    "defaultLocaleShort": "en",
+    "defaultLocale": "es",
+    "defaultLocaleShort": "es",
     "supportedLocales": {
-        "Català": "ca",
-        "Cymraeg": "cy",
-        "Dansk": "da",
-        "Deutsch": "de",
-        "Ελληνικά": "el",
-        "English": "en",
         "Español": "es",
-        "Français": "fr",
+        "English": "en",
         "Italiano": "it",
-        "Nederlands": "nl",
-        "にほんご": "ja",
-        "Norsk": "no",
-        "Polski": "pl",
+        "Français": "fr",
         "Português": "pt",
-        "Português BR": "pt-br",
-        "Svenska": "sv",
-        "ไทย": "th",
-        "Türkçe": "tr",
-        "简体中文": "zh-cn",
-        "繁體中文": "zh-tw"
-    },
-    "settingsPageDisabled": false
+        "Português BR": "pt-br"
+    }
 }

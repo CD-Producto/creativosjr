@@ -83,7 +83,9 @@ export default class Localization {
     static includeLocales (localizationRoot, whenDone) {
         var localizationCookie = Cookie.get('localization');
 
-        if (localizationCookie === null) {
+        // CreativosJr: un idioma guardado que ya no se incluye en la app vuelve al del navegador
+        var supported = Object.keys(window.Settings.supportedLocales).map((k) => window.Settings.supportedLocales[k]);
+        if (localizationCookie === null || supported.indexOf(localizationCookie) < 0) {
             currentLocale = this.determineLocaleFromBrowser();
         } else {
             currentLocale = localizationCookie;

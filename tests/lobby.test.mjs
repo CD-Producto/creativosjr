@@ -24,20 +24,41 @@ test('barra, saludo y tarjetas con sus cuatro botones', async () => {
     const page = await newPage();
     try {
         await openLobby(page);
-        for (const id of ['cjr-lobbybar', 'cjr-open', 'cjr-gear']) {
+        for (const id of ['cjr-lobbybar', 'cjr-open', 'cjr-language']) {
             assert.ok(await page.locator('#' + id).isVisible(), id);
         }
-        assert.equal(await page.locator('#cjr-home').isVisible(), false, 'sin "Mis proyectos" en la barra');
-        assert.equal(await page.locator('#helptab').isVisible(), false, 'sin pestana de ayuda');
-        assert.equal(await page.locator('#booktab').isVisible(), false, 'sin guias');
+        assert.equal(await page.locator('#helptab, #booktab, #geartab').count(), 0, 'sin ayuda, guias ni ajustes');
         assert.match(await page.locator('.cjr-hello .bubble').textContent(), /Hola/);
         await makeProject(page);
         assert.equal(await card(page).locator('.cjr-btn').count(), 4);
-        // Ajustes y vuelta
-        await page.click('#cjr-gear');
-        await page.waitForSelector('.languagebuttons');
-        await page.click('#cjr-home');
-        await page.waitForSelector('.projectthumb:not(#newproject)');
+        assert.deepEqual(page.errors, []);
+    } finally {
+        await page.close();
+    }
+});
+
+test('el idioma se elige en una ventana emergente', async () => {
+    const page = await newPage();
+    try {
+        await openLobby(page);
+        assert.equal(await page.textContent('#cjr-language'), 'Español');
+        await page.click('#cjr-language');
+        const options = page.locator('.cjr-language-list button');
+        assert.deepEqual(await options.allTextContents(),
+            ['Español', 'English', 'Italiano', 'Français', 'Português', 'Português BR']);
+        assert.equal(await page.textContent('.cjr-language-list .selected'), 'Español');
+        // Se cierra con la X
+        await page.click('.cjr-close');
+        assert.equal(await page.locator('.cjr-modal').count(), 0);
+        // Cambiar a ingles y volver a espanol
+        await page.click('#cjr-language');
+        await Promise.all([page.waitForNavigation(), options.nth(1).click()]);
+        await page.waitForSelector('#cjr-open');
+        assert.equal(await page.textContent('#cjr-open'), 'Open file');
+        await page.click('#cjr-language');
+        await Promise.all([page.waitForNavigation(), page.locator('.cjr-language-list button').nth(0).click()]);
+        await page.waitForSelector('#cjr-open');
+        assert.equal(await page.textContent('#cjr-open'), 'Abrir archivo');
         assert.deepEqual(page.errors, []);
     } finally {
         await page.close();

@@ -1,10 +1,10 @@
 // Piel de CreativosJr para "Mis proyectos" (propuesta E).
 //
 // Los estilos estan en theme/lobby.css. Aqui se arma la barra superior
-// (logo, Abrir archivo, Ajustes), el saludo de la mascota y, en cada
-// proyecto, botones visibles para cambiar el nombre, duplicar, descargar y
-// eliminar (en el original solo se podia eliminar manteniendo presionado).
-// Las pestanas de ayuda y de guias del original se ocultan.
+// (logo, Abrir archivo, Idioma), el saludo y, en cada proyecto, botones
+// visibles para cambiar el nombre, duplicar, descargar y eliminar (en el
+// original solo se podia eliminar manteniendo presionado). El idioma se
+// elige en una ventana emergente.
 
 import fontsCss from './theme/fonts.css';
 import css from './theme/lobby.css';
@@ -15,6 +15,8 @@ import OS from '../../src/tablet/OS.js';
 import IO from '../../src/tablet/IO.js';
 import Project from '../../src/editor/ui/Project.js';
 import ScratchAudio from '../../src/utils/ScratchAudio.js';
+import Localization from '../../src/utils/Localization.js';
+import Cookie from '../../src/utils/Cookie.js';
 import * as share from './share.js';
 import {text} from './ui.js';
 
@@ -51,13 +53,10 @@ function button (className, title, parent, onclick) {
 
 // ---------- Barra superior ----------
 
-// El nucleo ignora el cambio de pagina durante el segundo que tarda en armar
-// la lista de proyectos: se reintenta hasta que lo acepte.
-function goTo (page, attempts = 15) {
-    Lobby.setPage(page);
-    if (document.documentElement.getAttribute('data-page') !== page && attempts > 0) {
-        setTimeout(() => goTo(page, attempts - 1), 100);
-    }
+function currentLanguage () {
+    const locales = window.Settings.supportedLocales;
+    const current = String(Localization.currentLocale || '').toLowerCase();
+    return Object.keys(locales).find((name) => locales[name].toLowerCase() === current) || '';
 }
 
 function createBar () {
@@ -70,9 +69,6 @@ function createBar () {
         window.location.href = 'index.html?back=yes';
     };
     element('div', 'grow', bar);
-    const home = button('cjr-home', text('home'), bar, () => goTo('home'));
-    home.id = 'cjr-home';
-    home.textContent = text('home');
     const open = button('cjr-open', text('open'), bar, () => {
         share.pickAndImport().catch((e) => {
             console.error('No se pudo importar el proyecto', e); // eslint-disable-line no-console
@@ -81,16 +77,66 @@ function createBar () {
     });
     open.id = 'cjr-open';
     open.textContent = text('openShort');
-    const gear = button('cjr-gear', text('settings'), bar, () => goTo('gear'));
-    gear.id = 'cjr-gear';
+    const language = button('cjr-language', text('language'), bar, openLanguages);
+    language.id = 'cjr-language';
+    language.textContent = currentLanguage();
 }
 
-// Saludo de la mascota junto al titulo "Mis proyectos"
+// Ventana emergente para elegir el idioma
+function openLanguages () {
+    ScratchAudio.sndFX('tap.wav');
+    const back = element('div', 'cjr-modal', document.body);
+    const box = element('div', 'cjr-dialog cjr-languages', back);
+    const close = () => back.remove();
+    const x = element('button', 'cjr-close', box);
+    x.title = text('close');
+    x.onclick = close;
+    const title = element('h2', null, box);
+    title.textContent = text('language');
+    const list = element('div', 'cjr-language-list', box);
+    const locales = window.Settings.supportedLocales;
+    const current = currentLanguage();
+    for (const name of Object.keys(locales)) {
+        const option = element('button', name === current ? 'selected' : '', list);
+        option.textContent = name;
+        option.onclick = () => {
+            if (name === current) {
+                close();
+                return;
+            }
+            Cookie.set('localization', locales[name]);
+            window.location.reload();
+        };
+    }
+    back.addEventListener('click', (e) => {
+        if (e.target === back) {
+            close();
+        }
+    });
+    document.addEventListener('keydown', function onKey (e) {
+        if (e.key === 'Escape') {
+            close();
+            document.removeEventListener('keydown', onKey);
+        }
+    });
+}
+
+// Saludo junto al titulo "Mis proyectos". Cuando exista la mascota infantil
+// de la app, poner aqui su imagen (por ahora solo el globo, sin repetir la
+// mascota de la marca que ya esta en el logo).
+const GREETING_MASCOT = null;
+
 function createGreeting () {
     const section = document.getElementById('topsection');
     const hello = element('div', 'cjr-hello', section);
-    hello.innerHTML = '<img src="assets/cjr/mascota.png" alt=""><span class="bubble"></span>';
-    hello.querySelector('.bubble').textContent = text('hello');
+    if (GREETING_MASCOT) {
+        hello.classList.add('with-mascot');
+        const img = element('img', null, hello);
+        img.src = GREETING_MASCOT;
+        img.alt = '';
+    }
+    const bubble = element('span', 'bubble', hello);
+    bubble.textContent = text('hello');
 }
 
 // ---------- Tarjetas de proyectos ----------
@@ -229,25 +275,14 @@ function wrapHome () {
     };
 }
 
-// La pagina actual (proyectos o ajustes) como clase en <html>, para la barra
-function trackPage () {
-    const changePage = Lobby.changePage;
-    Lobby.changePage = function (page) {
-        changePage.apply(Lobby, arguments);
-        document.documentElement.setAttribute('data-page', page);
-    };
-}
-
 if (window.scratchJrPage === 'home') {
     const root = document.documentElement;
     root.classList.add('cjr');
-    root.setAttribute('data-page', 'home');
     root.style.setProperty('--u', scaleMultiplier + 'px');
     const style = document.createElement('style');
     style.textContent = fontsCss + css;
     document.head.appendChild(style);
     wrapHome();
-    trackPage();
     // Los textos dependen del idioma, que se carga justo antes de appinit
     const appinit = Lobby.appinit;
     Lobby.appinit = function () {

@@ -18,7 +18,7 @@ html.cjr #topbar {
     height: var(--bar); background: var(--azul); background-image: none; border: 0;
     box-shadow: var(--sombra); -webkit-box-shadow: var(--sombra);
 }
-/* Pestanas del original: inicio, ayuda, guias y ajustes (los ajustes pasan al engranaje) */
+/* Logo del original (lo reemplaza el de CreativosJr) */
 html.cjr #topbar > ul { display: none !important; }
 #cjr-lobbybar {
     display: flex; align-items: center; gap: calc(10 * var(--u)); height: 100%; padding: 0 calc(18 * var(--u));
@@ -39,11 +39,7 @@ html.cjr #topbar > ul { display: none !important; }
 #cjr-lobbybar .cjr-btn::before { content: ''; width: calc(22 * var(--u)); height: calc(22 * var(--u)); flex: none;
     background: var(--icon) center / contain no-repeat; }
 #cjr-lobbybar .cjr-open { --icon: url(assets/cjr/folder-white.svg); }
-#cjr-lobbybar .cjr-home { --icon: url(assets/cjr/home-white.svg); }
-#cjr-lobbybar .cjr-gear { --icon: url(assets/cjr/gear-white.svg); padding: 0; justify-content: center; }
-/* "Mis proyectos" en la barra solo cuando se esta en otra pagina (ajustes) */
-html.cjr[data-page="home"] #cjr-lobbybar .cjr-home { display: none; }
-html.cjr:not([data-page="home"]) #cjr-lobbybar .cjr-gear { background: rgba(255, 255, 255, .34); }
+#cjr-lobbybar .cjr-language { --icon: url(assets/cjr/globe-white.svg); }
 
 /* ---------- Titulo "Mis proyectos" y saludo ---------- */
 html.cjr .topsection { margin-top: var(--bar); z-index: 50; }
@@ -60,11 +56,13 @@ html.cjr .topsection:not(.home) .cjr-hello { display: none; }
 html.cjr .cjr-hello { display: flex; align-items: center; }
 html.cjr .cjr-hello img { height: calc(58 * var(--u)); margin-right: calc(-4 * var(--u)); }
 html.cjr .cjr-hello .bubble {
-    position: relative; margin-left: calc(10 * var(--u)); padding: calc(9 * var(--u)) calc(16 * var(--u));
+    position: relative; margin-left: calc(4 * var(--u)); padding: calc(9 * var(--u)) calc(16 * var(--u));
     border-radius: calc(16 * var(--u)); background: #FFF6CF; border: calc(3 * var(--u)) solid #EDD36B;
     font-weight: 600; font-size: calc(15 * var(--u)); color: var(--tinta); white-space: nowrap;
 }
-html.cjr .cjr-hello .bubble::before {
+html.cjr .cjr-hello.with-mascot .bubble { margin-left: calc(10 * var(--u)); }
+/* La colita del globo apunta a la mascota (solo cuando hay mascota) */
+html.cjr .cjr-hello.with-mascot .bubble::before {
     content: ''; position: absolute; left: calc(-11 * var(--u)); top: 50%; margin-top: calc(-8 * var(--u));
     border: calc(8 * var(--u)) solid transparent; border-right-color: #EDD36B; border-left: 0;
 }
@@ -158,11 +156,24 @@ html.cjr .projectthumb#newproject::after {
 .cjr-dialog .cjr-cancel { background: var(--cel); color: var(--azul); }
 .cjr-dialog .cjr-delete { background: #E5534B; color: #fff; box-shadow: 0 calc(3 * var(--u)) 0 #B8322D; }
 
-/* ---------- Ajustes (idioma) ---------- */
-html.cjr .htmlcontents.settings { padding-top: calc(var(--bar) + 20 * var(--u)); }
-html.cjr h1.localizationtitle { color: var(--azul); font-weight: 800; font-family: inherit; }
-html.cjr div.localizationselect {
-    border-radius: calc(14 * var(--u)); border: calc(3 * var(--u)) solid var(--celB); background-color: #fff;
-    color: var(--tinta); font-family: inherit; font-weight: 700; box-shadow: var(--sombra);
+/* ---------- Ventana de idioma ---------- */
+.cjr-languages { position: relative; width: min(92vw, calc(420 * var(--u))); padding-top: calc(28 * var(--u)); }
+.cjr-languages h2 { margin: 0 0 calc(18 * var(--u)); color: var(--azul); font-weight: 800; font-size: calc(22 * var(--u)); }
+.cjr-languages h2::before { content: ''; display: inline-block; vertical-align: -0.2em; margin-right: calc(8 * var(--u));
+    width: calc(26 * var(--u)); height: calc(26 * var(--u)); background: url(assets/cjr/globe-blue.svg) center / contain no-repeat; }
+.cjr-language-list { display: grid; grid-template-columns: 1fr 1fr; gap: calc(10 * var(--u)); }
+.cjr-dialog .cjr-language-list button {
+    height: calc(50 * var(--u)); background: #fff; color: var(--tinta); border: calc(3 * var(--u)) solid var(--celB);
+    font-size: calc(16 * var(--u));
 }
-html.cjr div.localizationselect.selected { border-color: var(--celeste); background-color: var(--cel); }
+.cjr-dialog .cjr-language-list button:hover { border-color: var(--celeste); }
+.cjr-dialog .cjr-language-list button.selected {
+    border-color: var(--celeste); background: var(--cel) url(assets/cjr/check-blue.svg) right calc(10 * var(--u)) center /
+        calc(20 * var(--u)) no-repeat;
+}
+.cjr-dialog .cjr-close {
+    position: absolute; top: calc(12 * var(--u)); right: calc(12 * var(--u)); flex: none;
+    width: calc(38 * var(--u)); height: calc(38 * var(--u)); border-radius: 50%;
+    background: var(--cel) url(assets/cjr/x-blue.svg) center / calc(18 * var(--u)) no-repeat;
+}
+.cjr-dialog .cjr-close:hover { background-color: var(--celL); }

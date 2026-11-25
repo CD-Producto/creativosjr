@@ -24,7 +24,7 @@ Object.assign(TEXT.es, {
     grid: 'Cuadrícula', setbkg: 'Elegir fondo', addtext: 'Agregar texto', resetall: 'Volver a empezar',
     sprites: 'Personajes', scenes: 'Escenas',
     upload: 'Subir imagen', uploadError: 'No se pudo usar esa imagen.', character: 'Personaje',
-    openShort: 'Abrir archivo', settings: 'Ajustes', hello: '¡Hola! ¿Qué vamos a crear hoy?',
+    openShort: 'Abrir archivo', language: 'Idioma', close: 'Cerrar', hello: '¡Hola! ¿Qué vamos a crear hoy?',
     newProject: 'Nuevo proyecto', rename: 'Cambiar nombre', duplicate: 'Duplicar', download: 'Descargar archivo',
     delete: 'Eliminar', cancel: 'Cancelar', deleteAsk: '¿Eliminar el proyecto «%s»?', copyName: '%s (copia)'
 });
@@ -33,7 +33,7 @@ Object.assign(TEXT.en, {
     grid: 'Grid', setbkg: 'Choose background', addtext: 'Add text', resetall: 'Start over',
     sprites: 'Characters', scenes: 'Scenes',
     upload: 'Upload image', uploadError: 'That image could not be used.', character: 'Character',
-    openShort: 'Open file', settings: 'Settings', hello: 'Hi! What shall we create today?',
+    openShort: 'Open file', language: 'Language', close: 'Close', hello: 'Hi! What shall we create today?',
     newProject: 'New project', rename: 'Rename', duplicate: 'Duplicate', download: 'Download file',
     delete: 'Delete', cancel: 'Cancel', deleteAsk: 'Delete the project “%s”?', copyName: '%s (copy)'
 });

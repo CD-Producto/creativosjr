@@ -9,13 +9,6 @@ import {indexMain} from './index';
 import {homeMain} from './home';
 import {editorMain} from './editor';
 import {gettingStartedMain} from './gettingstarted';
-import {
-    inappInterfaceGuide,
-    inappAbout,
-    inappBlocksGuide,
-    inappPaintEditorGuide,
-    inappPrivacyPolicy
-} from './inapp';
 
 function loadSettings (settingsRoot, whenDone) {
     IO.requestFromServer(settingsRoot + 'settings.json', (result) => {
@@ -78,40 +71,6 @@ window.onload = () => {
         preprocessAndLoadCss('css', 'css/base.css');
         preprocessAndLoadCss('css', 'css/gs.css');
         entryFunction = () => OS.waitForInterface(gettingStartedMain);
-        break;
-    case 'inappAbout':
-        // About ScratchJr in-app help frame
-        preprocessAndLoadCss('style', 'style/about.css');
-        entryFunction = () => inappAbout();
-        root = '../';
-        break;
-    case 'inappInterfaceGuide':
-        // Interface guide in-app help frame
-        preprocessAndLoadCss('style', 'style/style.css');
-        preprocessAndLoadCss('style', 'style/interface.css');
-        entryFunction = () => inappInterfaceGuide();
-        root = '../';
-        break;
-    case 'inappPaintEditorGuide':
-        // Paint editor guide in-app help frame
-        preprocessAndLoadCss('style', 'style/style.css');
-        preprocessAndLoadCss('style', 'style/paint.css');
-        entryFunction = () => inappPaintEditorGuide();
-        root = '../';
-        break;
-    case 'inappBlocksGuide':
-        // Blocks guide in-app help frame
-        preprocessAndLoadCss('style', 'style/style.css');
-        preprocessAndLoadCss('style', 'style/blocks.css');
-        entryFunction = () => inappBlocksGuide();
-        root = '../';
-        break;
-    case 'inappPrivacyPolicy':
-        // Blocks guide in-app help frame
-        preprocessAndLoadCss('style', 'style/style.css');
-        preprocessAndLoadCss('style', 'style/privacy.css');
-        entryFunction = () => inappPrivacyPolicy();
-        root = '../';
         break;
     }
 
