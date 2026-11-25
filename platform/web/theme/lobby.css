@@ -1,0 +1,168 @@
+/* Piel de CreativosJr para "Mis proyectos" (propuesta E, docs/diseno/propuestas.html?p=lobby).
+ *
+ * Igual que en el editor: reglas html.cjr ... sobre los estilos originales,
+ * y --u es "1 pixel de diseno" (la interfaz esta pensada para 1024x768).
+ */
+
+html.cjr {
+    --azul: #006BA2; --celeste: #09BAED; --naranja: #FE9405; --tinta: #1E3A4F; --fondo: #F5FAFC;
+    --cel: #DDF4FC; --celB: #9EDCF2; --celL: #C6EBF8;
+    --sombra: 0 calc(2 * var(--u)) calc(8 * var(--u)) rgba(0, 80, 120, .10);
+    --bar: calc(62 * var(--u)); --head: calc(84 * var(--u)); --pad: calc(30 * var(--u));
+}
+html.cjr, html.cjr body, html.cjr div.frame { background: var(--fondo) !important; }
+html.cjr body, html.cjr div.frame { font-family: Montserrat, Roboto, sans-serif; color: var(--tinta); }
+
+/* ---------- Barra superior ---------- */
+html.cjr #topbar {
+    height: var(--bar); background: var(--azul); background-image: none; border: 0;
+    box-shadow: var(--sombra); -webkit-box-shadow: var(--sombra);
+}
+/* Pestanas del original: inicio, ayuda, guias y ajustes (los ajustes pasan al engranaje) */
+html.cjr #topbar > ul { display: none !important; }
+#cjr-lobbybar {
+    display: flex; align-items: center; gap: calc(10 * var(--u)); height: 100%; padding: 0 calc(18 * var(--u));
+}
+#cjr-lobbybar .grow { flex: 1; }
+#cjr-lobbybar .cjr-logo { display: flex; align-items: center; gap: calc(8 * var(--u)); cursor: pointer;
+    font-size: calc(24 * var(--u)); font-weight: 800; letter-spacing: -.02em; color: #fff; }
+#cjr-lobbybar .cjr-logo img { height: calc(46 * var(--u)); }
+#cjr-lobbybar .cjr-logo b { font-weight: 800; }
+#cjr-lobbybar .cjr-logo i { font-style: normal; color: var(--naranja); }
+#cjr-lobbybar .cjr-btn {
+    display: flex; align-items: center; gap: calc(8 * var(--u)); height: calc(42 * var(--u));
+    min-width: calc(42 * var(--u)); box-sizing: border-box; padding: 0 calc(14 * var(--u));
+    border-radius: calc(12 * var(--u)); background: rgba(255, 255, 255, .16); color: #fff; cursor: pointer;
+    font-weight: 700; font-size: calc(15 * var(--u)); white-space: nowrap;
+}
+#cjr-lobbybar .cjr-btn:active { background: rgba(255, 255, 255, .30); }
+#cjr-lobbybar .cjr-btn::before { content: ''; width: calc(22 * var(--u)); height: calc(22 * var(--u)); flex: none;
+    background: var(--icon) center / contain no-repeat; }
+#cjr-lobbybar .cjr-open { --icon: url(assets/cjr/folder-white.svg); }
+#cjr-lobbybar .cjr-home { --icon: url(assets/cjr/home-white.svg); }
+#cjr-lobbybar .cjr-gear { --icon: url(assets/cjr/gear-white.svg); padding: 0; justify-content: center; }
+/* "Mis proyectos" en la barra solo cuando se esta en otra pagina (ajustes) */
+html.cjr[data-page="home"] #cjr-lobbybar .cjr-home { display: none; }
+html.cjr:not([data-page="home"]) #cjr-lobbybar .cjr-gear { background: rgba(255, 255, 255, .34); }
+
+/* ---------- Titulo "Mis proyectos" y saludo ---------- */
+html.cjr .topsection { margin-top: var(--bar); z-index: 50; }
+html.cjr .topsection.home {
+    display: flex; align-items: center; gap: calc(14 * var(--u)); height: var(--head); box-sizing: border-box;
+    padding: calc(8 * var(--u)) var(--pad) 0; background: var(--fondo);
+}
+html.cjr .topsection.home > div.tabtitle {
+    flex: none; width: auto; height: auto; padding: 0; border: 0; background: none; text-shadow: none; line-height: 1;
+    color: var(--azul); font-size: calc(30 * var(--u)); font-weight: 800;
+}
+html.cjr .topsection.home > div.tabicon, html.cjr .topsection.home > div.blueband { display: none; }
+html.cjr .topsection:not(.home) .cjr-hello { display: none; }
+html.cjr .cjr-hello { display: flex; align-items: center; }
+html.cjr .cjr-hello img { height: calc(58 * var(--u)); margin-right: calc(-4 * var(--u)); }
+html.cjr .cjr-hello .bubble {
+    position: relative; margin-left: calc(10 * var(--u)); padding: calc(9 * var(--u)) calc(16 * var(--u));
+    border-radius: calc(16 * var(--u)); background: #FFF6CF; border: calc(3 * var(--u)) solid #EDD36B;
+    font-weight: 600; font-size: calc(15 * var(--u)); color: var(--tinta); white-space: nowrap;
+}
+html.cjr .cjr-hello .bubble::before {
+    content: ''; position: absolute; left: calc(-11 * var(--u)); top: 50%; margin-top: calc(-8 * var(--u));
+    border: calc(8 * var(--u)) solid transparent; border-right-color: #EDD36B; border-left: 0;
+}
+
+/* ---------- Grilla de proyectos ---------- */
+html.cjr .htmlcontents.home { padding: calc(var(--bar) + var(--head) + 6 * var(--u)) 0 calc(30 * var(--u)); }
+html.cjr .htmlcontents.home .inner { margin: 0 var(--pad); width: auto; }
+html.cjr .htmlcontents.home .scrollarea {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(220 * var(--u)), 1fr));
+    gap: calc(22 * var(--u));
+}
+html.cjr .projectthumb {
+    display: flex; flex-direction: column; width: auto; height: auto; box-sizing: border-box;
+    padding: calc(12 * var(--u)); background: #fff; border: calc(3 * var(--u)) solid var(--celB);
+    border-radius: calc(22 * var(--u)); box-shadow: var(--sombra); cursor: pointer;
+}
+html.cjr .projectthumb:hover { border-color: var(--celeste); }
+html.cjr .projectthumb .aproject {
+    width: 100%; height: auto; aspect-ratio: 4 / 3; box-sizing: border-box; background: #fff;
+    border: calc(2 * var(--u)) solid #E3F5FB; border-radius: calc(14 * var(--u));
+}
+html.cjr .projectthumb .aproject img {
+    position: static; display: block; width: 100%; height: 100%; object-fit: cover;
+}
+html.cjr .projectthumb .projecttitle { width: auto; height: auto; margin: calc(10 * var(--u)) calc(4 * var(--u)) calc(8 * var(--u)); }
+html.cjr .projectthumb .projecttitle h4 {
+    width: auto; text-align: left; white-space: nowrap; font-family: inherit;
+    font-size: calc(16 * var(--u)); line-height: calc(22 * var(--u)); font-weight: 700; color: var(--tinta);
+}
+html.cjr .projectthumb .cjr-rename {
+    width: 100%; box-sizing: border-box; height: calc(30 * var(--u)); padding: 0 calc(8 * var(--u));
+    border: calc(2 * var(--u)) solid var(--celeste); border-radius: calc(8 * var(--u)); outline: none;
+    font: 700 calc(15 * var(--u)) Montserrat, Roboto, sans-serif; color: var(--tinta);
+    -webkit-user-select: text; user-select: text;
+}
+/* Lo que el original usaba para borrar con pulsacion larga y para regalos */
+html.cjr .projectthumb .closex, html.cjr .projectthumb .share,
+html.cjr .projectthumb .ribbonHorizontal, html.cjr .projectthumb .ribbonVertical { display: none !important; }
+
+/* Botones de cada proyecto */
+html.cjr .cjr-actions { display: flex; gap: calc(6 * var(--u)); margin-top: auto; }
+html.cjr .cjr-actions .cjr-btn {
+    flex: 1; height: calc(38 * var(--u)); border-radius: calc(11 * var(--u)); cursor: pointer;
+    background: var(--cel) var(--icon) center / calc(20 * var(--u)) no-repeat;
+}
+html.cjr .cjr-actions .cjr-btn:hover { background-color: var(--celL); }
+html.cjr .cjr-actions .cjr-btn:active { background-color: var(--celB); }
+html.cjr .cjr-actions .rename { --icon: url(assets/cjr/pencil-blue.svg); }
+html.cjr .cjr-actions .duplicate { --icon: url(assets/cjr/copy-blue.svg); }
+html.cjr .cjr-actions .download { --icon: url(assets/cjr/save-blue.svg); }
+html.cjr .cjr-actions .delete { --icon: url(assets/cjr/trash-red.svg); background-color: #FDE7E6; }
+html.cjr .cjr-actions .delete:hover { background-color: #FAD2CF; }
+
+/* Nuevo proyecto: la tarjeta naranja (lo importante) */
+html.cjr .projectthumb#newproject {
+    align-items: center; justify-content: center; gap: calc(12 * var(--u)); min-height: calc(230 * var(--u));
+    background: var(--naranja); border-color: #E07F00; color: #fff;
+}
+html.cjr .projectthumb#newproject:hover { background-color: #FF9F1A; }
+html.cjr .projectthumb#newproject .aproject { display: none; }
+html.cjr .projectthumb#newproject::before {
+    content: ''; width: calc(72 * var(--u)); height: calc(72 * var(--u)); border-radius: 50%;
+    background: rgba(255, 255, 255, .25) url(assets/cjr/plus-white.svg) center / calc(42 * var(--u)) no-repeat;
+}
+html.cjr .projectthumb#newproject::after {
+    content: attr(data-label); font-weight: 800; font-size: calc(18 * var(--u));
+}
+
+/* ---------- Confirmar antes de borrar ---------- */
+.cjr-modal {
+    position: fixed; inset: 0; z-index: 20000; display: flex; align-items: center; justify-content: center;
+    background: rgba(0, 40, 70, .35);
+}
+.cjr-dialog {
+    width: min(90vw, calc(380 * var(--u))); box-sizing: border-box; padding: calc(24 * var(--u));
+    border-radius: calc(22 * var(--u)); background: #fff; text-align: center; color: var(--tinta);
+    font-family: Montserrat, Roboto, sans-serif; box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(0, 40, 70, .25);
+}
+.cjr-dialog-icon {
+    width: calc(56 * var(--u)); height: calc(56 * var(--u)); margin: 0 auto calc(10 * var(--u)); border-radius: 50%;
+    background: #FDE7E6 url(assets/cjr/trash-red.svg) center / calc(28 * var(--u)) no-repeat;
+}
+.cjr-dialog p { margin: 0 0 calc(18 * var(--u)); font-weight: 700; font-size: calc(17 * var(--u)); line-height: 1.35; }
+.cjr-dialog-buttons { display: flex; gap: calc(10 * var(--u)); }
+.cjr-dialog button {
+    flex: 1; height: calc(44 * var(--u)); border: 0; border-radius: calc(12 * var(--u)); cursor: pointer;
+    font: 700 calc(16 * var(--u)) Montserrat, Roboto, sans-serif;
+}
+.cjr-dialog button:focus { outline: none; }
+.cjr-dialog button:focus-visible { box-shadow: 0 0 0 calc(3 * var(--u)) var(--celeste); }
+.cjr-dialog .cjr-cancel { background: var(--cel); color: var(--azul); }
+.cjr-dialog .cjr-delete { background: #E5534B; color: #fff; box-shadow: 0 calc(3 * var(--u)) 0 #B8322D; }
+
+/* ---------- Ajustes (idioma) ---------- */
+html.cjr .htmlcontents.settings { padding-top: calc(var(--bar) + 20 * var(--u)); }
+html.cjr h1.localizationtitle { color: var(--azul); font-weight: 800; font-family: inherit; }
+html.cjr div.localizationselect {
+    border-radius: calc(14 * var(--u)); border: calc(3 * var(--u)) solid var(--celB); background-color: #fff;
+    color: var(--tinta); font-family: inherit; font-weight: 700; box-shadow: var(--sombra);
+}
+html.cjr div.localizationselect.selected { border-color: var(--celeste); background-color: var(--cel); }

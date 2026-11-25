@@ -5,6 +5,7 @@
 // bandera, pantalla completa, cuadricula, fondo, texto, reiniciar) y el campo
 // del nombre del proyecto. Se agregan dos botones propios: Detener y Guardar.
 
+import fontsCss from './theme/fonts.css';
 import css from './theme/editor.css';
 import {scaleMultiplier} from '../../src/utils/lib.js';
 import ScratchJr from '../../src/editor/ScratchJr.js';
@@ -287,6 +288,8 @@ function plainSceneThumbs () {
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, plain.width, plain.height);
     Object.defineProperty(BlockSpecs, 'canvasMask', {get: () => plain, set: () => {}, configurable: true});
+    // Lo mismo para la miniatura del proyecto que se ve en "Mis proyectos"
+    Object.defineProperty(BlockSpecs, 'projectThumb', {get: () => plain, set: () => {}, configurable: true});
 }
 
 if (window.scratchJrPage === 'editor') {
@@ -297,7 +300,7 @@ if (window.scratchJrPage === 'editor') {
     root.classList.add('cjr');
     root.style.setProperty('--u', scaleMultiplier + 'px');
     const style = document.createElement('style');
-    style.textContent = css;
+    style.textContent = fontsCss + css;
     document.head.appendChild(style);
 
     document.addEventListener('DOMContentLoaded', () => {

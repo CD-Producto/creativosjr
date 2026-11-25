@@ -36,7 +36,7 @@ test('guardar un proyecto como archivo y abrirlo en otro equipo', async () => {
         await openLobby(second);
         assert.equal(await second.locator('.projectthumb').count(), 1);
         const chooser = second.waitForEvent('filechooser');
-        await second.click('#opentab');
+        await second.click('#cjr-open');
         await (await chooser).setFiles(file);
         await second.waitForFunction(() => document.querySelectorAll('.projectthumb').length === 2);
 
@@ -71,7 +71,7 @@ test('un archivo que no es un proyecto no rompe el lobby', async () => {
             dialog.accept();
         });
         const chooser = page.waitForEvent('filechooser');
-        await page.click('#opentab');
+        await page.click('#cjr-open');
         await (await chooser).setFiles({name: 'falso.sjr', mimeType: 'application/zip', buffer: Buffer.from('esto no es un zip')});
         await page.waitForTimeout(500);
         assert.equal(message, 'No se pudo abrir el archivo.');

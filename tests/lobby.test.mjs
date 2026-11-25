@@ -1,0 +1,91 @@
+// "Mis proyectos" de CreativosJr: botones visibles en cada proyecto.
+
+import {test, before, after} from 'node:test';
+import assert from 'node:assert/strict';
+import {setup, teardown, newPage, openLobby, createProject, dragBlockToScripts, saveAndGoHome, query}
+    from './helpers.mjs';
+
+before(setup);
+after(teardown);
+
+// Crea un proyecto con un bloque (un proyecto sin cambios no se guarda)
+async function makeProject (page) {
+    await createProject(page);
+    await dragBlockToScripts(page);
+    await saveAndGoHome(page);
+    await page.waitForSelector('.projectthumb:not(#newproject) .cjr-actions');
+}
+
+const card = (page) => page.locator('.projectthumb:not(#newproject)').first();
+const names = async (page) => (await query(page, 'select name from projects where deleted = ? order by id', ['NO']))
+    .map((p) => p.name);
+
+test('barra, saludo y tarjetas con sus cuatro botones', async () => {
+    const page = await newPage();
+    try {
+        await openLobby(page);
+        for (const id of ['cjr-lobbybar', 'cjr-open', 'cjr-gear']) {
+            assert.ok(await page.locator('#' + id).isVisible(), id);
+        }
+        assert.equal(await page.locator('#cjr-home').isVisible(), false, 'sin "Mis proyectos" en la barra');
+        assert.equal(await page.locator('#helptab').isVisible(), false, 'sin pestana de ayuda');
+        assert.equal(await page.locator('#booktab').isVisible(), false, 'sin guias');
+        assert.match(await page.locator('.cjr-hello .bubble').textContent(), /Hola/);
+        await makeProject(page);
+        assert.equal(await card(page).locator('.cjr-btn').count(), 4);
+        // Ajustes y vuelta
+        await page.click('#cjr-gear');
+        await page.waitForSelector('.languagebuttons');
+        await page.click('#cjr-home');
+        await page.waitForSelector('.projectthumb:not(#newproject)');
+        assert.deepEqual(page.errors, []);
+    } finally {
+        await page.close();
+    }
+});
+
+test('cambiar el nombre, duplicar y eliminar desde la tarjeta', async () => {
+    const page = await newPage();
+    try {
+        await openLobby(page);
+        await makeProject(page);
+        // Cambiar el nombre (con tilde)
+        await card(page).locator('.rename').click();
+        await page.locator('.cjr-rename').fill('Día de playa');
+        await page.locator('.cjr-rename').press('Enter');
+        await page.waitForTimeout(300);
+        assert.deepEqual(await names(page), ['Día de playa']);
+        assert.equal(await card(page).locator('h4').textContent(), 'Día de playa');
+        // Duplicar
+        await card(page).locator('.duplicate').click();
+        await page.waitForFunction(() => document.querySelectorAll('.projectthumb:not(#newproject)').length === 2);
+        assert.deepEqual(await names(page), ['Día de playa', 'Día de playa (copia)']);
+        // Eliminar: pide confirmacion; cancelar no borra
+        await card(page).locator('.delete').click();
+        await page.click('.cjr-cancel');
+        assert.equal(await page.locator('.projectthumb:not(#newproject)').count(), 2);
+        await card(page).locator('.delete').click();
+        await page.click('.cjr-delete');
+        await page.waitForFunction(() => document.querySelectorAll('.projectthumb:not(#newproject)').length === 1);
+        assert.equal((await names(page)).length, 1);
+        // Los botones no abren el proyecto
+        assert.match(page.url(), /home\.html/);
+        assert.deepEqual(page.errors, []);
+    } finally {
+        await page.close();
+    }
+});
+
+test('descargar el proyecto como archivo desde la tarjeta', async () => {
+    const page = await newPage();
+    try {
+        await openLobby(page);
+        await makeProject(page);
+        const download = page.waitForEvent('download');
+        await card(page).locator('.download').click();
+        assert.match((await download).suggestedFilename(), /\.sjr$/);
+        assert.deepEqual(page.errors, []);
+    } finally {
+        await page.close();
+    }
+});

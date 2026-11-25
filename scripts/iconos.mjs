@@ -25,13 +25,14 @@ const P = {
     reset: 'M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4.5H9',
     undo: 'M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11',
     redo: 'M15 14l5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13',
-    brush: 'M14.5 4.5l5 5-7 7-5-5zM7.5 11.5 4 20l8.5-3.5'
+    brush: 'M14.5 4.5l5 5-7 7-5-5zM7.5 11.5 4 20l8.5-3.5',
+    gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8'
 };
 
 // Iconos rellenos (bandera y detener se leen mejor con relleno)
 const FILLED = ['flag', 'stop'];
 
-const COLORS = {white: '#FFFFFF', blue: '#006BA2', gray: '#7D8C97', orange: '#C46F00'};
+const COLORS = {white: '#FFFFFF', blue: '#006BA2', gray: '#7D8C97', orange: '#C46F00', red: '#D9443E'};
 
 fs.mkdirSync(out, {recursive: true});
 for (const [name, d] of Object.entries(P)) {

@@ -6,7 +6,6 @@
 // archivo y a elegirlo desde el equipo.
 
 import Localization from '../../src/utils/Localization.js';
-import * as share from './share.js';
 
 const TEXT = {
     es: {save: 'Guardar archivo', open: 'Abrir un proyecto guardado', error: 'No se pudo abrir el archivo.'},
@@ -24,13 +23,19 @@ Object.assign(TEXT.es, {
     saveShort: 'Guardar', play: 'Jugar', stop: 'Detener', home: 'Mis proyectos', full: 'Pantalla completa',
     grid: 'Cuadrícula', setbkg: 'Elegir fondo', addtext: 'Agregar texto', resetall: 'Volver a empezar',
     sprites: 'Personajes', scenes: 'Escenas',
-    upload: 'Subir imagen', uploadError: 'No se pudo usar esa imagen.', character: 'Personaje'
+    upload: 'Subir imagen', uploadError: 'No se pudo usar esa imagen.', character: 'Personaje',
+    openShort: 'Abrir archivo', settings: 'Ajustes', hello: '¡Hola! ¿Qué vamos a crear hoy?',
+    newProject: 'Nuevo proyecto', rename: 'Cambiar nombre', duplicate: 'Duplicar', download: 'Descargar archivo',
+    delete: 'Eliminar', cancel: 'Cancelar', deleteAsk: '¿Eliminar el proyecto «%s»?', copyName: '%s (copia)'
 });
 Object.assign(TEXT.en, {
     saveShort: 'Save', play: 'Play', stop: 'Stop', home: 'My projects', full: 'Full screen',
     grid: 'Grid', setbkg: 'Choose background', addtext: 'Add text', resetall: 'Start over',
     sprites: 'Characters', scenes: 'Scenes',
-    upload: 'Upload image', uploadError: 'That image could not be used.', character: 'Character'
+    upload: 'Upload image', uploadError: 'That image could not be used.', character: 'Character',
+    openShort: 'Open file', settings: 'Settings', hello: 'Hi! What shall we create today?',
+    newProject: 'New project', rename: 'Rename', duplicate: 'Duplicate', download: 'Download file',
+    delete: 'Delete', cancel: 'Cancel', deleteAsk: 'Delete the project “%s”?', copyName: '%s (copy)'
 });
 Object.assign(TEXT.pt, {saveShort: 'Guardar', sprites: 'Personagens', scenes: 'Cenas'});
 Object.assign(TEXT['pt-br'], {saveShort: 'Salvar', sprites: 'Personagens', scenes: 'Cenas'});
@@ -51,36 +56,6 @@ function whenReady (id, callback, attempts = 100) {
     }
 }
 
-// Lobby: boton "abrir proyecto" en la barra superior, junto al engranaje.
-function addOpenButton () {
-    const vh = window.css_vh;
-    const list = document.createElement('ul');
-    list.className = 'reference';
-    list.id = 'openproject';
-    list.style.right = vh(31);
-
-    const item = document.createElement('li');
-    item.id = 'opentab';
-    item.title = text('open');
-    item.style.cursor = 'pointer';
-
-    const icon = document.createElement('span');
-    icon.style.cssText = 'display:block;padding:0;margin:auto;background:url(assets/lobby/openOff.svg);' +
-        'background-size:101%;width:' + vh(12.63) + ';height:' + vh(10.03) + ';';
-
-    item.appendChild(icon);
-    list.appendChild(item);
-    document.getElementById('topbar').appendChild(list);
-
-    item.onclick = () => {
-        // Al terminar, el lobby se actualiza solo y muestra el proyecto abierto
-        share.pickAndImport().catch((e) => {
-            console.error('No se pudo importar el proyecto', e); // eslint-disable-line no-console
-            window.alert(text('error'));
-        });
-    };
-}
-
 // Editor: en la ficha del proyecto, un solo boton que descarga el archivo
 // (en lugar de "correo" y "AirDrop", que no existen en un navegador).
 function adaptShareButtons (emailButton) {
@@ -98,10 +73,7 @@ function adaptShareButtons (emailButton) {
 }
 
 window.addEventListener('load', () => {
-    if (window.scratchJrPage === 'home') {
-        // 'scrollarea' existe cuando el lobby ya cargo idioma y proyectos
-        whenReady('scrollarea', addOpenButton);
-    } else if (window.scratchJrPage === 'editor') {
+    if (window.scratchJrPage === 'editor') {
         whenReady('infoboxShareButtonEmail', adaptShareButtons);
     }
 });
