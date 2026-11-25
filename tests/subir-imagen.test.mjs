@@ -59,6 +59,34 @@ test('subir un PNG como personaje: queda con su nombre y recortado por su siluet
     }
 });
 
+test('subir un SVG: cada forma queda como figura del editor, con sus colores', async () => {
+    const page = await newPage();
+    try {
+        await openLobby(page);
+        await createProject(page);
+        // Como los exporta Canva o un vectorizador: CSS, grupos con transform, arcos
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">' +
+            '<style>.a{fill:#5CC56E;stroke:#1E3A4F;stroke-width:6}</style>' +
+            '<g transform="translate(50 50) scale(1.5)"><circle class="a" cx="100" cy="100" r="80"/>' +
+            '<path d="M60 100a40 30 0 1 0 80 0a40 30 0 1 0 -80 0z" fill="#FFE9A8"/></g></svg>';
+        await page.click('#library .addsprite');
+        await page.waitForSelector('#cjr-upload', {state: 'visible'});
+        const chooser = page.waitForEvent('filechooser');
+        await page.click('#cjr-upload');
+        await (await chooser).setFiles({name: 'sapo.svg', mimeType: 'image/svg+xml', buffer: Buffer.from(svg)});
+        await page.waitForFunction(() => document.querySelectorAll('#layer1 path').length === 2);
+        const shapes = await page.evaluate(() => [...document.querySelectorAll('#layer1 path')]
+            .map((p) => [p.getAttribute('fill'), p.getAttribute('stroke'), /^[MLCZ0-9.,\-]+$/.test(p.getAttribute('d'))]));
+        assert.deepEqual(shapes, [['rgb(92,197,110)', 'rgb(30,58,79)', true], ['rgb(255,233,168)', null, true]]);
+        assert.equal(await page.locator('#layer1 image').count(), 0, 'no es una imagen');
+        await saveDrawing(page);
+        await page.waitForFunction(() => document.querySelectorAll('#spritecc .spritethumb').length === 2);
+        assert.deepEqual(page.errors, []);
+    } finally {
+        await page.close();
+    }
+});
+
 test('subir un PNG como fondo', async () => {
     const page = await newPage();
     try {

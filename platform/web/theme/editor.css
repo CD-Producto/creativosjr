@@ -284,3 +284,6 @@ html.cjr #cjr-upload {
 html.cjr #cjr-upload::before { content: ''; width: calc(22 * var(--u)); height: calc(22 * var(--u));
     background: url(assets/cjr/folder-white.svg) center / contain no-repeat; }
 html.cjr #cjr-upload:active { transform: translateY(calc(3 * var(--u))); box-shadow: none; }
+
+/* Area de codigo: imagen del personaje de fondo, semitransparente (theme.js) */
+html.cjr .watermark img { opacity: .22; }

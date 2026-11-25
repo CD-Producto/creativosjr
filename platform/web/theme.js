@@ -13,6 +13,9 @@ import Project from '../../src/editor/ui/Project.js';
 import Alert from '../../src/editor/ui/Alert.js';
 import Thumbs from '../../src/editor/ui/Thumbs.js';
 import Events from '../../src/utils/Events.js';
+import Sprite from '../../src/editor/engine/Sprite.js';
+import BlockSpecs from '../../src/editor/blocks/BlockSpecs.js';
+import SVG2Canvas from '../../src/utils/SVG2Canvas.js';
 import IO from '../../src/tablet/IO.js';
 import OS from '../../src/tablet/OS.js';
 import {text} from './ui.js';
@@ -231,7 +234,65 @@ function saveFile (e) {
     });
 }
 
+// Area de codigo: de fondo, la imagen del personaje semitransparente (el
+// nucleo mostraba solo su silueta en linea gris, que casi no se ve).
+function costumeWatermark () {
+    const activate = Sprite.prototype.activate;
+    Sprite.prototype.activate = function () {
+        const outline = this.watermark;
+        if (this.svg) {
+            this.watermark = this.svg;
+        }
+        try {
+            activate.apply(this, arguments);
+        } finally {
+            this.watermark = outline;
+        }
+    };
+}
+
+// Personaje elegido en el escenario: contorno blanco mas fino (el nucleo lo
+// dibuja 12 unidades mas ancho que el trazo) y semitransparente.
+function softSelectionOutline () {
+    SVG2Canvas.drawElementOutline = function (elem, ctx) {
+        if (elem.nodeName === 'image' || elem.nodeName === 'clipPath') {
+            return;
+        }
+        const color = window.Settings.spriteOutlineColor;
+        const isImage = elem.id.indexOf('pathborder_image') > -1;
+        ctx.fillStyle = (isImage || elem.getAttribute('fill') !== 'none') ? color : 'rgba(0, 0, 0,0)';
+        ctx.strokeStyle = color;
+        ctx.lineCap = 'round';
+        ctx.lineWidth = (Number(elem.getAttribute('stroke-width')) || 0) + 6;
+        ctx.miterLimit = 2;
+        ctx.linejoin = 'round';
+        SVG2Canvas.processXMLnode(elem, ctx, SVG2Canvas.drawElementOutline);
+    };
+    const select = Sprite.prototype.select;
+    Sprite.prototype.select = function () {
+        select.apply(this, arguments);
+        if (this.border) {
+            this.border.style.opacity = '0.7';
+        }
+    };
+}
+
+// Miniaturas de escenas con bordes rectos: el nucleo las recorta con una
+// mascara de bordes "rasgados". Una mascara blanca lisa no recorta nada.
+function plainSceneThumbs () {
+    const plain = document.createElement('canvas');
+    plain.width = 132;
+    plain.height = 99;
+    const ctx = plain.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, plain.width, plain.height);
+    Object.defineProperty(BlockSpecs, 'canvasMask', {get: () => plain, set: () => {}, configurable: true});
+}
+
 if (window.scratchJrPage === 'editor') {
+    costumeWatermark();
+    softSelectionOutline();
+    plainSceneThumbs();
     const root = document.documentElement;
     root.classList.add('cjr');
     root.style.setProperty('--u', scaleMultiplier + 'px');

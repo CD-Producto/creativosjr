@@ -1,11 +1,14 @@
-// Subir una imagen (PNG, JPG, WebP o GIF) como personaje o como fondo.
+// Subir una imagen (SVG, PNG, JPG, WebP o GIF) como personaje o como fondo.
 //
 // En la biblioteca de personajes y de fondos hay un boton "Subir imagen".
 // Al elegir el archivo se abre el editor de dibujo con la imagen ya puesta;
 // el nino la acomoda, puede dibujar encima y la guarda con el visto bueno,
 // igual que un dibujo propio (queda en "mis personajes" / "mis fondos").
 //
-// La imagen se guarda con el mismo formato que usa el nucleo para las fotos
+// Los SVG entran como dibujo vectorial (svgimport.js): cada zona de color es
+// una figura y el balde pinta solo esa zona.
+//
+// Las demas imagenes se guardan con el mismo formato que usa el nucleo para las fotos
 // de la camara: un <image> recortado por una figura (pathmask/pathborder).
 // Por eso el editor de dibujo, el guardado y el escenario ya la entienden.
 // Como en el ScratchJr original, el balde de pintura sobre una foto o imagen
@@ -18,7 +21,8 @@ import PaintUndo from '../../src/painteditor/PaintUndo.js';
 import Ghost from '../../src/painteditor/Ghost.js';
 import SVGImage from '../../src/painteditor/SVGImage.js';
 import SVG2Canvas from '../../src/utils/SVG2Canvas.js';
-import {gn, getIdForCamera} from '../../src/utils/lib.js';
+import {gn, getIdFor, getIdForCamera} from '../../src/utils/lib.js';
+import {svgToShapes} from './svgimport.js';
 import {text} from './ui.js';
 
 // Personajes: la imagen entra en este recuadro del editor de dibujo
@@ -233,9 +237,54 @@ function insertSpriteImage (canvas, w, h) {
     SVGTools.addChild(layer, 'path', {id: 'pathborder_' + id, d, fill: 'none', stroke: 'none'});
 }
 
+const isSvg = (file) => file.type === 'image/svg+xml' || /\.svg$/i.test(file.name);
+
+function openPaint (isBkg, file) {
+    Library.close({preventDefault () {}, stopPropagation () {}});
+    if (isBkg) {
+        Paint.open(true);
+    } else {
+        Paint.open(false, undefined, undefined, nameFrom(file), 0.5);
+    }
+}
+
+function finishInsert () {
+    Paint.selectButton('select');
+    PaintUndo.record();
+    Ghost.drawOffscreen();
+}
+
+// SVG: sus formas pasan a ser figuras del editor (vector, se pueden pintar
+// por zonas). Devuelve false si el SVG no trae formas (por ejemplo, si solo
+// envuelve una imagen PNG): entonces se usa como imagen.
+async function uploadSvg (file, isBkg) {
+    const svgText = await file.text();
+    const box = isBkg ? {x: 0, y: 0, width: BKG.width, height: BKG.height} :
+        {x: 0, y: 0, width: SPRITE_BOX.width, height: SPRITE_BOX.height};
+    if (!svgToShapes(svgText, box, isBkg ? 'cover' : 'contain').length) {
+        return false;
+    }
+    openPaint(isBkg, file);
+    whenPaintReady(isBkg, () => {
+        if (!isBkg) {
+            box.x = (Paint.workspaceWidth - box.width) / 2;
+            box.y = (Paint.workspaceHeight - box.height) / 2;
+        }
+        const layer = gn('layer1');
+        for (const shape of svgToShapes(svgText, box, isBkg ? 'cover' : 'contain')) {
+            SVGTools.addChild(layer, 'path', Object.assign({id: getIdFor('path')}, shape));
+        }
+        finishInsert();
+    });
+    return true;
+}
+
 async function upload (file) {
-    const img = await readImage(file);
     const isBkg = libraryType !== 'costumes';
+    if (isSvg(file) && await uploadSvg(file, isBkg)) {
+        return;
+    }
+    const img = await readImage(file);
     let base64, canvas, w, h;
     if (isBkg) {
         // Fondo: cubre todo el escenario (4:3), recortando lo que sobra
@@ -255,28 +304,21 @@ async function upload (file) {
     }
     URL.revokeObjectURL(img.src);
 
-    Library.close({preventDefault () {}, stopPropagation () {}});
-    if (isBkg) {
-        Paint.open(true);
-    } else {
-        Paint.open(false, undefined, undefined, nameFrom(file), 0.5);
-    }
+    openPaint(isBkg, file);
     whenPaintReady(isBkg, () => {
         if (isBkg) {
             SVGImage.addCameraFill(gn('staticbkg'), base64);
         } else {
             insertSpriteImage(canvas, w, h);
         }
-        Paint.selectButton('select');
-        PaintUndo.record();
-        Ghost.drawOffscreen();
+        finishInsert();
     });
 }
 
 function pickFile () {
     const input = document.createElement('input');
     input.type = 'file';
-    input.accept = 'image/png,image/jpeg,image/webp,image/gif';
+    input.accept = 'image/png,image/jpeg,image/webp,image/gif,image/svg+xml,.svg';
     input.onchange = () => {
         const file = input.files && input.files[0];
         if (file) {
