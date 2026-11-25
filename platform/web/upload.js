@@ -5,14 +5,14 @@
 // el nino la acomoda, puede dibujar encima y la guarda con el visto bueno,
 // igual que un dibujo propio (queda en "mis personajes" / "mis fondos").
 //
-// Los SVG entran como dibujo vectorial (svgimport.js): cada zona de color es
-// una figura y el balde pinta solo esa zona.
-//
-// Las demas imagenes se guardan con el mismo formato que usa el nucleo para las fotos
-// de la camara: un <image> recortado por una figura (pathmask/pathborder).
-// Por eso el editor de dibujo, el guardado y el escenario ya la entienden.
-// Como en el ScratchJr original, el balde de pintura sobre una foto o imagen
-// la reemplaza entera por el color: no pinta zonas sueltas.
+// - SVG: entra como dibujo vectorial (svgimport.js). Cada zona de color es
+//   una figura y el balde pinta solo esa zona.
+// - Dibujos PNG/JPG de colores planos: se vectorizan en el navegador
+//   (vectorize.js) y entran igual que un SVG.
+// - Fotos (o lo que no queda bien con pocos colores): entran como imagen, con
+//   el formato que usa el nucleo para las fotos de la camara (un <image>
+//   recortado por una figura). Como en el ScratchJr original, el balde sobre
+//   una imagen la reemplaza entera por el color.
 
 import Library from '../../src/editor/ui/Library.js';
 import Paint from '../../src/painteditor/Paint.js';
@@ -23,6 +23,7 @@ import SVGImage from '../../src/painteditor/SVGImage.js';
 import SVG2Canvas from '../../src/utils/SVG2Canvas.js';
 import {gn, getIdFor, getIdForCamera} from '../../src/utils/lib.js';
 import {svgToShapes} from './svgimport.js';
+import {vectorize} from './vectorize.js';
 import {text} from './ui.js';
 
 // Personajes: la imagen entra en este recuadro del editor de dibujo
@@ -257,8 +258,7 @@ function finishInsert () {
 // SVG: sus formas pasan a ser figuras del editor (vector, se pueden pintar
 // por zonas). Devuelve false si el SVG no trae formas (por ejemplo, si solo
 // envuelve una imagen PNG): entonces se usa como imagen.
-async function uploadSvg (file, isBkg) {
-    const svgText = await file.text();
+function uploadSvg (svgText, file, isBkg) {
     const box = isBkg ? {x: 0, y: 0, width: BKG.width, height: BKG.height} :
         {x: 0, y: 0, width: SPRITE_BOX.width, height: SPRITE_BOX.height};
     if (!svgToShapes(svgText, box, isBkg ? 'cover' : 'contain').length) {
@@ -281,10 +281,17 @@ async function uploadSvg (file, isBkg) {
 
 async function upload (file) {
     const isBkg = libraryType !== 'costumes';
-    if (isSvg(file) && await uploadSvg(file, isBkg)) {
+    if (isSvg(file) && uploadSvg(await file.text(), file, isBkg)) {
         return;
     }
     const img = await readImage(file);
+    // Dibujos de colores planos: se vectorizan para poder pintarlos por zonas.
+    // Las fotos (o lo que no quede bien con pocos colores) siguen como imagen.
+    const traced = vectorize(img);
+    if (traced.svg && uploadSvg(traced.svg, file, isBkg)) {
+        URL.revokeObjectURL(img.src);
+        return;
+    }
     let base64, canvas, w, h;
     if (isBkg) {
         // Fondo: cubre todo el escenario (4:3), recortando lo que sobra

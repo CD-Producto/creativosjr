@@ -7,19 +7,40 @@ import {setup, teardown, newPage, openLobby, createProject} from './helpers.mjs'
 before(setup);
 after(teardown);
 
-// PNG de prueba: un circulo rojo sobre fondo transparente
-async function makePng (page, w, h) {
-    const base64 = await page.evaluate(([w, h]) => {
+// PNG de prueba sobre fondo transparente: un dibujo plano (circulo rojo con
+// contorno) o, con photo, ruido de colores como el de una foto.
+async function makePng (page, w, h, photo = false) {
+    const base64 = await page.evaluate(([w, h, photo]) => {
         const c = document.createElement('canvas');
         c.width = w;
         c.height = h;
         const ctx = c.getContext('2d');
-        ctx.fillStyle = '#E53935';
         ctx.beginPath();
         ctx.arc(w / 2, h / 2, Math.min(w, h) / 3, 0, Math.PI * 2);
-        ctx.fill();
+        if (photo) {
+            ctx.save();
+            ctx.clip();
+            const img = ctx.createImageData(w, h);
+            let seed = 7;
+            for (let i = 0; i < img.data.length; i++) {
+                seed = (seed * 1103515245 + 12345) % 2147483648;
+                img.data[i] = (i % 4 === 3) ? 255 : seed % 256;
+            }
+            const tmp = document.createElement('canvas');
+            tmp.width = w;
+            tmp.height = h;
+            tmp.getContext('2d').putImageData(img, 0, 0);
+            ctx.drawImage(tmp, 0, 0);
+            ctx.restore();
+        } else {
+            ctx.fillStyle = '#E53935';
+            ctx.fill();
+            ctx.lineWidth = 8;
+            ctx.strokeStyle = '#1E3A4F';
+            ctx.stroke();
+        }
         return c.toDataURL('image/png').split(',')[1];
-    }, [w, h]);
+    }, [w, h, photo]);
     return {name: 'pelota roja.png', mimeType: 'image/png', buffer: Buffer.from(base64, 'base64')};
 }
 
@@ -29,7 +50,7 @@ async function uploadFrom (page, openLibrary, file) {
     const chooser = page.waitForEvent('filechooser');
     await page.click('#cjr-upload');
     await (await chooser).setFiles(file);
-    await page.waitForFunction(() => document.querySelector('#layer1 image'));
+    await page.waitForFunction(() => document.querySelector('#layer1 image, #layer1 path:not(#staticbkg)'));
 }
 
 async function saveDrawing (page) {
@@ -38,21 +59,39 @@ async function saveDrawing (page) {
     await page.waitForTimeout(800);
 }
 
-test('subir un PNG como personaje: queda con su nombre y recortado por su silueta', async () => {
+test('un dibujo PNG se vectoriza: queda en zonas que se pintan por separado', async () => {
     const page = await newPage();
     try {
         await openLobby(page);
         await createProject(page);
         await uploadFrom(page, '#library .addsprite', await makePng(page, 300, 200));
         assert.equal(await page.inputValue('form[name=spriteform] input'), 'Pelota roja');
+        assert.equal(await page.locator('#layer1 image').count(), 0, 'no queda como imagen');
+        const fills = await page.evaluate(() => [...new Set([...document.querySelectorAll('#layer1 path')]
+            .map((p) => p.getAttribute('fill')))]);
+        assert.ok(fills.length >= 2, 'rojo y contorno por separado: ' + fills);
+        await saveDrawing(page);
+        await page.waitForFunction(() => document.querySelectorAll('#spritecc .spritethumb').length === 2);
+        assert.equal(await page.evaluate(() => window.ScratchJr.getSprite().name), 'Pelota roja');
+        assert.deepEqual(page.errors, []);
+    } finally {
+        await page.close();
+    }
+});
+
+test('una foto PNG entra como imagen, recortada por su silueta', async () => {
+    const page = await newPage();
+    try {
+        await openLobby(page);
+        await createProject(page);
+        await uploadFrom(page, '#library .addsprite', await makePng(page, 300, 200, true));
+        assert.equal(await page.locator('#layer1 image').count(), 1);
         // La figura que recorta la imagen sigue la forma del circulo, no un rectangulo
         const points = await page.evaluate(() =>
             document.querySelector('#layer1 path[id^=pathborder_image]').getAttribute('d').split('L').length);
         assert.ok(points > 8, 'contorno con ' + points + ' puntos');
         await saveDrawing(page);
         await page.waitForFunction(() => document.querySelectorAll('#spritecc .spritethumb').length === 2);
-        const name = await page.evaluate(() => window.ScratchJr.getSprite().name);
-        assert.equal(name, 'Pelota roja');
         assert.deepEqual(page.errors, []);
     } finally {
         await page.close();
