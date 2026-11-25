@@ -109,7 +109,7 @@ function modal (className, title) {
 }
 
 // Bandera de cada idioma (assets/cjr/flags)
-const FLAGS = {es: 'es', en: 'gb', it: 'it', fr: 'fr', pt: 'pt', 'pt-br': 'br'};
+const FLAGS = {es: 'es', en: 'us', it: 'it', fr: 'fr', pt: 'pt', 'pt-br': 'br'};
 
 // Ventana emergente para elegir el idioma
 function openLanguages () {
