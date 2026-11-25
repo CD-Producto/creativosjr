@@ -7,8 +7,8 @@
 //
 // - SVG: entra como dibujo vectorial (svgimport.js). Cada zona de color es
 //   una figura y el balde pinta solo esa zona.
-// - Dibujos PNG/JPG de colores planos: se vectorizan en el navegador
-//   (vectorize.js) y entran igual que un SVG.
+// - Personajes PNG/JPG de colores planos: se vectorizan en el navegador
+//   (vectorize.js) y entran igual que un SVG. Los fondos no se vectorizan.
 // - Fotos (o lo que no queda bien con pocos colores): entran como imagen, con
 //   el formato que usa el nucleo para las fotos de la camara (un <image>
 //   recortado por una figura). Como en el ScratchJr original, el balde sobre
@@ -285,9 +285,10 @@ async function upload (file) {
         return;
     }
     const img = await readImage(file);
-    // Dibujos de colores planos: se vectorizan para poder pintarlos por zonas.
-    // Las fotos (o lo que no quede bien con pocos colores) siguen como imagen.
-    const traced = vectorize(img);
+    // Personajes con colores planos: se vectorizan para poder pintarlos por
+    // zonas. Las fotos (lo que no queda bien con pocos colores) y los fondos
+    // entran tal como son, como imagen.
+    const traced = isBkg ? {svg: null} : vectorize(img);
     if (traced.svg && uploadSvg(traced.svg, file, isBkg)) {
         URL.revokeObjectURL(img.src);
         return;

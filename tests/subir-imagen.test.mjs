@@ -126,12 +126,14 @@ test('subir un SVG: cada forma queda como figura del editor, con sus colores', a
     }
 });
 
-test('subir un PNG como fondo', async () => {
+test('subir un PNG como fondo: entra como imagen, sin vectorizar', async () => {
     const page = await newPage();
     try {
         await openLobby(page);
         await createProject(page);
         await uploadFrom(page, '#setbkg', await makePng(page, 800, 600));
+        // Los fondos entran tal como son: no se vectorizan
+        assert.equal(await page.locator('#layer1 image').count(), 1);
         await saveDrawing(page);
         const bkg = await page.evaluate(() => window.ScratchJr.stage.currentPage.md5);
         assert.ok(bkg && bkg.endsWith('.svg'), 'fondo ' + bkg);
