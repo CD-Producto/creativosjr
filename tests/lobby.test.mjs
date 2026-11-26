@@ -49,7 +49,7 @@ test('el idioma se elige en una ventana emergente', async () => {
         assert.equal(await page.textContent('.cjr-language-list .selected'), 'Español');
         // Se cierra con la X
         await page.click('.cjr-close');
-        assert.equal(await page.locator('.cjr-modal').count(), 0);
+        await page.locator('.cjr-modal').waitFor({state: 'detached'});
         // Cambiar a ingles y volver a espanol
         await page.click('#cjr-language');
         await Promise.all([page.waitForNavigation(), options.nth(1).click()]);
@@ -76,7 +76,7 @@ test('acerca de: atribucion a ScratchJr y licencias', async () => {
         const license = await page.evaluate(async () => (await fetch('legal/ScratchJr-LICENSE.txt')).text());
         assert.match(license, /Massachusetts Institute of Technology/);
         await page.keyboard.press('Escape');
-        assert.equal(await page.locator('.cjr-modal').count(), 0);
+        await page.locator('.cjr-modal').waitFor({state: 'detached'});
         assert.deepEqual(page.errors, []);
     } finally {
         await page.close();

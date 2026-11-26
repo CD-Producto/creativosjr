@@ -81,6 +81,16 @@ function createBar () {
     about.id = 'cjr-about';
 }
 
+// Cierra una ventana emergente con su animacion de salida
+function closeModal (back) {
+    if (back.classList.contains('closing')) {
+        return;
+    }
+    back.classList.add('closing');
+    back.addEventListener('animationend', () => back.remove(), {once: true});
+    setTimeout(() => back.remove(), 400); // por si no hay animacion
+}
+
 // Ventana emergente generica: fondo oscuro y difuminado, X para cerrar;
 // tambien se cierra con Escape o tocando afuera.
 function modal (className, title) {
@@ -92,7 +102,7 @@ function modal (className, title) {
         }
     };
     const close = () => {
-        back.remove();
+        closeModal(back);
         document.removeEventListener('keydown', onKey);
     };
     document.addEventListener('keydown', onKey);
@@ -287,7 +297,7 @@ function confirmDelete (name, onYes) {
     const msg = element('p', null, box);
     msg.textContent = text('deleteAsk').replace('%s', name);
     const row = element('div', 'cjr-dialog-buttons', box);
-    const close = () => back.remove();
+    const close = () => closeModal(back);
     const no = element('button', 'cjr-cancel', row);
     no.textContent = text('cancel');
     no.onclick = close;

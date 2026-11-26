@@ -56,7 +56,14 @@ html.cjr .topsection.home > div.tabicon, html.cjr .topsection.home > div.blueban
 html.cjr .topsection:not(.home) .cjr-hello { display: none; }
 html.cjr .cjr-hello { display: flex; align-items: center; }
 html.cjr .cjr-hello img { height: calc(58 * var(--u)); margin-right: calc(-4 * var(--u)); }
+@keyframes cjr-hello-pop {
+    0% { opacity: 0; transform: scale(.4) rotate(-6deg); }
+    60% { opacity: 1; transform: scale(1.08) rotate(2deg); }
+    80% { transform: scale(.97) rotate(-1deg); }
+    100% { transform: scale(1) rotate(0); }
+}
 html.cjr .cjr-hello .bubble {
+    transform-origin: left center; animation: cjr-hello-pop 600ms 250ms cubic-bezier(.2, .9, .3, 1.2) both;
     position: relative; margin-left: calc(4 * var(--u)); padding: calc(9 * var(--u)) calc(16 * var(--u));
     border-radius: calc(16 * var(--u)); background: #FFF6CF; border: calc(3 * var(--u)) solid #EDD36B;
     font-weight: 600; font-size: calc(15 * var(--u)); color: var(--tinta); white-space: nowrap;
@@ -117,12 +124,26 @@ html.cjr .cjr-actions .download { --icon: url(assets/cjr/save-blue.svg); }
 html.cjr .cjr-actions .delete { --icon: url(assets/cjr/trash-red.svg); background-color: #FDE7E6; }
 html.cjr .cjr-actions .delete:hover { background-color: #FAD2CF; }
 
-/* Nuevo proyecto: la tarjeta naranja (lo importante) */
+/* Nuevo proyecto: la tarjeta naranja (lo importante), en relieve 3D que se
+   hunde al pasar el cursor y al tocarla.
+   Inspirado en: From Uiverse.io by augustin_4687 - https://uiverse.io/augustin_4687/modern-husky-6
+   MIT License, Copyright (c) augustin_4687 (Augustin Hiebel) */
 html.cjr .projectthumb#newproject {
+    --hondo: calc(8 * var(--u));
     align-items: center; justify-content: center; gap: calc(12 * var(--u)); min-height: calc(230 * var(--u));
-    background: var(--naranja); border-color: #E07F00; color: #fff;
+    background: var(--naranja); border-color: #FFB04A; color: #fff;
+    transform: translateY(calc(-1 * var(--hondo)));
+    box-shadow: 0 var(--hondo) 0 #C96F00, 0 calc(var(--hondo) + 6 * var(--u)) calc(14 * var(--u)) rgba(150, 80, 0, .25);
+    transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
 }
-html.cjr .projectthumb#newproject:hover { background-color: #FF9F1A; }
+html.cjr .projectthumb#newproject:hover {
+    background-color: #FF9F1A; border-color: #FFB04A;
+    transform: translateY(calc(-3 * var(--u)));
+    box-shadow: 0 calc(3 * var(--u)) 0 #C96F00, 0 calc(5 * var(--u)) calc(8 * var(--u)) rgba(150, 80, 0, .2);
+}
+html.cjr .projectthumb#newproject:active {
+    transform: translateY(0); box-shadow: 0 0 0 #C96F00; transition-duration: 60ms;
+}
 html.cjr .projectthumb#newproject .aproject { display: none; }
 html.cjr .projectthumb#newproject::before {
     content: ''; width: calc(72 * var(--u)); height: calc(72 * var(--u)); border-radius: 50%;
@@ -133,6 +154,22 @@ html.cjr .projectthumb#newproject::after {
 }
 
 /* ---------- Ventanas emergentes (confirmar, idioma, acerca de) ---------- */
+@keyframes cjr-fade-in { from { opacity: 0; } }
+@keyframes cjr-fade-out { to { opacity: 0; } }
+@keyframes cjr-pop-in {
+    0% { opacity: 0; transform: scale(.7); }
+    70% { opacity: 1; transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+@keyframes cjr-pop-out { to { opacity: 0; transform: scale(.85); } }
+.cjr-modal { animation: cjr-fade-in 200ms ease-out; }
+.cjr-modal .cjr-dialog { animation: cjr-pop-in 320ms cubic-bezier(.2, .9, .3, 1.2); }
+.cjr-modal.closing { animation: cjr-fade-out 180ms ease-in forwards; pointer-events: none; }
+.cjr-modal.closing .cjr-dialog { animation: cjr-pop-out 180ms ease-in forwards; }
+@media (prefers-reduced-motion: reduce) {
+    .cjr-modal, .cjr-modal .cjr-dialog, .cjr-hello .bubble { animation-duration: 1ms !important; }
+}
+
 .cjr-modal {
     position: fixed; inset: 0; z-index: 20000; display: flex; align-items: center; justify-content: center;
     background: rgba(0, 40, 70, .30); -webkit-backdrop-filter: blur(calc(5 * var(--u))); backdrop-filter: blur(calc(5 * var(--u)));
