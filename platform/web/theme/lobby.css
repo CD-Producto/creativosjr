@@ -8,7 +8,7 @@ html.cjr {
     --azul: #006BA2; --celeste: #09BAED; --naranja: #FE9405; --tinta: #1E3A4F; --fondo: #F5FAFC;
     --cel: #DDF4FC; --celB: #9EDCF2; --celL: #C6EBF8;
     --sombra: 0 calc(2 * var(--u)) calc(8 * var(--u)) rgba(0, 80, 120, .10);
-    --bar: calc(62 * var(--u)); --head: calc(214 * var(--u)); --side: calc(52 * var(--u)); --pad: calc(30 * var(--u));
+    --bar: calc(62 * var(--u)); --head: calc(214 * var(--u)); --head-mini: calc(104 * var(--u)); --side: calc(52 * var(--u)); --pad: calc(30 * var(--u));
 }
 html.cjr, html.cjr body, html.cjr div.frame { background: var(--fondo) !important; }
 html.cjr body, html.cjr div.frame { font-family: Montserrat, Roboto, sans-serif; color: var(--tinta); }
@@ -47,19 +47,33 @@ html.cjr .topsection { margin-top: var(--bar); z-index: 50; }
 html.cjr .topsection.home {
     display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;
     gap: calc(14 * var(--u)); height: var(--head); box-sizing: border-box;
+    transition: height 250ms ease, padding 250ms ease, box-shadow 250ms ease, gap 250ms ease;
     padding: calc(30 * var(--u)) var(--side) 0; background: var(--fondo);
 }
 html.cjr .topsection.home > div.tabtitle {
     flex: none; width: auto; height: auto; padding: 0; border: 0; background: none; text-shadow: none; line-height: 1;
     color: var(--azul); font-size: calc(30 * var(--u)); font-weight: 800;
+    max-height: calc(40 * var(--u)); overflow: hidden; transition: max-height 250ms ease, opacity 200ms ease;
 }
 html.cjr .topsection.home > div.tabicon, html.cjr .topsection.home > div.blueband { display: none; }
 html.cjr .topsection:not(.home) .cjr-hello { display: none; }
 /* Fila de inicio: boton Nuevo proyecto, mascota y saludo */
-html.cjr .cjr-start { display: flex; align-items: center; gap: calc(24 * var(--u)); height: calc(124 * var(--u)); }
+html.cjr .cjr-start { display: flex; align-items: center; gap: calc(24 * var(--u)); height: calc(124 * var(--u));
+    transition: height 250ms ease; }
+
+/* Al bajar por la lista la cabecera se achica: se va el titulo, y el boton,
+   la mascota y el saludo quedan mas chicos, con una sombra abajo. */
+html.cjr.cjr-mini .topsection.home {
+    height: var(--head-mini); gap: 0; padding-top: calc(12 * var(--u));
+    box-shadow: 0 calc(4 * var(--u)) calc(14 * var(--u)) rgba(0, 80, 120, .12);
+}
+html.cjr.cjr-mini .topsection.home > div.tabtitle { max-height: 0; opacity: 0; }
+html.cjr.cjr-mini .cjr-start { height: calc(84 * var(--u)); }
+html.cjr.cjr-mini .cjr-hello img { height: calc(76 * var(--u)); }
+html.cjr.cjr-mini .projectthumb#newproject { height: calc(60 * var(--u)); }
 html.cjr .cjr-hello { display: flex; align-items: center; }
 html.cjr .cjr-hello img {
-    height: calc(120 * var(--u)); margin-right: calc(2 * var(--u));
+    height: calc(120 * var(--u)); margin-right: calc(2 * var(--u)); transition: height 250ms ease;
     animation: cjr-mascot-in 700ms 100ms cubic-bezier(.2, .9, .3, 1.3) both;
 }
 @keyframes cjr-mascot-in {
@@ -86,7 +100,12 @@ html.cjr .cjr-hello.with-mascot .bubble::before {
 }
 
 /* ---------- Grilla de proyectos ---------- */
-html.cjr .htmlcontents.home { padding: calc(var(--bar) + var(--head) + 14 * var(--u)) 0 calc(30 * var(--u)); }
+html.cjr .contentwrap.scroll {
+    top: calc(var(--bar) + var(--head)); bottom: 0; height: auto; min-height: 0;
+    scrollbar-width: thin; scrollbar-color: var(--celB) transparent; transition: top 250ms ease;
+}
+html.cjr.cjr-mini .contentwrap.scroll { top: calc(var(--bar) + var(--head-mini)); }
+html.cjr .htmlcontents.home { padding: calc(14 * var(--u)) 0 calc(30 * var(--u)); }
 html.cjr .htmlcontents.home .inner { margin: 0 var(--side); width: auto; }
 html.cjr .htmlcontents.home .scrollarea {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(270 * var(--u)), 1fr));
@@ -147,12 +166,12 @@ html.cjr .cjr-actions .delete:hover { background-color: #FAD2CF; }
 html.cjr .projectthumb#newproject {
     --hondo: calc(6 * var(--u));
     flex: none; flex-direction: row; align-items: center; justify-content: center; gap: calc(12 * var(--u));
-    width: auto; height: calc(68 * var(--u)); min-height: 0; margin-top: calc(-6 * var(--u));
+    width: var(--col, auto); height: calc(75 * var(--u)); min-height: 0; margin-top: calc(-6 * var(--u));
     padding: 0 calc(26 * var(--u)) 0 calc(14 * var(--u)); border-radius: calc(20 * var(--u));
     background: var(--naranja); border-color: #FFB04A; color: #fff;
     transform: translateY(calc(-1 * var(--hondo)));
     box-shadow: 0 var(--hondo) 0 #C96F00, 0 calc(var(--hondo) + 6 * var(--u)) calc(14 * var(--u)) rgba(150, 80, 0, .25);
-    transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, height 250ms ease;
 }
 html.cjr .projectthumb#newproject:hover {
     background-color: #FF9F1A; border-color: #FFB04A;

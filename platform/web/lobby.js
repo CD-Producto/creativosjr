@@ -195,7 +195,7 @@ function openAbout () {
 // Saludo junto al titulo "Mis proyectos". Cuando exista la mascota infantil
 // de la app, poner aqui su imagen (por ahora solo el globo, sin repetir la
 // mascota de la marca que ya esta en el logo).
-const GREETING_MASCOT = 'assets/cjr/mascota-nino.svg';
+const GREETING_MASCOT = 'assets/cjr/personaje.svg';
 
 function createGreeting () {
     const section = document.getElementById('topsection');
@@ -209,6 +209,37 @@ function createGreeting () {
     }
     const bubble = element('span', 'bubble', hello);
     bubble.textContent = text('hello');
+}
+
+// El boton Nuevo proyecto mide lo mismo que una columna de la grilla
+// (las columnas cambian con el ancho de la ventana).
+function matchColumnWidth () {
+    const grid = document.getElementById('scrollarea');
+    if (!grid) {
+        return;
+    }
+    const first = getComputedStyle(grid).gridTemplateColumns.split(' ')[0];
+    if (first && first.endsWith('px')) {
+        document.documentElement.style.setProperty('--col', first);
+    }
+}
+
+// Cabecera compacta al bajar por la lista. Para no rebotar: se achica pasado
+// cierto punto y vuelve a crecer recien al llegar arriba, y solo se achica si
+// la lista es bastante mas larga que lo que se gana de espacio.
+function compactHeader () {
+    const wrap = document.getElementById('wrapc');
+    const root = document.documentElement;
+    wrap.addEventListener('scroll', () => {
+        const mini = root.classList.contains('cjr-mini');
+        const room = wrap.scrollHeight - wrap.clientHeight;
+        if (!mini && wrap.scrollTop > 40 && room > 200) {
+            root.classList.add('cjr-mini');
+        } else if (mini && wrap.scrollTop < 8) {
+            root.classList.remove('cjr-mini');
+        }
+    }, {passive: true});
+    new ResizeObserver(matchColumnWidth).observe(wrap);
 }
 
 // ---------- Tarjetas de proyectos ----------
@@ -351,6 +382,7 @@ function wrapHome () {
             // El boton va arriba, junto a la mascota, y no dentro de la grilla.
             // Fuera de la grilla no le llegan los eventos del original, asi que
             // crea el proyecto por su cuenta.
+            requestAnimationFrame(matchColumnWidth);
             const row = document.querySelector('#topsection .cjr-start');
             if (row) {
                 row.insertBefore(card, row.firstChild);
@@ -384,6 +416,7 @@ if (window.scratchJrPage === 'home') {
     Lobby.appinit = function () {
         createBar();
         createGreeting();
+        compactHeader();
         return appinit.apply(Lobby, arguments);
     };
 }
