@@ -342,6 +342,9 @@ function wrapHome () {
         const card = document.getElementById('newproject');
         if (card) {
             card.setAttribute('data-label', text('newProject'));
+            if (!card.querySelector('.cjr-dots')) {
+                element('span', 'cjr-dots', card);
+            }
         }
     };
 }

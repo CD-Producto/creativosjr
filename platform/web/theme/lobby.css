@@ -76,7 +76,7 @@ html.cjr .cjr-hello.with-mascot .bubble::before {
 }
 
 /* ---------- Grilla de proyectos ---------- */
-html.cjr .htmlcontents.home { padding: calc(var(--bar) + var(--head) + 6 * var(--u)) 0 calc(30 * var(--u)); }
+html.cjr .htmlcontents.home { padding: calc(var(--bar) + var(--head) + 18 * var(--u)) 0 calc(30 * var(--u)); }
 html.cjr .htmlcontents.home .inner { margin: 0 var(--pad); width: auto; }
 html.cjr .htmlcontents.home .scrollarea {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(220 * var(--u)), 1fr));
@@ -112,16 +112,22 @@ html.cjr .projectthumb .ribbonHorizontal, html.cjr .projectthumb .ribbonVertical
 
 /* Botones de cada proyecto */
 html.cjr .cjr-actions { display: flex; gap: calc(6 * var(--u)); margin-top: auto; }
+html.cjr .cjr-actions { padding-top: calc(4 * var(--u)); }
 html.cjr .cjr-actions .cjr-btn {
+    --borde: var(--celB);
     flex: 1; height: calc(38 * var(--u)); border-radius: calc(11 * var(--u)); cursor: pointer;
     background: var(--cel) var(--icon) center / calc(20 * var(--u)) no-repeat;
+    transform: translateY(calc(-4 * var(--u))); box-shadow: 0 calc(4 * var(--u)) 0 var(--borde);
+    transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
 }
-html.cjr .cjr-actions .cjr-btn:hover { background-color: var(--celL); }
-html.cjr .cjr-actions .cjr-btn:active { background-color: var(--celB); }
+html.cjr .cjr-actions .cjr-btn:hover {
+    background-color: var(--celL); transform: translateY(calc(-2 * var(--u))); box-shadow: 0 calc(2 * var(--u)) 0 var(--borde);
+}
+html.cjr .cjr-actions .cjr-btn:active { transform: translateY(0); box-shadow: 0 0 0 var(--borde); transition-duration: 50ms; }
 html.cjr .cjr-actions .rename { --icon: url(assets/cjr/pencil-blue.svg); }
 html.cjr .cjr-actions .duplicate { --icon: url(assets/cjr/copy-blue.svg); }
 html.cjr .cjr-actions .download { --icon: url(assets/cjr/save-blue.svg); }
-html.cjr .cjr-actions .delete { --icon: url(assets/cjr/trash-red.svg); background-color: #FDE7E6; }
+html.cjr .cjr-actions .delete { --icon: url(assets/cjr/trash-red.svg); --borde: #F4B5B0; background-color: #FDE7E6; }
 html.cjr .cjr-actions .delete:hover { background-color: #FAD2CF; }
 
 /* Nuevo proyecto: la tarjeta naranja (lo importante), en relieve 3D que se
@@ -143,6 +149,25 @@ html.cjr .projectthumb#newproject:hover {
 }
 html.cjr .projectthumb#newproject:active {
     transform: translateY(0); box-shadow: 0 0 0 #C96F00; transition-duration: 60ms;
+}
+html.cjr .projectthumb#newproject { position: relative; overflow: hidden; }
+html.cjr .projectthumb#newproject::before, html.cjr .projectthumb#newproject::after { position: relative; z-index: 1; }
+/* Lunares que se mueven en diagonal. Se anima con transform (lo hace la
+   placa de video) en vez de background-position, que repinta cada cuadro. */
+html.cjr .projectthumb#newproject .cjr-dots {
+    position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none;
+}
+html.cjr .projectthumb#newproject .cjr-dots::before {
+    content: ''; position: absolute; inset: calc(-16 * var(--u)) 0 0 calc(-16 * var(--u));
+    background-image: radial-gradient(rgba(255, 255, 255, .22) 20%, transparent 22%),
+        radial-gradient(rgba(255, 255, 255, .14) 20%, transparent 22%);
+    background-size: calc(16 * var(--u)) calc(16 * var(--u));
+    background-position: 0 0, calc(8 * var(--u)) calc(8 * var(--u));
+    animation: cjr-dots 1.2s linear infinite; will-change: transform;
+}
+@keyframes cjr-dots { to { transform: translate(calc(16 * var(--u)), calc(16 * var(--u))); } }
+@media (prefers-reduced-motion: reduce) {
+    html.cjr .projectthumb#newproject .cjr-dots::before { animation: none; }
 }
 html.cjr .projectthumb#newproject .aproject { display: none; }
 html.cjr .projectthumb#newproject::before {
