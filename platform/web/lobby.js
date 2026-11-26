@@ -195,11 +195,12 @@ function openAbout () {
 // Saludo junto al titulo "Mis proyectos". Cuando exista la mascota infantil
 // de la app, poner aqui su imagen (por ahora solo el globo, sin repetir la
 // mascota de la marca que ya esta en el logo).
-const GREETING_MASCOT = null;
+const GREETING_MASCOT = 'assets/cjr/mascota-nino_1.png';
 
 function createGreeting () {
     const section = document.getElementById('topsection');
-    const hello = element('div', 'cjr-hello', section);
+    const row = element('div', 'cjr-start', section);
+    const hello = element('div', 'cjr-hello', row);
     if (GREETING_MASCOT) {
         hello.classList.add('with-mascot');
         const img = element('img', null, hello);
@@ -338,10 +339,31 @@ function wrapHome () {
     };
     const emptyProjectThumbnail = Home.emptyProjectThumbnail;
     Home.emptyProjectThumbnail = function () {
+        // Al refrescar la lista se crea otro: quitar el anterior
+        const old = document.querySelector('#topsection #newproject');
+        if (old) {
+            old.remove();
+        }
         emptyProjectThumbnail.apply(Home, arguments);
         const card = document.getElementById('newproject');
         if (card) {
             card.setAttribute('data-label', text('newProject'));
+            // El boton va arriba, junto a la mascota, y no dentro de la grilla.
+            // Fuera de la grilla no le llegan los eventos del original, asi que
+            // crea el proyecto por su cuenta.
+            const row = document.querySelector('#topsection .cjr-start');
+            if (row) {
+                row.insertBefore(card, row.firstChild);
+                let creating = false;
+                card.addEventListener('click', () => {
+                    if (creating) {
+                        return;
+                    }
+                    creating = true;
+                    ScratchAudio.sndFX('tap.wav');
+                    Home.createNewProject();
+                });
+            }
             if (!card.querySelector('.cjr-dots')) {
                 element('span', 'cjr-dots', card);
             }
