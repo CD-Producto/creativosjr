@@ -64,7 +64,7 @@ function createBar () {
     const bar = element('div', null, topbar);
     bar.id = 'cjr-lobbybar';
     const logo = element('div', 'cjr-logo', bar);
-    logo.innerHTML = '<img src="assets/cjr/mascota.png" alt=""><span><b>Creativos</b><i>Jr</i></span>';
+    logo.innerHTML = '<span><b>Creativos</b><i>Jr</i></span>';
     element('div', 'grow', bar);
     const open = button('cjr-open', text('open'), bar, () => {
         share.pickAndImport().catch((e) => {
@@ -195,7 +195,7 @@ function openAbout () {
 // Saludo junto al titulo "Mis proyectos". Cuando exista la mascota infantil
 // de la app, poner aqui su imagen (por ahora solo el globo, sin repetir la
 // mascota de la marca que ya esta en el logo).
-const GREETING_MASCOT = 'assets/cjr/personaje.svg';
+const GREETING_MASCOT = 'assets/cjr/personaje.png';
 
 function createGreeting () {
     const section = document.getElementById('topsection');
