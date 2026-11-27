@@ -452,6 +452,9 @@ if (window.scratchJrPage === 'home') {
     // Los textos dependen del idioma, que se carga justo antes de appinit
     const appinit = Lobby.appinit;
     Lobby.appinit = function () {
+        // Las tarjetas entran animadas solo la primera vez que se dibujan
+        document.documentElement.classList.add('cjr-intro');
+        setTimeout(() => document.documentElement.classList.remove('cjr-intro'), 3000);
         createBar();
         createGreeting();
         compactHeader();

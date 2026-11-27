@@ -264,6 +264,31 @@ html.cjr .projectthumb#newproject::after {
 .cjr-modal .cjr-dialog { animation: cjr-pop-in 320ms cubic-bezier(.2, .9, .3, 1.2); }
 .cjr-modal.closing { animation: cjr-fade-out 180ms ease-in forwards; pointer-events: none; }
 .cjr-modal.closing .cjr-dialog { animation: cjr-pop-out 180ms ease-in forwards; }
+
+/* Entrada de las tarjetas: suben y aparecen en cascada, solo al abrir la ventana
+   (la clase cjr-intro se quita sola para que renombrar/borrar no las repita).
+   Fill "backwards": al terminar no pisa el transform del hover. */
+@keyframes cjr-card-in {
+    from { opacity: 0; transform: translateY(calc(18 * var(--u))) scale(.94); }
+}
+html.cjr.cjr-intro .scrollarea > .projectthumb {
+    animation: cjr-card-in 420ms 1100ms cubic-bezier(.2, .9, .3, 1.15) backwards;
+}
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(1) { animation-delay: 450ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(2) { animation-delay: 510ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(3) { animation-delay: 570ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(4) { animation-delay: 630ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(5) { animation-delay: 690ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(6) { animation-delay: 750ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(7) { animation-delay: 810ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(8) { animation-delay: 870ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(9) { animation-delay: 930ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(10) { animation-delay: 990ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(11) { animation-delay: 1050ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(12) { animation-delay: 1110ms; }
+@media (prefers-reduced-motion: reduce) {
+    html.cjr.cjr-intro .scrollarea > .projectthumb { animation: none; }
+}
 @media (prefers-reduced-motion: reduce) {
     .cjr-modal, .cjr-modal .cjr-dialog, .cjr-hello .bubble, .cjr-hello img { animation-duration: 1ms !important; }
 }
