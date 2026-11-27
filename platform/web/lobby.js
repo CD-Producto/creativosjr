@@ -81,10 +81,46 @@ function createBar () {
     about.id = 'cjr-about';
 }
 
+// ---------- Sonidos propios (static/sounds/cjr-*.wav, scripts/sonidos.mjs) ----------
+
+const SOUNDS = ['pop', 'close', 'create', 'open', 'duplicate', 'rename', 'download', 'delete'];
+let navigatingAt = 0;
+
+function sound (name) {
+    ScratchAudio.sndFX('cjr-' + name + '.wav');
+}
+
+function loadSounds () {
+    for (const name of SOUNDS) {
+        ScratchAudio.addSound('sounds/', 'cjr-' + name + '.wav', ScratchAudio.uiSounds);
+    }
+    // El original suena "keydown" al abrir un proyecto (y ni lo carga aca)
+    const sndFX = ScratchAudio.sndFX;
+    ScratchAudio.sndFX = function (name) {
+        if (name === 'keydown.wav') {
+            navigatingAt = Date.now();
+            name = 'cjr-open.wav';
+        }
+        return sndFX.call(ScratchAudio, name);
+    };
+    // Antes de ir al editor el original guarda la posicion del scroll; se
+    // demora un poquito el cambio de pagina para que se alcance a oir el sonido.
+    const setfile = OS.setfile;
+    OS.setfile = function (name, value, fcn) {
+        if (name === 'homescroll.sjr' && fcn && Date.now() - navigatingAt < 500) {
+            return setfile.call(OS, name, value, () => setTimeout(fcn, 350));
+        }
+        return setfile.apply(OS, arguments);
+    };
+}
+
 // Cierra una ventana emergente con su animacion de salida
-function closeModal (back) {
+function closeModal (back, silent) {
     if (back.classList.contains('closing')) {
         return;
+    }
+    if (!silent) {
+        sound('close');
     }
     back.classList.add('closing');
     back.addEventListener('animationend', () => back.remove(), {once: true});
@@ -123,7 +159,7 @@ const FLAGS = {es: 'es', en: 'us', it: 'it', fr: 'fr', pt: 'pt', 'pt-br': 'br'};
 
 // Ventana emergente para elegir el idioma
 function openLanguages () {
-    ScratchAudio.sndFX('tap.wav');
+    sound('pop');
     const {box, close} = modal('cjr-languages', text('language'));
     const list = element('div', 'cjr-language-list', box);
     const locales = window.Settings.supportedLocales;
@@ -174,7 +210,7 @@ function link (parent, href, title, detail) {
 }
 
 function openAbout () {
-    ScratchAudio.sndFX('tap.wav');
+    sound('pop');
     const {box} = modal('cjr-about-dialog', text('about'));
     const body = element('div', 'cjr-about-body', box);
     element('blockquote', null, body).textContent = text('aboutStatement');
@@ -258,6 +294,7 @@ function rename (card, title) {
     if (card.querySelector('input')) {
         return;
     }
+    sound('rename');
     const input = element('input', 'cjr-rename');
     input.value = title.textContent;
     input.maxLength = 40;
@@ -291,6 +328,7 @@ function rename (card, title) {
 }
 
 async function duplicate (card, name) {
+    sound('duplicate');
     const rows = await query('id = ?', [card.id], ['name', 'json', 'thumbnail', 'version', 'isgift']);
     if (!rows.length) {
         return;
@@ -306,13 +344,14 @@ async function duplicate (card, name) {
 }
 
 function download (card) {
+    sound('download');
     IO.compressProject(card.id, (fullName) => {
         OS.sendSjrToShareDialog(fullName, '', '', 0);
     });
 }
 
 function remove (card) {
-    ScratchAudio.sndFX('cut.wav');
+    sound('delete');
     Project.thumbnailUnique(card.thumb, card.id, (isUnique) => {
         if (isUnique && card.thumb) {
             OS.remove(card.thumb, OS.trace);
@@ -329,14 +368,15 @@ function confirmDelete (name, onYes) {
     const msg = element('p', null, box);
     msg.textContent = text('deleteAsk').replace('%s', name);
     const row = element('div', 'cjr-dialog-buttons', box);
-    const close = () => closeModal(back);
+    sound('pop');
+    const close = (silent) => closeModal(back, silent);
     const no = element('button', 'cjr-cancel', row);
     no.textContent = text('cancel');
-    no.onclick = close;
+    no.onclick = () => close();
     const yes = element('button', 'cjr-delete', row);
     yes.textContent = text('delete');
     yes.onclick = () => {
-        close();
+        close(true);
         onYes();
     };
     back.addEventListener('click', (e) => {
@@ -391,7 +431,8 @@ function wrapHome () {
                         return;
                     }
                     creating = true;
-                    ScratchAudio.sndFX('tap.wav');
+                    sound('create');
+                    navigatingAt = Date.now();
                     Home.createNewProject();
                 });
             }
@@ -416,6 +457,8 @@ if (window.scratchJrPage === 'home') {
         createBar();
         createGreeting();
         compactHeader();
-        return appinit.apply(Lobby, arguments);
+        const result = appinit.apply(Lobby, arguments);
+        loadSounds(); // despues de appinit, que reinicia la lista de sonidos
+        return result;
     };
 }
