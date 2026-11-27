@@ -372,6 +372,8 @@ html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(12) { animation-delay: 
     background: var(--cel); border-left: calc(5 * var(--u)) solid var(--celeste); font-weight: 600;
 }
 .cjr-about-body p { margin: 0 0 calc(16 * var(--u)); font-weight: 500; font-size: inherit; line-height: inherit; }
+.cjr-about-body .cjr-about-logo { display: block; width: calc(220 * var(--u)); height: auto;
+    margin: calc(22 * var(--u)) auto calc(8 * var(--u)); }
 .cjr-about-body h3 { margin: calc(6 * var(--u)) 0 calc(10 * var(--u)); color: var(--azul); font-size: calc(13 * var(--u));
     font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .cjr-links { display: grid; grid-template-columns: 1fr 1fr; gap: calc(10 * var(--u)); margin-bottom: calc(18 * var(--u)); }

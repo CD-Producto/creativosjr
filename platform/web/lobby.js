@@ -226,6 +226,9 @@ function openAbout () {
         link(licenses, href, title, license);
     }
     element('p', 'cjr-trademark', body).textContent = text('aboutTrademark');
+    const logo = element('img', 'cjr-about-logo', body);
+    logo.src = 'assets/cjr/logo-creativos.png';
+    logo.alt = 'Creativos Digitales';
 }
 
 // Saludo junto al titulo "Mis proyectos". Cuando exista la mascota infantil
