@@ -47,7 +47,7 @@ html.cjr .topsection { margin-top: var(--bar); z-index: 50; }
 html.cjr .topsection.home {
     display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;
     gap: calc(14 * var(--u)); height: var(--head); box-sizing: border-box;
-    transition: height 250ms ease, padding 250ms ease, box-shadow 250ms ease, gap 250ms ease;
+    transition: height 250ms ease, padding 250ms ease, box-shadow 250ms ease, gap 250ms ease, background-color 250ms ease;
     padding: calc(30 * var(--u)) var(--side) 0; background: var(--fondo);
 }
 html.cjr .topsection.home > div.tabtitle {
@@ -65,7 +65,11 @@ html.cjr .cjr-start { display: flex; align-items: center; gap: calc(24 * var(--u
    la mascota y el saludo quedan mas chicos, con una sombra abajo. */
 html.cjr.cjr-mini .topsection.home {
     height: var(--head-mini); gap: 0; padding-top: calc(12 * var(--u));
-    box-shadow: 0 calc(4 * var(--u)) calc(14 * var(--u)) rgba(0, 80, 120, .12);
+    /* Franja azul que continua la barra de arriba, un tono mas clara, con la
+       sombra de la barra cayendo sobre ella y otra sombra sobre la lista */
+    background-color: #1679AE;
+    box-shadow: inset 0 calc(6 * var(--u)) calc(8 * var(--u)) calc(-4 * var(--u)) rgba(0, 35, 60, .45),
+        0 calc(4 * var(--u)) calc(16 * var(--u)) rgba(0, 60, 100, .28);
 }
 html.cjr.cjr-mini .topsection.home > div.tabtitle { max-height: 0; opacity: 0; }
 html.cjr.cjr-mini .cjr-start { height: calc(84 * var(--u)); }
@@ -103,6 +107,9 @@ html.cjr .cjr-hello.with-mascot .bubble::before {
 html.cjr .contentwrap.scroll {
     top: calc(var(--bar) + var(--head)); bottom: 0; height: auto; min-height: 0;
     scrollbar-width: thin; scrollbar-color: var(--celB) transparent; transition: top 250ms ease;
+    /* Reserva siempre el lugar de la barra: si no, al aparecer achica la
+       grilla, cabe una columna menos y las tarjetas crecen de golpe */
+    scrollbar-gutter: stable;
 }
 html.cjr.cjr-mini .contentwrap.scroll { top: calc(var(--bar) + var(--head-mini)); }
 html.cjr .htmlcontents.home { padding: calc(14 * var(--u)) 0 calc(30 * var(--u)); }
