@@ -32,6 +32,7 @@ PERSONAJES Y OBJETOS
 - Un solo elemento por imagen, de cuerpo entero, centrado y sin cortar.
 - Vista de frente o tres cuartos, pose tranquila y estable (puede saludar o
   sonreír, pero sin poses exageradas ni escorzos).
+- El personaje debe estar mirando hacia la derecha.
 - Fondo blanco liso (#FFFFFF), sin suelo, sin sombra, sin marco, sin escenario.
 - Sin texto, letras, números ni logotipos.
 - Libertad creativa: agrégale UN detalle divertido que le dé personalidad
@@ -42,8 +43,8 @@ PERSONAJES Y OBJETOS
 
 FONDOS
 - Formato horizontal 4:3, escena completa de borde a borde.
-- Mismo estilo plano, pero con colores más suaves y menos contraste que los
-  personajes, y sin contorno marcado, para que los personajes resalten encima.
+- Mismo estilo plano, pero con colores más suaves y poco contraste que los
+  personajes, y sin contorno marcado, para que los personajes resalten encima. Importante: Aunque te pida con poco contraste, no los hagas pálidos.
 - Sin personajes ni animales; sin texto.
 - Dejar libre el centro y la parte inferior (el "suelo"), que es donde los
   niños pondrán a sus personajes.

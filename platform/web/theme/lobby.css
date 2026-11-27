@@ -274,18 +274,18 @@ html.cjr .projectthumb#newproject::after {
 html.cjr.cjr-intro .scrollarea > .projectthumb {
     animation: cjr-card-in 420ms 1100ms cubic-bezier(.2, .9, .3, 1.15) backwards;
 }
-html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(1) { animation-delay: 450ms; }
-html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(2) { animation-delay: 510ms; }
-html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(3) { animation-delay: 570ms; }
-html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(4) { animation-delay: 630ms; }
-html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(5) { animation-delay: 690ms; }
-html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(6) { animation-delay: 750ms; }
-html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(7) { animation-delay: 810ms; }
-html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(8) { animation-delay: 870ms; }
-html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(9) { animation-delay: 930ms; }
-html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(10) { animation-delay: 990ms; }
-html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(11) { animation-delay: 1050ms; }
-html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(12) { animation-delay: 1110ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(1) { animation-delay: 0ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(2) { animation-delay: 60ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(3) { animation-delay: 120ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(4) { animation-delay: 180ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(5) { animation-delay: 240ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(6) { animation-delay: 300ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(7) { animation-delay: 360ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(8) { animation-delay: 420ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(9) { animation-delay: 480ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(10) { animation-delay: 540ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(11) { animation-delay: 600ms; }
+html.cjr.cjr-intro .scrollarea > .projectthumb:nth-child(12) { animation-delay: 660ms; }
 @media (prefers-reduced-motion: reduce) {
     html.cjr.cjr-intro .scrollarea > .projectthumb { animation: none; }
 }
