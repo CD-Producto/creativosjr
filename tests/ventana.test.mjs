@@ -38,11 +38,18 @@ test('el lobby tambien se adapta', async () => {
     const page = await newPage();
     try {
         await openLobby(page);
-        const reloaded = page.waitForEvent('load');
+        // Se adapta sin recargar (asi no se corta el video de entrada)
+        let reloaded = false;
+        page.on('load', () => {
+            reloaded = true;
+        });
         await page.setViewportSize({width: 1366, height: 600});
-        await reloaded;
+        await page.waitForFunction(() => window.scaleMultiplier === 600 / 768);
+        assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue('--u')),
+            (600 / 768) + 'px');
+        await page.waitForTimeout(800);
+        assert.equal(reloaded, false);
         await page.waitForSelector('#newproject');
-        assert.equal(await scale(page), 600 / 768);
         assert.deepEqual(page.errors, []);
     } finally {
         await page.close();

@@ -79,6 +79,14 @@ function reload () {
     }
 }
 
+function rescaleHome () {
+    initial.width = window.innerWidth;
+    initial.height = window.innerHeight;
+    const scale = Math.min(window.innerHeight, window.innerWidth * 768 / 1024) / 768;
+    window.scaleMultiplier = scale;
+    document.documentElement.style.setProperty('--u', scale + 'px');
+}
+
 function check () {
     timer = null;
     if (reloading) {
@@ -93,6 +101,13 @@ function check () {
     // esconde la barra del navegador. Eso no es un cambio de pantalla.
     const touchDevice = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     if (touchDevice && !widthChanged) {
+        return;
+    }
+    // Mis proyectos se dibuja con nuestra hoja de estilos, medida en --u:
+    // alcanza con recalcularla, sin recargar (asi no se corta el video de
+    // entrada cuando el navegador acomoda la ventana al abrir).
+    if (window.scratchJrPage === 'home') {
+        rescaleHome();
         return;
     }
     if (isBusy()) {
