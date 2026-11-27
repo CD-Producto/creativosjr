@@ -36,12 +36,13 @@ html.cjr #topbar > ul { display: none !important; }
     display: flex; align-items: center; gap: calc(7 * var(--u)); height: calc(37 * var(--u));
     min-width: calc(37 * var(--u)); box-sizing: border-box; padding: 0 calc(13 * var(--u));
     border-radius: calc(11 * var(--u)); background: #1C7DB2; color: #fff; cursor: pointer;
+    border: calc(1 * var(--u)) solid #09557E;
     font-weight: 700; font-size: calc(14 * var(--u)); white-space: nowrap;
-    transform: translateY(calc(-2 * var(--u))); box-shadow: 0 calc(4 * var(--u)) 0 #004C75;
+    transform: translateY(calc(-2 * var(--u))); box-shadow: 0 calc(4 * var(--u)) 0 #09557E;
     transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
 }
-#cjr-lobbybar .cjr-btn:hover { background-color: #2788BD; transform: none; box-shadow: 0 calc(2 * var(--u)) 0 #004C75; }
-#cjr-lobbybar .cjr-btn:active { transform: translateY(calc(2 * var(--u))); box-shadow: 0 0 0 #004C75; transition-duration: 50ms; }
+#cjr-lobbybar .cjr-btn:hover { background-color: #2788BD; transform: none; box-shadow: 0 calc(2 * var(--u)) 0 #09557E; }
+#cjr-lobbybar .cjr-btn:active { transform: translateY(calc(2 * var(--u))); box-shadow: 0 0 0 #09557E; transition-duration: 50ms; }
 #cjr-lobbybar .cjr-btn::before { content: ''; width: calc(19 * var(--u)); height: calc(19 * var(--u)); flex: none;
     background: var(--icon) center / contain no-repeat; }
 #cjr-lobbybar .cjr-open { --icon: url(assets/cjr/folder-white.svg); }
@@ -118,6 +119,9 @@ html.cjr .contentwrap.scroll {
     scrollbar-gutter: stable;
 }
 html.cjr.cjr-mini .contentwrap.scroll { top: calc(var(--bar) + var(--head-mini)); }
+/* Al achicarse la cabecera la lista gana alto; se agrega ese mismo espacio
+   abajo para que el recorrido del scroll no cambie y no rebote */
+html.cjr.cjr-mini .htmlcontents.home { padding-bottom: calc(30 * var(--u) + var(--head) - var(--head-mini)); }
 html.cjr .htmlcontents.home { padding: calc(14 * var(--u)) 0 calc(30 * var(--u)); }
 html.cjr .htmlcontents.home .inner { margin: 0 var(--side); width: auto; }
 html.cjr .htmlcontents.home .scrollarea {
@@ -159,6 +163,7 @@ html.cjr .cjr-actions .cjr-btn {
     --borde: var(--celB);
     flex: 1; height: calc(38 * var(--u)); border-radius: calc(11 * var(--u)); cursor: pointer;
     background: var(--cel) var(--icon) center / calc(20 * var(--u)) no-repeat;
+    border: calc(1 * var(--u)) solid var(--borde);
     transform: translateY(calc(-4 * var(--u))); box-shadow: 0 calc(4 * var(--u)) 0 var(--borde);
     transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
 }
@@ -183,16 +188,16 @@ html.cjr .projectthumb#newproject {
     padding: 0 calc(26 * var(--u)) 0 calc(14 * var(--u)); border-radius: calc(20 * var(--u));
     background: var(--naranja); border-color: #FFB04A; color: #fff;
     transform: translateY(calc(-1 * var(--hondo)));
-    box-shadow: 0 var(--hondo) 0 #C96F00, 0 calc(var(--hondo) + 6 * var(--u)) calc(14 * var(--u)) rgba(150, 80, 0, .25);
+    box-shadow: 0 var(--hondo) 0 #D57A0A, 0 calc(var(--hondo) + 6 * var(--u)) calc(14 * var(--u)) rgba(150, 80, 0, .25);
     transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, height 250ms ease;
 }
 html.cjr .projectthumb#newproject:hover {
     background-color: #FF9F1A; border-color: #FFB04A;
     transform: translateY(calc(-3 * var(--u)));
-    box-shadow: 0 calc(3 * var(--u)) 0 #C96F00, 0 calc(5 * var(--u)) calc(8 * var(--u)) rgba(150, 80, 0, .2);
+    box-shadow: 0 calc(3 * var(--u)) 0 #D57A0A, 0 calc(5 * var(--u)) calc(8 * var(--u)) rgba(150, 80, 0, .2);
 }
 html.cjr .projectthumb#newproject:active {
-    transform: translateY(0); box-shadow: 0 0 0 #C96F00; transition-duration: 60ms;
+    transform: translateY(0); box-shadow: 0 0 0 #D57A0A; transition-duration: 60ms;
 }
 html.cjr .projectthumb#newproject { position: relative; overflow: hidden; }
 html.cjr .projectthumb#newproject::before, html.cjr .projectthumb#newproject::after { position: relative; z-index: 1; }
@@ -259,9 +264,21 @@ html.cjr .projectthumb#newproject::after {
     font: 700 calc(16 * var(--u)) Montserrat, Roboto, sans-serif;
 }
 .cjr-dialog button:focus { outline: none; }
-.cjr-dialog button:focus-visible { box-shadow: 0 0 0 calc(3 * var(--u)) var(--celeste); }
+.cjr-dialog button:focus-visible { outline: calc(3 * var(--u)) solid var(--celeste); outline-offset: calc(2 * var(--u)); }
+/* Cancelar y Eliminar en relieve, como el resto de los botones */
+.cjr-dialog .cjr-dialog-buttons { padding-top: calc(4 * var(--u)); }
+.cjr-dialog .cjr-dialog-buttons button {
+    --borde: var(--celB);
+    border: calc(1 * var(--u)) solid var(--borde);
+    transform: translateY(calc(-4 * var(--u))); box-shadow: 0 calc(4 * var(--u)) 0 var(--borde);
+    transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+.cjr-dialog .cjr-dialog-buttons button:hover { transform: translateY(calc(-2 * var(--u))); box-shadow: 0 calc(2 * var(--u)) 0 var(--borde); }
+.cjr-dialog .cjr-dialog-buttons button:active { transform: none; box-shadow: 0 0 0 var(--borde); transition-duration: 50ms; }
 .cjr-dialog .cjr-cancel { background: var(--cel); color: var(--azul); }
-.cjr-dialog .cjr-delete { background: #E5534B; color: #fff; box-shadow: 0 calc(3 * var(--u)) 0 #B8322D; }
+.cjr-dialog .cjr-cancel:hover { background: var(--celL); }
+.cjr-dialog .cjr-delete { --borde: #B8322D; background: #E5534B; color: #fff; }
+.cjr-dialog .cjr-delete:hover { background: #EC625A; }
 
 /* Titulo y X comunes */
 .cjr-dialog { position: relative; }

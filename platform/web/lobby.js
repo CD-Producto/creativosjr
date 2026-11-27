@@ -225,15 +225,15 @@ function matchColumnWidth () {
 }
 
 // Cabecera compacta al bajar por la lista. Para no rebotar: se achica pasado
-// cierto punto y vuelve a crecer recien al llegar arriba, y solo se achica si
-// la lista es bastante mas larga que lo que se gana de espacio.
+// cierto punto y vuelve a crecer recien al llegar arriba (el CSS agrega abajo
+// el espacio que se gana, asi el recorrido del scroll no cambia).
 function compactHeader () {
     const wrap = document.getElementById('wrapc');
     const root = document.documentElement;
     wrap.addEventListener('scroll', () => {
         const mini = root.classList.contains('cjr-mini');
         const room = wrap.scrollHeight - wrap.clientHeight;
-        if (!mini && wrap.scrollTop > 40 && room > 200) {
+        if (!mini && wrap.scrollTop > 40 && room > 60) {
             root.classList.add('cjr-mini');
         } else if (mini && wrap.scrollTop < 8) {
             root.classList.remove('cjr-mini');
@@ -344,7 +344,6 @@ function confirmDelete (name, onYes) {
             close();
         }
     });
-    yes.focus();
 }
 
 function decorate (card) {
