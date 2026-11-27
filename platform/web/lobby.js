@@ -444,6 +444,81 @@ function wrapHome () {
     };
 }
 
+// Video de bienvenida: se ve una vez por sesion al abrir la app (no al volver
+// del editor). Fondo blanco como el del video para que se funda; la pantalla
+// de proyectos espera con sus animaciones en pausa hasta que termina.
+const SPLASH_VIDEO = 'assets/cjr/intro.mp4';
+let splashDone = Promise.resolve();
+
+function shouldShowSplash () {
+    if (navigator.webdriver) {
+        return false; // pruebas automaticas
+    }
+    try {
+        if (sessionStorage.getItem('cjr-splash')) {
+            return false;
+        }
+        sessionStorage.setItem('cjr-splash', '1');
+    } catch (e) {
+        // sin almacenamiento: se muestra igual
+    }
+    return true;
+}
+
+function showSplash () {
+    const root = document.documentElement;
+    root.classList.add('cjr-splash');
+    let finish;
+    splashDone = new Promise((resolve) => {
+        finish = resolve;
+    });
+    const build = () => {
+        const back = element('div', 'cjr-splash-screen', document.body);
+        const stage = element('div', 'cjr-splash-stage', back);
+        const video = element('video', null, stage);
+        video.src = SPLASH_VIDEO;
+        video.playsInline = true;
+        video.preload = 'auto';
+        const bar = element('div', 'cjr-splash-progress', back);
+        const fill = element('span', null, bar);
+        let ended = false;
+        const end = () => {
+            if (ended) {
+                return;
+            }
+            ended = true;
+            back.classList.add('leaving');
+            root.classList.remove('cjr-splash');
+            finish();
+            setTimeout(() => back.remove(), 350);
+        };
+        const tick = () => {
+            if (video.duration) {
+                fill.style.transform = 'scaleX(' + Math.min(1, video.currentTime / video.duration) + ')';
+            }
+            if (!ended) {
+                requestAnimationFrame(tick);
+            }
+        };
+        video.addEventListener('ended', end);
+        video.addEventListener('error', end);
+        back.addEventListener('pointerdown', end);
+        window.addEventListener('keydown', end, {once: true});
+        setTimeout(end, 6000); // por si el video no arranca
+        // Con sonido si el navegador lo permite; si no, en silencio
+        video.play().catch(() => {
+            video.muted = true;
+            return video.play();
+        }).catch(end);
+        requestAnimationFrame(tick);
+    };
+    if (document.body) {
+        build();
+    } else {
+        document.addEventListener('DOMContentLoaded', build, {once: true});
+    }
+}
+
 if (window.scratchJrPage === 'home') {
     const root = document.documentElement;
     root.classList.add('cjr');
@@ -452,12 +527,15 @@ if (window.scratchJrPage === 'home') {
     style.textContent = fontsCss + css;
     document.head.appendChild(style);
     wrapHome();
+    if (shouldShowSplash()) {
+        showSplash();
+    }
     // Los textos dependen del idioma, que se carga justo antes de appinit
     const appinit = Lobby.appinit;
     Lobby.appinit = function () {
         // Las tarjetas entran animadas solo la primera vez que se dibujan
         document.documentElement.classList.add('cjr-intro');
-        setTimeout(() => document.documentElement.classList.remove('cjr-intro'), 3000);
+        splashDone.then(() => setTimeout(() => document.documentElement.classList.remove('cjr-intro'), 3000));
         createBar();
         createGreeting();
         compactHeader();
