@@ -492,9 +492,12 @@ function showSplash () {
             finish();
             setTimeout(() => back.remove(), 350);
         };
+        // La barra nunca retrocede, aunque el navegador reajuste la duracion
+        let shown = 0;
         const tick = () => {
-            if (video.duration) {
-                fill.style.transform = 'scaleX(' + Math.min(1, video.currentTime / video.duration) + ')';
+            if (video.duration && isFinite(video.duration)) {
+                shown = Math.max(shown, Math.min(1, video.currentTime / video.duration));
+                fill.style.transform = 'scaleX(' + shown + ')';
             }
             if (!ended) {
                 requestAnimationFrame(tick);
@@ -502,14 +505,30 @@ function showSplash () {
         };
         video.addEventListener('ended', end);
         video.addEventListener('error', end);
-        back.addEventListener('pointerdown', end);
-        window.addEventListener('keydown', end, {once: true});
+        // Se puede saltear tocando, pero solo si a los 2 s sigue en pantalla
+        // (por si se traba); sin atajo de teclado.
+        setTimeout(() => {
+            back.classList.add('skippable');
+            back.addEventListener('pointerdown', end);
+        }, 2000);
         setTimeout(end, 6000); // por si el video no arranca
-        // Con sonido si el navegador lo permite; si no, en silencio
-        video.play().catch(() => {
-            video.muted = true;
-            return video.play();
-        }).catch(end);
+        // El personaje aparece recien cuando el video ya esta corriendo, y se
+        // arranca una sola vez cuando ya cargo lo suficiente.
+        video.addEventListener('playing', () => back.classList.add('playing'), {once: true});
+        let started = false;
+        const start = () => {
+            if (started || ended) {
+                return;
+            }
+            started = true;
+            // Con sonido si el navegador lo permite; si no, en silencio
+            video.play().catch(() => {
+                video.muted = true;
+                return video.play();
+            }).catch(end);
+        };
+        video.addEventListener('canplaythrough', start, {once: true});
+        setTimeout(start, 1500);
         requestAnimationFrame(tick);
     };
     if (document.body) {
