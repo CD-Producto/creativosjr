@@ -90,30 +90,19 @@ m = silence(0.1);
 note(m, {dur: 0.1, freq: 900, to: 480, vol: 0.6, decay: 0.04});
 wav('cjr-close.wav', m, 0.3);
 
-// Nuevo proyecto: arpegio brillante hacia arriba (do-mi-sol-do)
-m = silence(0.6);
-[1047, 1319, 1568, 2093].forEach((f, i) => {
-    note(m, {start: i * 0.07, dur: 0.4, freq: f, vol: 0.4, decay: 0.12, harmonics: bell});
-});
-wav('cjr-create.wav', m, 0.5);
+// Abrir o crear un proyecto: dos notas rapidas hacia arriba (sol-do), corto
+// para que termine antes de pasar al editor
+m = silence(0.2);
+note(m, {dur: 0.09, freq: 1568, vol: 0.45, decay: 0.04, harmonics: bell});
+note(m, {start: 0.06, dur: 0.14, freq: 2093, vol: 0.45, decay: 0.05, harmonics: bell});
+wav('cjr-open.wav', m, 0.45);
 
-// Abrir un proyecto: soplido que sube con una nota al final
-m = silence(0.45);
-noise(m, {dur: 0.3, vol: 0.25, from: 0.04, to: 0.4});
-note(m, {dur: 0.28, freq: 330, to: 880, wave: 'triangle', vol: 0.25, decay: 0.2});
-note(m, {start: 0.22, dur: 0.22, freq: 1319, vol: 0.35, decay: 0.07, harmonics: bell});
-wav('cjr-open.wav', m, 0.5);
-
-// Duplicar: dos burbujas seguidas
-m = silence(0.24);
-note(m, {dur: 0.1, freq: 600, to: 1000, vol: 0.6, decay: 0.045});
-note(m, {start: 0.1, dur: 0.12, freq: 800, to: 1300, vol: 0.6, decay: 0.05});
-wav('cjr-duplicate.wav', m, 0.45);
-
-// Renombrar: "tic" corto de lapiz
-m = silence(0.08);
-note(m, {dur: 0.08, freq: 1760, to: 1500, vol: 0.5, decay: 0.02, harmonics: [[2, 0.2]]});
-wav('cjr-rename.wav', m, 0.35);
+// Duplicar: "clic-clac" de copia, dos golpecitos de madera iguales
+m = silence(0.18);
+note(m, {dur: 0.05, freq: 1200, to: 1000, wave: 'triangle', vol: 0.5, decay: 0.012, harmonics: [[2.7, 0.3]]});
+note(m, {start: 0.09, dur: 0.06, freq: 1450, to: 1200, wave: 'triangle', vol: 0.5, decay: 0.014,
+    harmonics: [[2.7, 0.3]]});
+wav('cjr-duplicate.wav', m, 0.4);
 
 // Descargar: dos notas que bajan (sol-do)
 m = silence(0.4);
@@ -121,8 +110,8 @@ note(m, {dur: 0.25, freq: 1568, vol: 0.45, decay: 0.08, harmonics: bell});
 note(m, {start: 0.1, dur: 0.3, freq: 1047, vol: 0.45, decay: 0.1, harmonics: bell});
 wav('cjr-download.wav', m, 0.45);
 
-// Eliminar: "puf" de ruido con un tono que cae
-m = silence(0.35);
-noise(m, {dur: 0.32, vol: 0.35, from: 0.5, to: 0.03, attack: 0.005});
-note(m, {dur: 0.25, freq: 420, to: 140, wave: 'triangle', vol: 0.35, decay: 0.09});
-wav('cjr-delete.wav', m, 0.5);
+// Eliminar: soplido suave que se apaga, sin golpe
+m = silence(0.3);
+noise(m, {dur: 0.28, vol: 0.2, from: 0.12, to: 0.02, attack: 0.03});
+note(m, {dur: 0.22, freq: 520, to: 300, vol: 0.25, attack: 0.02, decay: 0.08});
+wav('cjr-delete.wav', m, 0.3);

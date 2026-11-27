@@ -83,7 +83,7 @@ function createBar () {
 
 // ---------- Sonidos propios (static/sounds/cjr-*.wav, scripts/sonidos.mjs) ----------
 
-const SOUNDS = ['pop', 'close', 'create', 'open', 'duplicate', 'rename', 'download', 'delete'];
+const SOUNDS = ['pop', 'close', 'open', 'duplicate', 'download', 'delete'];
 let navigatingAt = 0;
 
 function sound (name) {
@@ -108,7 +108,7 @@ function loadSounds () {
     const setfile = OS.setfile;
     OS.setfile = function (name, value, fcn) {
         if (name === 'homescroll.sjr' && fcn && Date.now() - navigatingAt < 500) {
-            return setfile.call(OS, name, value, () => setTimeout(fcn, 350));
+            return setfile.call(OS, name, value, () => setTimeout(fcn, 250));
         }
         return setfile.apply(OS, arguments);
     };
@@ -294,7 +294,6 @@ function rename (card, title) {
     if (card.querySelector('input')) {
         return;
     }
-    sound('rename');
     const input = element('input', 'cjr-rename');
     input.value = title.textContent;
     input.maxLength = 40;
@@ -368,15 +367,14 @@ function confirmDelete (name, onYes) {
     const msg = element('p', null, box);
     msg.textContent = text('deleteAsk').replace('%s', name);
     const row = element('div', 'cjr-dialog-buttons', box);
-    sound('pop');
-    const close = (silent) => closeModal(back, silent);
+    const close = () => closeModal(back, true);
     const no = element('button', 'cjr-cancel', row);
     no.textContent = text('cancel');
     no.onclick = () => close();
     const yes = element('button', 'cjr-delete', row);
     yes.textContent = text('delete');
     yes.onclick = () => {
-        close(true);
+        close();
         onYes();
     };
     back.addEventListener('click', (e) => {
@@ -431,7 +429,7 @@ function wrapHome () {
                         return;
                     }
                     creating = true;
-                    sound('create');
+                    sound('open');
                     navigatingAt = Date.now();
                     Home.createNewProject();
                 });
