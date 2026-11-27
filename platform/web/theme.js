@@ -292,7 +292,25 @@ function plainSceneThumbs () {
     Object.defineProperty(BlockSpecs, 'projectThumb', {get: () => plain, set: () => {}, configurable: true});
 }
 
+// Miniatura del proyecto para "Mis proyectos": el original la guarda en
+// 192x144 y la tarjeta la muestra mas grande, asi que se veia pixelada. Se
+// guarda al doble (384x288) y los personajes se achican con suavizado alto.
+function sharperProjectThumbs () {
+    const getThumbnailPNG = Project.getThumbnailPNG;
+    Project.getThumbnailPNG = function (page, w, h, fcn) {
+        return getThumbnailPNG.call(Project, page, w * 2, h * 2, fcn);
+    };
+    const drawSprites = Project.drawSprites;
+    Project.drawSprites = function (page, scale, c) {
+        const ctx = c.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        return drawSprites.apply(Project, arguments);
+    };
+}
+
 if (window.scratchJrPage === 'editor') {
+    sharperProjectThumbs();
     costumeWatermark();
     softSelectionOutline();
     plainSceneThumbs();
