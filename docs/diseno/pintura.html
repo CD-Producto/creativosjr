@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CreativosJr - editor de pintura</title>
+<!-- Maquetas estaticas del editor de pintura para elegir el estilo antes de
+     programarlo. Uso: pintura.html?v=a|b|c|d|e -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --azul: #006BA2; --azulOsc: #00557F; --celeste: #09BAED; --naranja: #FE9405; --tinta: #1E3A4F; --fondo: #F5FAFC;
+    --or: #FFEEDB; --orB: #FBCB91; --orL: #FCE1C1; --orD: #EE8A0C;
+    --cel: #DDF4FC; --celB: #9EDCF2; --celL: #C6EBF8; --celD: #09A3D3;
+    --sombra: 0 2px 8px rgba(0, 80, 120, .10);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 800px; overflow: hidden; }
+body { font-family: Montserrat, sans-serif; color: var(--tinta); background: var(--fondo); position: relative; }
+svg.i { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Barra superior: igual en las tres */
+.bar { position: absolute; left: 0; top: 0; right: 0; height: 64px; background: var(--azul); display: flex;
+       align-items: center; gap: 10px; padding: 0 16px; box-shadow: var(--sombra); }
+.bar .b { width: 44px; height: 42px; border-radius: 12px; background: rgba(255,255,255,.16); color: #fff;
+          display: grid; place-items: center; }
+.bar .b.dis { opacity: .45; }
+.bar .b svg { width: 24px; height: 24px; }
+.bar .grow { flex: 1; }
+.bar .name { width: 300px; height: 42px; border-radius: 21px; background: #fff; display: flex; align-items: center;
+             padding: 0 16px; font-weight: 700; font-size: 17px; justify-content: space-between; }
+.bar .name svg { width: 20px; height: 20px; color: #7D8C97; }
+.bar .ok { height: 44px; padding: 0 20px; border-radius: 12px; background: var(--naranja); color: #fff; font-weight: 700;
+           font-size: 17px; display: flex; align-items: center; gap: 8px; box-shadow: 0 3px 0 #C46F00; }
+.bar .ok svg { width: 24px; height: 24px; stroke-width: 3; }
+
+/* Herramientas */
+.tool { width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; }
+.size { height: 34px; border-radius: 10px; display: flex; align-items: center; padding: 0 12px; }
+.size i { display: block; width: 100%; background: #1C1C1C; border-radius: 6px; }
+.panel { position: absolute; border-radius: 22px; box-shadow: var(--sombra); }
+.label { font-weight: 800; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.canvas { position: absolute; background: #fff; overflow: hidden; }
+.canvas .hoja { position: absolute; background: #F5F2F7;
+    background-image: linear-gradient(#E2DEEA 1px, transparent 1px), linear-gradient(90deg, #E2DEEA 1px, transparent 1px);
+    background-size: 24px 24px; }
+.star { position: absolute; width: 90px; height: 90px; }
+.sw { width: 34px; height: 34px; border-radius: 50%; display: inline-block; box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.12); }
+.sw.on { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--sel); }
+.v { display: none; }
+body[data-v="a"] .v.a, body[data-v="b"] .v.b, body[data-v="c"] .v.c { display: block; }
+.tag { position: absolute; right: 16px; bottom: 10px; font-size: 13px; font-weight: 700; color: #7D8C97; }
+
+/* ---------- A: Mesa de dibujo (blanco y celeste, como la zona de codigo) ---------- */
+.a .panel { background: #fff; border: 3px solid var(--celB); }
+.a .tool { background: #E9F8FD; color: var(--azul); }
+.a .tool.on { background: var(--azul); color: #fff; box-shadow: 0 3px 0 var(--azulOsc); }
+.a .size.on { background: #E9F8FD; box-shadow: inset 0 0 0 2.5px var(--celD); }
+.a .canvas { border: 3px solid var(--celB); border-radius: 22px; box-shadow: var(--sombra); }
+.a .sw.on { --sel: var(--azul); }
+
+/* ---------- B: Paneles de color (como Personajes y Escenas) ---------- */
+.b .panel.l { background: var(--or); border: 3px solid var(--orB); }
+.b .panel.r { background: var(--cel); border: 3px solid var(--celB); }
+.b .panel.l .label { color: #B35F00; }
+.b .panel.r .label { color: #00789F; }
+.b .l .tool { background: #fff; color: var(--orD); border: 1.5px solid var(--orL); }
+.b .l .tool.on { background: var(--orD); color: #fff; border: 0; box-shadow: 0 3px 0 #C46F00; }
+.b .r .tool { background: #fff; color: var(--celD); border: 1.5px solid var(--celL); }
+.b .r .tool.on { background: var(--celD); color: #fff; border: 0; box-shadow: 0 3px 0 #0A7FA6; }
+.b .size { background: transparent; }
+.b .size.on { background: #fff; box-shadow: inset 0 0 0 2.5px var(--orD); }
+.b .canvas { border-radius: 12px; box-shadow: 0 0 0 8px var(--azul), 0 0 0 11px var(--azulOsc), var(--sombra); }
+.b .colors { background: #fff; border: 3px solid var(--celB); }
+.b .sw.on { --sel: var(--azul); }
+
+/* ---------- C: Una sola columna de herramientas y colores a la derecha ---------- */
+.c .panel { background: #fff; border: 3px solid var(--celB); }
+.c .tool { width: 54px; height: 54px; background: transparent; color: var(--azul); }
+.c .tool.on { background: var(--naranja); color: #fff; box-shadow: 0 3px 0 #C46F00; }
+.c .sep { height: 2px; background: var(--celL); margin: 6px 8px; border-radius: 2px; }
+.c .size.on { background: #E9F8FD; box-shadow: inset 0 0 0 2.5px var(--celD); }
+.c .canvas { border: 3px solid var(--celB); border-radius: 22px; box-shadow: var(--sombra); }
+.c .sw { width: 32px; height: 32px; }
+.c .sw.on { --sel: var(--azul); }
+
+/* ---------- D: C con los paneles invertidos (pedido del equipo) ----------
+   Izquierda: dibujar (formas, grosor y colores, que van juntos).
+   Derecha: herramientas para modificar, con el balde arriba. */
+.d .panel { background: #fff; border: 3px solid var(--celB); }
+.d .tool { width: 54px; height: 54px; background: transparent; color: var(--azul); }
+.d .tool.on { background: var(--naranja); color: #fff; box-shadow: 0 3px 0 #C46F00; }
+.d .draw .tool { background: #E9F8FD; }
+.d .draw .tool.on { background: var(--naranja); }
+.d .sep { height: 2px; background: var(--celL); margin: 6px 8px; border-radius: 2px; }
+.d .size.on { background: #E9F8FD; box-shadow: inset 0 0 0 2.5px var(--celD); }
+.d .canvas { border: 3px solid var(--celB); border-radius: 22px; box-shadow: var(--sombra); }
+.d .sw { width: 32px; height: 32px; }
+.d .sw.on { --sel: var(--azul); }
+body[data-v="d"] .v.d { display: block; }
+
+/* ---------- E: D con mas vida ----------
+   Botones en relieve como en Mis proyectos (borde de 1px del tono oscuro +
+   sombra solida abajo, y el boton levantado). El elegido, naranja.
+   Panel derecho azul con botones blancos. Hoja sobre fondo de puntos. */
+body[data-v="e"] .v.e { display: block; }
+.e .panel.draw { background: #fff; border: 3px solid var(--celB); }
+body[data-v="e"] .bar .b { background: #1C7DB2; border: 1px solid #09557E; box-shadow: 0 4px 0 #09557E;
+    position: relative; top: -2px; }
+body[data-v="e"] .bar .ok { border: 1px solid #D57A0A; box-shadow: 0 4px 0 #D57A0A; position: relative; top: -2px; }
+.e .sec { margin-bottom: 26px; }
+.e .label { display: inline-flex; align-items: center; gap: 6px; color: #00789F; margin-bottom: 14px; }
+.e .label::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--celeste); }
+.e .btn { --borde: var(--celB); background: var(--cel); color: var(--azul); border: 1px solid var(--borde);
+          box-shadow: 0 4px 0 var(--borde); position: relative; top: -4px; }
+.e .btn.on { --borde: #D57A0A; background: var(--naranja); color: #fff; }
+.e .tool { width: auto; height: 60px; border-radius: 14px; }
+.e .size { height: 40px; border-radius: 11px; padding: 0 9px; }
+.e .size.on i { background: #fff; }
+.e .sw { width: 34px; height: 34px; box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.10), 0 3px 0 rgba(0, 50, 80, .22); }
+.e .sw.on { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--naranja), 0 7px 0 #D57A0A; }
+.e .canvas { border: 3px solid var(--celB); border-radius: 22px; box-shadow: var(--sombra);
+    background: #fff radial-gradient(circle, rgba(9, 163, 211, .28) 1.4px, transparent 1.7px) 0 0 / 22px 22px; }
+.e .canvas .hoja { box-shadow: 0 0 0 1px #DCD6E6, 0 6px 16px rgba(0, 80, 120, .14); border-radius: 4px; }
+.e .panel.tools { background: var(--azul); border: 3px solid var(--azulOsc); }
+.e .tools .btn { --borde: #7FB6D3; background: #fff; color: var(--azul); }
+.e .tools .btn.on { --borde: #D57A0A; background: var(--naranja); color: #fff; }
+.e .tools .sep { height: 2px; background: rgba(255,255,255,.22); margin: 8px 6px 12px; border-radius: 2px; }
+</style>
+</head>
+<body data-v="a">
+<svg width="0" height="0" style="position:absolute">
+    <defs>
+        <symbol id="undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+        <symbol id="redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+        <symbol id="pencil" viewBox="0 0 24 24"><path d="M5 19l1-4 9.5-9.5a2.1 2.1 0 0 1 3 3L9 18l-4 1z"/></symbol>
+        <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="path" viewBox="0 0 24 24"><path d="M4 17c2-7 5-10 7.5-7s1 7 4 6.5S19 11 20 7"/></symbol>
+        <symbol id="ellipse" viewBox="0 0 24 24"><path d="M12 6c4.4 0 8 2.7 8 6s-3.6 6-8 6-8-2.7-8-6 3.6-6 8-6z"/></symbol>
+        <symbol id="rect" viewBox="0 0 24 24"><path d="M4.5 6.5h15v11h-15z"/></symbol>
+        <symbol id="tri" viewBox="0 0 24 24"><path d="M12 5l8 14H4z"/></symbol>
+        <symbol id="select" viewBox="0 0 24 24"><path d="M6.5 4.5l11.5 7-5 1.3-2.4 5.2z"/></symbol>
+        <symbol id="rotate" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4.5V8h-3.5"/></symbol>
+        <symbol id="stamper" viewBox="0 0 24 24"><path d="M10 4.5h4v5.5h4.5v4h-13v-4H10zM5 18.5h14"/></symbol>
+        <symbol id="copy" viewBox="0 0 24 24"><path d="M8 8h11v11H8zM5 16V5h11"/></symbol>
+        <symbol id="scissors" viewBox="0 0 24 24"><path d="M6.5 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM6.5 14.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8.6 8.4 19 17M8.6 15.6 19 7"/></symbol>
+        <symbol id="camera" viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4zM12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol>
+        <symbol id="bucket" viewBox="0 0 24 24"><path d="M5 11l6.5-6.5 7 7L12 18zM5 11h13.5M19.5 15c0 1.4 1 2.3 1 3.3a1 1 0 0 1-2 0c0-1 1-1.9 1-3.3z"/></symbol>
+        <symbol id="star" viewBox="0 0 100 100"><path d="M50 8 58 42 92 50 58 58 50 92 42 58 8 50 42 42z" fill="#FFF9E6" stroke="#0C5C99" stroke-width="3"/></symbol>
+    </defs>
+</svg>
+
+<div class="bar">
+    <div class="b"><svg class="i"><use href="#undo"/></svg></div>
+    <div class="b dis"><svg class="i"><use href="#redo"/></svg></div>
+    <div class="grow"></div>
+    <div class="name">Estrella <svg class="i"><use href="#pencil"/></svg></div>
+    <div class="grow"></div>
+    <div class="ok"><svg class="i"><use href="#check"/></svg>Listo</div>
+</div>
+
+<!-- ================= A ================= -->
+<div class="v a">
+    <div class="panel" style="left:16px; top:84px; width:150px; height:560px; padding:16px 14px;">
+        <div style="display:grid; grid-template-columns:58px 58px; gap:8px;">
+            <div class="tool on"><svg class="i"><use href="#path"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#ellipse"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#rect"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#tri"/></svg></div>
+        </div>
+        <div style="height:2px; background:var(--celL); margin:18px 4px;"></div>
+        <div style="display:grid; gap:6px;">
+            <div class="size"><i style="height:2px"></i></div>
+            <div class="size on"><i style="height:4px"></i></div>
+            <div class="size"><i style="height:7px"></i></div>
+            <div class="size"><i style="height:11px"></i></div>
+            <div class="size"><i style="height:16px"></i></div>
+        </div>
+    </div>
+    <div class="canvas" style="left:186px; top:84px; width:908px; height:560px;">
+        <div class="hoja" style="left:224px; top:40px; width:454px; height:474px;"></div>
+        <svg class="star" style="left:406px; top:232px;"><use href="#star"/></svg>
+    </div>
+    <div class="panel" style="right:16px; top:84px; width:150px; height:560px; padding:16px 14px;">
+        <div style="display:grid; grid-template-columns:58px 58px; gap:8px;">
+            <div class="tool"><svg class="i"><use href="#select"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#rotate"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#stamper"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#scissors"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#camera"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#bucket"/></svg></div>
+        </div>
+    </div>
+    <div class="panel colors" style="left:186px; top:660px; width:908px; height:124px; padding:14px 22px; display:flex; flex-wrap:wrap; gap:10px 9px; align-content:center;"></div>
+    <div class="tag">A · Mesa de dibujo</div>
+</div>
+
+<!-- ================= B ================= -->
+<div class="v b">
+    <div class="panel l" style="left:16px; top:84px; width:150px; height:560px; padding:44px 14px 16px;">
+        <div class="label" style="position:absolute; top:14px; left:14px;">Formas</div>
+        <div style="display:grid; grid-template-columns:58px 58px; gap:8px;">
+            <div class="tool on"><svg class="i"><use href="#path"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#ellipse"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#rect"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#tri"/></svg></div>
+        </div>
+        <div class="label" style="margin:22px 0 10px; color:#B35F00;">Grosor</div>
+        <div style="display:grid; gap:6px;">
+            <div class="size"><i style="height:2px"></i></div>
+            <div class="size on"><i style="height:4px"></i></div>
+            <div class="size"><i style="height:7px"></i></div>
+            <div class="size"><i style="height:11px"></i></div>
+            <div class="size"><i style="height:16px"></i></div>
+        </div>
+    </div>
+    <div class="canvas" style="left:200px; top:98px; width:880px; height:532px;">
+        <div class="hoja" style="left:213px; top:30px; width:454px; height:474px;"></div>
+        <svg class="star" style="left:395px; top:222px;"><use href="#star"/></svg>
+    </div>
+    <div class="panel r" style="right:16px; top:84px; width:150px; height:560px; padding:44px 14px 16px;">
+        <div class="label" style="position:absolute; top:14px; left:14px;">Herramientas</div>
+        <div style="display:grid; grid-template-columns:58px 58px; gap:8px;">
+            <div class="tool"><svg class="i"><use href="#select"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#rotate"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#stamper"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#scissors"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#camera"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#bucket"/></svg></div>
+        </div>
+    </div>
+    <div class="panel colors" style="left:186px; top:660px; width:908px; height:124px; padding:14px 22px; display:flex; flex-wrap:wrap; gap:10px 9px; align-content:center;"></div>
+    <div class="tag">B · Paneles de color</div>
+</div>
+
+<!-- ================= C ================= -->
+<div class="v c">
+    <div class="panel" style="left:16px; top:84px; width:84px; height:700px; padding:12px 12px;">
+        <div style="display:grid; gap:4px;">
+            <div class="tool on"><svg class="i"><use href="#path"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#ellipse"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#rect"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#tri"/></svg></div>
+            <div class="sep"></div>
+            <div class="tool"><svg class="i"><use href="#select"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#rotate"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#stamper"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#scissors"/></svg></div>
+            <div class="sep"></div>
+            <div class="tool"><svg class="i"><use href="#camera"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#bucket"/></svg></div>
+        </div>
+    </div>
+    <div class="canvas" style="left:116px; top:84px; width:806px; height:700px;">
+        <div class="hoja" style="left:150px; top:90px; width:506px; height:520px;"></div>
+        <svg class="star" style="left:358px; top:305px;"><use href="#star"/></svg>
+    </div>
+    <div class="panel" style="right:16px; top:84px; width:326px; height:700px; padding:16px 18px;">
+        <div class="label" style="color:#00789F; margin-bottom:10px;">Grosor</div>
+        <div style="display:flex; gap:6px; align-items:center; margin-bottom:18px;">
+            <div class="size" style="width:52px;"><i style="height:2px"></i></div>
+            <div class="size on" style="width:52px;"><i style="height:4px"></i></div>
+            <div class="size" style="width:52px;"><i style="height:7px"></i></div>
+            <div class="size" style="width:52px;"><i style="height:11px"></i></div>
+            <div class="size" style="width:52px;"><i style="height:16px"></i></div>
+        </div>
+        <div class="label" style="color:#00789F; margin-bottom:12px;">Colores</div>
+        <div class="colors" style="display:grid; grid-template-columns:repeat(7, 32px); gap:10px 9px;"></div>
+    </div>
+    <div class="tag" style="bottom:auto; top:74px; right:360px;">C · Columna unica</div>
+</div>
+
+<!-- ================= D ================= -->
+<div class="v d">
+    <div class="panel draw" style="left:16px; top:84px; width:278px; height:700px; padding:16px 18px;">
+        <div class="label" style="color:#00789F; margin-bottom:10px;">Dibujar</div>
+        <div style="display:flex; gap:6px; margin-bottom:18px;">
+            <div class="tool on"><svg class="i"><use href="#path"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#ellipse"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#rect"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#tri"/></svg></div>
+        </div>
+        <div class="label" style="color:#00789F; margin-bottom:10px;">Grosor</div>
+        <div style="display:flex; gap:4px; align-items:center; margin-bottom:18px;">
+            <div class="size" style="width:44px; padding:0 8px;"><i style="height:2px"></i></div>
+            <div class="size on" style="width:44px; padding:0 8px;"><i style="height:4px"></i></div>
+            <div class="size" style="width:44px; padding:0 8px;"><i style="height:7px"></i></div>
+            <div class="size" style="width:44px; padding:0 8px;"><i style="height:11px"></i></div>
+            <div class="size" style="width:44px; padding:0 8px;"><i style="height:16px"></i></div>
+        </div>
+        <div class="label" style="color:#00789F; margin-bottom:12px;">Colores</div>
+        <div class="colors" style="display:grid; grid-template-columns:repeat(6, 32px); gap:10px 9px;"></div>
+    </div>
+    <div class="canvas" style="left:310px; top:84px; width:854px; height:700px;">
+        <div class="hoja" style="left:174px; top:90px; width:506px; height:520px;"></div>
+        <svg class="star" style="left:382px; top:305px;"><use href="#star"/></svg>
+    </div>
+    <div class="panel" style="right:16px; top:84px; width:84px; height:700px; padding:12px 12px;">
+        <div style="display:grid; gap:4px;">
+            <div class="tool"><svg class="i"><use href="#select"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#bucket"/></svg></div>
+            <div class="sep"></div>
+            <div class="tool"><svg class="i"><use href="#rotate"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#copy"/></svg></div>
+            <div class="tool"><svg class="i"><use href="#scissors"/></svg></div>
+            <div class="sep"></div>
+            <div class="tool"><svg class="i"><use href="#camera"/></svg></div>
+        </div>
+    </div>
+    <div class="tag">D · Dibujar a la izquierda</div>
+</div>
+
+<!-- ================= E ================= -->
+<div class="v e">
+    <div class="panel draw" style="left:16px; top:84px; width:340px; height:700px; padding:20px 20px;">
+        <div class="sec">
+            <div class="label">Dibujar</div>
+            <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px;">
+                <div class="tool btn on"><svg class="i"><use href="#path"/></svg></div>
+                <div class="tool btn"><svg class="i"><use href="#ellipse"/></svg></div>
+                <div class="tool btn"><svg class="i"><use href="#rect"/></svg></div>
+                <div class="tool btn"><svg class="i"><use href="#tri"/></svg></div>
+            </div>
+        </div>
+        <div class="sec">
+            <div class="label">Grosor</div>
+            <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; align-items:center;">
+                <div class="size btn"><i style="height:2px"></i></div>
+                <div class="size btn on"><i style="height:4px"></i></div>
+                <div class="size btn"><i style="height:7px"></i></div>
+                <div class="size btn"><i style="height:11px"></i></div>
+                <div class="size btn"><i style="height:16px"></i></div>
+            </div>
+        </div>
+        <div class="sec">
+            <div class="label">Colores</div>
+            <div class="colors" style="display:grid; grid-template-columns:repeat(7, 34px); gap:12px 9px; padding-left:2px;"></div>
+        </div>
+    </div>
+    <div class="canvas" style="left:372px; top:84px; width:792px; height:700px;">
+        <div class="hoja" style="left:143px; top:90px; width:506px; height:520px;"></div>
+        <svg class="star" style="left:351px; top:305px;"><use href="#star"/></svg>
+    </div>
+    <div class="panel tools" style="right:16px; top:84px; width:88px; height:700px; padding:18px 12px;">
+        <div style="display:grid; gap:12px;">
+            <div class="tool btn"><svg class="i"><use href="#select"/></svg></div>
+            <div class="tool btn"><svg class="i"><use href="#bucket"/></svg></div>
+            <div class="sep"></div>
+            <div class="tool btn"><svg class="i"><use href="#rotate"/></svg></div>
+            <div class="tool btn"><svg class="i"><use href="#copy"/></svg></div>
+            <div class="tool btn"><svg class="i"><use href="#scissors"/></svg></div>
+            <div class="sep"></div>
+            <div class="tool btn"><svg class="i"><use href="#camera"/></svg></div>
+        </div>
+    </div>
+    <div class="tag">E · D con relieve y panel azul</div>
+</div>
+
+<script>
+const COLORS = ['#FFD2F2', '#FF99D6', '#FF4583', '#C30001', '#FF0023', '#FF8300', '#FFB200', '#FFF42E', '#FFF9C2',
+    '#E2FFBD', '#CFF500', '#50D823', '#29C130', '#2BBF8A', '#027607', '#114D24', '#FFFFFF', '#CCDDE7', '#61787C',
+    '#1C1C1C', '#FF64E9', '#D999FF', '#A159D3', '#722696', '#141463', '#003399', '#1D40ED', '#0079D3', '#009EFF',
+    '#76C8FF', '#ACE0FD', '#11B7BC', '#21F9F3', '#C3FCFC', '#FDDBB4', '#E4B681', '#BF8C5C', '#955D31', '#6B3D1F',
+    '#482D18'];
+for (const box of document.querySelectorAll('.colors')) {
+    for (const c of COLORS) {
+        const s = document.createElement('span');
+        s.className = 'sw' + (c === '#1C1C1C' ? ' on' : '');
+        s.style.background = c;
+        box.appendChild(s);
+    }
+}
+document.body.dataset.v = new URLSearchParams(location.search).get('v') || 'a';
+</script>
+</body>
+</html>

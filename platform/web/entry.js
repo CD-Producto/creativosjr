@@ -7,6 +7,7 @@ import './tablet.js';
 import './resize.js';
 import './ui.js';
 import './theme.js';
+import './paint.js';
 import './upload.js';
 import './lobby.js';
 import {css_vh, css_vw, scaleMultiplier} from '../../src/utils/lib.js';

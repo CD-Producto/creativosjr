@@ -1,0 +1,210 @@
+/* Piel de CreativosJr para el editor de pintura (propuesta E,
+ * docs/diseno/pintura.html?v=e). La arma platform/web/paint.js.
+ *
+ * Como en el editor: reglas html.cjr ... sobre los estilos originales
+ * (static/css/paintlook.css) y --u es "1 pixel de diseno". Para mover cosas
+ * se usan margenes y posiciones, no transform: el nucleo calcula toques con
+ * offsetLeft/offsetTop (hitRect) y ubica la hoja con offsetWidth/Height.
+ *
+ * Botones en relieve como en Mis proyectos: borde de 1 del tono oscuro, una
+ * franja solida del mismo tono abajo, y el boton levantado (top) que se
+ * hunde al tocarlo. El elegido es naranja.
+ */
+
+html.cjr #paintframe {
+    --azul: #006BA2; --azulOsc: #00557F; --celeste: #09BAED; --naranja: #FE9405; --tinta: #1E3A4F;
+    --fondo: #F5FAFC; --cel: #DDF4FC; --celB: #9EDCF2; --celL: #C6EBF8; --celD: #09A3D3;
+    --sombra: 0 calc(2 * var(--u)) calc(8 * var(--u)) rgba(0, 80, 120, .10);
+    --pad: calc(14 * var(--u)); --bar: calc(62 * var(--u));
+    --izq: calc(322 * var(--u)); --der: calc(86 * var(--u));
+    background: var(--fondo); font-family: Montserrat, Roboto, sans-serif; color: var(--tinta);
+}
+
+/* Relieve comun: --b es el tono del borde y de la franja de abajo */
+html.cjr #paintframe :is(.undocircle, .paintdone, .tool, .pensizeholder) {
+    position: relative; top: calc(-4 * var(--u)); box-sizing: border-box; cursor: pointer;
+    border: calc(1 * var(--u)) solid var(--b); box-shadow: 0 calc(4 * var(--u)) 0 var(--b);
+    transition: top 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+html.cjr #paintframe :is(.undocircle, .paintdone, .tool, .pensizeholder):active {
+    top: 0; box-shadow: 0 0 0 var(--b); transition-duration: 50ms;
+}
+
+/* ---------- Barra superior: deshacer y rehacer, nombre, Listo ---------- */
+html.cjr #paintframe .paintop {
+    top: 0; left: 0; width: 100%; height: var(--bar); box-sizing: border-box; z-index: 5;
+    display: flex; align-items: center; gap: calc(10 * var(--u)); padding: 0 var(--pad);
+    background: var(--azul); box-shadow: var(--sombra);
+}
+html.cjr #paintframe .paintundo {
+    order: 1; float: none; display: flex; gap: calc(10 * var(--u)); margin: 0; width: auto; height: auto;
+}
+html.cjr #paintframe .undocircle {
+    --b: #09557E; top: calc(-2 * var(--u)); margin: 0; width: calc(44 * var(--u)); height: calc(40 * var(--u));
+    border-radius: calc(12 * var(--u)); background: #1C7DB2;
+}
+html.cjr #paintframe .undocircle:has(.off) { opacity: .45; }
+html.cjr #paintframe .undocircle > div {
+    width: 100%; height: 100%; background: url(assets/cjr/undo-white.svg) center / calc(22 * var(--u)) no-repeat !important;
+}
+html.cjr #paintframe .undocircle > div.redo { background-image: url(assets/cjr/redo-white.svg) !important; }
+html.cjr #paintframe .spriteform {
+    order: 2; position: static; margin: 0 auto; width: calc(280 * var(--u)); height: calc(40 * var(--u));
+}
+html.cjr #paintframe .spriteform input {
+    width: 100%; height: 100%; box-sizing: border-box; margin: 0; padding: 0 calc(38 * var(--u)) 0 calc(16 * var(--u));
+    border: 0; border-radius: calc(20 * var(--u)); outline: none; cursor: text;
+    background: #fff url(assets/cjr/pencil-gray.svg) right calc(12 * var(--u)) center / calc(18 * var(--u)) no-repeat;
+    font-family: inherit; font-weight: 700; font-size: calc(16 * var(--u)); color: var(--tinta); text-align: left;
+    -webkit-user-select: text; user-select: text;
+}
+html.cjr #paintframe .spriteform input:focus { box-shadow: 0 0 0 calc(3 * var(--u)) var(--celeste); }
+html.cjr #paintframe .paintdone {
+    --b: #D57A0A; order: 3; float: none; top: calc(-2 * var(--u)); display: flex; align-items: center;
+    gap: calc(8 * var(--u)); margin: 0; width: auto; height: calc(42 * var(--u)); padding: 0 calc(18 * var(--u));
+    border-radius: calc(12 * var(--u)); background: var(--naranja);
+    color: #fff; font-weight: 700; font-size: calc(16 * var(--u));
+}
+html.cjr #paintframe :is(.paintdone, .undocircle):active { top: calc(2 * var(--u)); }
+html.cjr #paintframe .paintdone::before {
+    content: ''; width: calc(22 * var(--u)); height: calc(22 * var(--u));
+    background: url(assets/cjr/check-white.svg) center / contain no-repeat;
+}
+html.cjr #paintframe .paintdone::after { content: attr(data-label); }
+
+/* ---------- Zona de trabajo ---------- */
+html.cjr #paintframe .innerpaint { top: var(--bar); width: 100%; height: calc(100% - var(--bar)); }
+
+/* Hoja: tarjeta blanca con los puntos celestes del area de codigo. La
+   tarjeta es el contenedor; el area del nucleo (workspacebkg, con la que
+   calcula el zoom) queda adentro con margen, para que la hoja se vea
+   apoyada sobre los puntos. Al hacer zoom la hoja puede ocupar el margen:
+   la recorta la tarjeta. */
+html.cjr #paintframe .workspacebkg-container {
+    top: var(--pad); bottom: var(--pad); left: calc(var(--izq) + 2 * var(--pad)); right: calc(var(--der) + 2 * var(--pad));
+    width: auto; box-sizing: border-box; overflow: hidden;
+    border: calc(3 * var(--u)) solid var(--celB); border-radius: calc(22 * var(--u)); box-shadow: var(--sombra);
+    background: #fff radial-gradient(circle, rgba(9, 163, 211, .28) calc(1.3 * var(--u)), transparent calc(1.6 * var(--u)))
+        0 0 / calc(22 * var(--u)) calc(22 * var(--u));
+}
+html.cjr #paintframe .workspacebkg {
+    --m: calc(26 * var(--u));
+    width: calc(100% - 2 * var(--m)); height: calc(100% - 2 * var(--m)); margin: var(--m);
+    border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-box-shadow: none; overflow: visible;
+}
+/* La hoja como un papel apoyado */
+html.cjr #paintframe .maincanvas { box-shadow: 0 0 0 1px #DCD6E6, 0 6px 16px rgba(0, 80, 120, .14); }
+
+/* ---------- Paneles ---------- */
+html.cjr #paintframe .side {
+    top: var(--pad); bottom: var(--pad); height: auto; margin: 0; box-sizing: border-box;
+    border-radius: calc(22 * var(--u)); box-shadow: var(--sombra); overflow: visible;
+}
+
+/* Izquierda: Dibujar, Grosor y Colores */
+html.cjr #paintframe .side.up {
+    left: var(--pad); right: auto; width: var(--izq); padding: calc(18 * var(--u)) calc(18 * var(--u)) 0;
+    background: #fff; border: calc(3 * var(--u)) solid var(--celB); overflow-y: auto; scrollbar-width: thin;
+}
+html.cjr #paintframe #paintpalette { position: static; display: block; width: auto; height: auto; overflow: visible; }
+html.cjr #paintframe .cjr-plabel {
+    display: flex; align-items: center; gap: calc(6 * var(--u)); margin: 0 0 calc(14 * var(--u));
+    font-weight: 800; font-size: calc(13 * var(--u)); letter-spacing: .06em; text-transform: uppercase; color: #00789F;
+}
+html.cjr #paintframe .cjr-plabel::before {
+    content: ''; width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; background: var(--celeste);
+}
+html.cjr #paintframe #painttools, html.cjr #paintframe #sizeSelector {
+    position: static; top: auto; display: grid; margin: 0 0 calc(26 * var(--u));
+}
+html.cjr #paintframe #painttools { grid-template-columns: repeat(4, 1fr); gap: calc(10 * var(--u)); }
+html.cjr #paintframe #sizeSelector { grid-template-columns: repeat(5, 1fr); gap: calc(8 * var(--u)); }
+
+/* Cada herramienta: el "element" es el lugar y el "tool" (que recibe el
+   toque) es el boton entero */
+html.cjr #paintframe .paintpalette .element {
+    position: relative; margin: 0; padding: 0; width: auto; height: calc(56 * var(--u));
+}
+html.cjr #paintframe .tool {
+    --b: var(--celB); position: absolute; left: 0; width: 100%; height: 100%; border-radius: calc(14 * var(--u));
+    background: var(--cel) var(--i) center / calc(28 * var(--u)) no-repeat;
+}
+html.cjr #paintframe .tool.on { --b: #D57A0A; background-color: var(--naranja); }
+html.cjr #paintframe .tool.path { --i: url(assets/cjr/line-blue.svg); }
+html.cjr #paintframe .tool.path.on { --i: url(assets/cjr/line-white.svg); }
+html.cjr #paintframe .tool.ellipse { --i: url(assets/cjr/ellipse-blue.svg); }
+html.cjr #paintframe .tool.ellipse.on { --i: url(assets/cjr/ellipse-white.svg); }
+html.cjr #paintframe .tool.rect { --i: url(assets/cjr/rect-blue.svg); }
+html.cjr #paintframe .tool.rect.on { --i: url(assets/cjr/rect-white.svg); }
+html.cjr #paintframe .tool.tri { --i: url(assets/cjr/tri-blue.svg); }
+html.cjr #paintframe .tool.tri.on { --i: url(assets/cjr/tri-white.svg); }
+html.cjr #paintframe .tool.select { --i: url(assets/cjr/select-blue.svg); }
+html.cjr #paintframe .tool.select.on { --i: url(assets/cjr/select-white.svg); }
+html.cjr #paintframe .tool.paintbucket { --i: url(assets/cjr/bucket-blue.svg); }
+html.cjr #paintframe .tool.paintbucket.on { --i: url(assets/cjr/bucket-white.svg); }
+html.cjr #paintframe .tool.rotate { --i: url(assets/cjr/rotate-blue.svg); }
+html.cjr #paintframe .tool.rotate.on { --i: url(assets/cjr/rotate-white.svg); }
+html.cjr #paintframe .tool.stamper { --i: url(assets/cjr/copy-blue.svg); }
+html.cjr #paintframe .tool.stamper.on { --i: url(assets/cjr/copy-white.svg); }
+html.cjr #paintframe .tool.scissors { --i: url(assets/cjr/scissors-blue.svg); }
+html.cjr #paintframe .tool.scissors.on { --i: url(assets/cjr/scissors-white.svg); }
+html.cjr #paintframe .tool.camera { --i: url(assets/cjr/camera-blue.svg); }
+html.cjr #paintframe .tool.camera.on { --i: url(assets/cjr/camera-white.svg); }
+
+/* Grosor: la linea siempre oscura (blanca en el elegido); el nucleo la
+   pinta del color elegido, que podia no verse sobre el boton */
+html.cjr #paintframe .pensizeholder, html.cjr #paintframe .pensizeholder.off {
+    --b: var(--celB); display: flex; align-items: center; justify-content: center; margin: 0;
+    width: auto; height: calc(40 * var(--u)); border-radius: calc(11 * var(--u)); background: var(--cel);
+}
+html.cjr #paintframe .pensizeholder.on { --b: #D57A0A; background: var(--naranja); }
+html.cjr #paintframe .pensizeholder .line {
+    margin: 0; width: 62%; border-radius: calc(6 * var(--u)); background: var(--tinta) !important;
+    box-shadow: none; -webkit-box-shadow: none;
+}
+html.cjr #paintframe .pensizeholder.on .line { background: #fff !important; }
+html.cjr #paintframe .pensizeholder .line.t0 { height: calc(1.5 * var(--u)); }
+html.cjr #paintframe .pensizeholder .line.t1 { height: calc(3.5 * var(--u)); }
+html.cjr #paintframe .pensizeholder .line.t2 { height: calc(6 * var(--u)); }
+html.cjr #paintframe .pensizeholder .line.t3 { height: calc(9 * var(--u)); }
+html.cjr #paintframe .pensizeholder .line.t4 { height: calc(13 * var(--u)); }
+
+/* Colores: circulos con una sombrita abajo; el elegido con anillo naranja.
+   La "mancha" original (splasharea) queda como el anillo. */
+html.cjr #paintframe .swatchpalette-container { position: static; top: auto; width: auto; padding-bottom: calc(18 * var(--u)); }
+html.cjr #paintframe .swatchpalette {
+    display: grid; grid-template-columns: repeat(7, calc(32 * var(--u))); gap: calc(10 * var(--u)) calc(9 * var(--u));
+    width: auto; height: auto; margin: 0; padding: calc(4 * var(--u)) 0 0 calc(2 * var(--u));
+}
+html.cjr #paintframe .swatchbucket { margin: 0; width: calc(32 * var(--u)); height: calc(32 * var(--u)); cursor: pointer; }
+html.cjr #paintframe .swatchframe {
+    left: 0; top: 0; margin: 0; width: 100%; height: 100%; border-radius: 50%; background: none;
+    box-shadow: 0 calc(3 * var(--u)) 0 rgba(0, 50, 80, .22); -webkit-box-shadow: 0 calc(3 * var(--u)) 0 rgba(0, 50, 80, .22);
+}
+html.cjr #paintframe .swatchcolor {
+    left: 0; top: 0; width: 100%; height: 100%; border-radius: 50%;
+    box-shadow: inset 0 0 0 calc(1.5 * var(--u)) rgba(0, 0, 0, .10);
+}
+html.cjr #paintframe .splasharea { left: 0; top: 0; width: 100%; height: 100%; border-radius: 50%; }
+html.cjr #paintframe .splasharea img { display: none; }
+html.cjr #paintframe .splasharea.on {
+    box-shadow: 0 0 0 calc(3 * var(--u)) #fff, 0 0 0 calc(6 * var(--u)) var(--naranja), 0 calc(7 * var(--u)) 0 #D57A0A;
+}
+
+/* Derecha: panel azul con botones blancos */
+html.cjr #paintframe .side:not(.up) {
+    right: var(--pad); width: var(--der); padding: calc(18 * var(--u)) calc(12 * var(--u));
+    background: var(--azul); border: calc(3 * var(--u)) solid var(--azulOsc);
+}
+html.cjr #paintframe .paintpalette.short {
+    position: static; top: auto; display: grid; gap: calc(12 * var(--u)); width: auto; height: auto; margin: 0;
+    overflow: visible;
+}
+html.cjr #paintframe .paintpalette.short:empty { display: none; }
+html.cjr #paintframe .paintpalette.short + .paintpalette.short:not(:empty) {
+    margin-top: calc(14 * var(--u)); padding-top: calc(18 * var(--u));
+    border-top: calc(2 * var(--u)) solid rgba(255, 255, 255, .22);
+}
+html.cjr #paintframe .paintpalette.short .element { height: calc(54 * var(--u)); }
+html.cjr #paintframe .paintpalette.short .tool { --b: #7FB6D3; background-color: #fff; }
+html.cjr #paintframe .paintpalette.short .tool.on { --b: #D57A0A; background-color: var(--naranja); }

@@ -56,6 +56,17 @@ Object.assign(TEXT.en, {
     newProject: 'New project', rename: 'Rename', duplicate: 'Duplicate', download: 'Download file',
     delete: 'Delete', cancel: 'Cancel', deleteAsk: 'Delete the project “%s”?', copyName: '%s (copy)'
 });
+// Editor de pintura (platform/web/paint.js)
+Object.assign(TEXT.es, {
+    paintDraw: 'Dibujar', paintSize: 'Grosor', paintColors: 'Colores', paintDone: 'Listo', undo: 'Deshacer',
+    redo: 'Rehacer', path: 'Lápiz', ellipse: 'Círculo', rect: 'Rectángulo', tri: 'Triángulo', select: 'Mover',
+    paintbucket: 'Rellenar', rotate: 'Girar', stamper: 'Duplicar', scissors: 'Cortar', camera: 'Foto'
+});
+Object.assign(TEXT.en, {
+    paintDraw: 'Draw', paintSize: 'Size', paintColors: 'Colors', paintDone: 'Done', undo: 'Undo',
+    redo: 'Redo', path: 'Pencil', ellipse: 'Circle', rect: 'Rectangle', tri: 'Triangle', select: 'Move',
+    paintbucket: 'Fill', rotate: 'Rotate', stamper: 'Duplicate', scissors: 'Cut', camera: 'Photo'
+});
 Object.assign(TEXT.pt, {saveShort: 'Guardar', sprites: 'Personagens', scenes: 'Cenas'});
 Object.assign(TEXT['pt-br'], {saveShort: 'Salvar', sprites: 'Personagens', scenes: 'Cenas'});
 
