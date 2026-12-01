@@ -161,12 +161,45 @@ function askDiscard () {
     keep.focus();
 }
 
-function goBack (e) {
-    if (e.touches && e.touches.length > 1) {
-        return;
-    }
-    e.preventDefault();
-    e.stopPropagation();
+// Botones que actuan al soltar (como el resto de la app) y mientras se
+// mantienen apretados se ven hundidos (data-pressed). Si el dedo o el
+// cursor se suelta fuera del boton, no pasa nada.
+function onRelease (button, action) {
+    let pressed = false;
+    const press = (e) => {
+        if (e.touches && e.touches.length > 1) {
+            return;
+        }
+        // Que el nucleo no lo tome como el comienzo de un trazo
+        e.preventDefault();
+        e.stopPropagation();
+        pressed = true;
+        button.setAttribute('data-pressed', '');
+    };
+    const release = (e) => {
+        if (!pressed) {
+            return;
+        }
+        pressed = false;
+        button.removeAttribute('data-pressed');
+        const point = e.changedTouches ? e.changedTouches[0] : e;
+        const box = button.getBoundingClientRect();
+        if (point.clientX >= box.left && point.clientX <= box.right &&
+            point.clientY >= box.top && point.clientY <= box.bottom) {
+            action(e);
+        }
+    };
+    button.ontouchstart = press;
+    button.onmousedown = press;
+    window.addEventListener('mouseup', release, true);
+    window.addEventListener('touchend', release, true);
+    window.addEventListener('touchcancel', () => {
+        pressed = false;
+        button.removeAttribute('data-pressed');
+    }, true);
+}
+
+function goBack () {
     if (Paint.saving || PaintAction.dragGroup.length > 0 || document.getElementById('cjr-paintask')) {
         return;
     }
@@ -183,9 +216,7 @@ function backButton () {
     const button = document.createElement('div');
     button.id = 'cjr-back';
     button.title = text('paintBack');
-    // Con ontouchstart el nucleo no toma el toque como inicio de un trazo
-    button.ontouchstart = goBack;
-    button.onmousedown = goBack;
+    onRelease(button, goBack);
     return button;
 }
 
@@ -241,6 +272,8 @@ function skin () {
     const done = document.getElementById('donecheck');
     done.setAttribute('data-label', text('paintDone'));
     done.title = text('paintDone');
+    // Listo tambien actua al soltar (el nucleo guardaba al apretar)
+    onRelease(done, (e) => Paint.backToProject(e));
     for (const key of ['undo', 'redo']) {
         const button = document.getElementById('id_p' + key);
         if (button) {

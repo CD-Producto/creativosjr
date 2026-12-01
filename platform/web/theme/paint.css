@@ -29,7 +29,7 @@ html.cjr #paintframe :is(.undocircle, .paintdone, .tool, .pensizeholder, #cjr-dr
     border: calc(1 * var(--u)) solid var(--b); box-shadow: 0 calc(4 * var(--u)) 0 var(--b);
     transition: top 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
 }
-html.cjr #paintframe :is(.undocircle, .paintdone, .tool, .pensizeholder, #cjr-draw, #cjr-back):active {
+html.cjr #paintframe :is(.undocircle, .paintdone, .tool, .pensizeholder, #cjr-draw, #cjr-back):is(:active, [data-pressed]) {
     top: 0; box-shadow: 0 0 0 var(--b); transition-duration: 50ms;
 }
 
@@ -73,11 +73,13 @@ html.cjr #paintframe .spriteform input {
 html.cjr #paintframe .spriteform input:focus { box-shadow: 0 0 0 calc(3 * var(--u)) var(--celeste); }
 html.cjr #paintframe .paintdone {
     --b: #D57A0A; order: 4; margin-left: calc(14 * var(--u)) !important; float: none; top: calc(-2 * var(--u)); display: flex; align-items: center;
-    gap: calc(8 * var(--u)); margin: 0; width: auto; height: calc(42 * var(--u)); padding: 0 calc(18 * var(--u));
+    gap: calc(8 * var(--u)); margin: 0; width: auto; height: calc(42 * var(--u));
+    /* Mas relleno a la derecha: el check trae aire propio a su izquierda */
+    padding: 0 calc(21 * var(--u)) 0 calc(16 * var(--u));
     border-radius: calc(12 * var(--u)); background: var(--naranja);
     color: #fff; font-weight: 700; font-size: calc(16 * var(--u));
 }
-html.cjr #paintframe :is(.paintdone, .undocircle, #cjr-back):active { top: calc(2 * var(--u)); }
+html.cjr #paintframe :is(.paintdone, .undocircle, #cjr-back):is(:active, [data-pressed]) { top: calc(2 * var(--u)); }
 html.cjr #paintframe .paintdone::before {
     content: ''; width: calc(22 * var(--u)); height: calc(22 * var(--u));
     background: url(assets/cjr/check-white.svg) center / contain no-repeat;
@@ -85,7 +87,7 @@ html.cjr #paintframe .paintdone::before {
 html.cjr #paintframe .paintdone::after { content: attr(data-label); }
 /* Volver (cierra sin guardar), arriba a la izquierda */
 html.cjr #paintframe #cjr-back {
-    --b: #B8322D; order: 0; flex: none; background: #E5534B url(assets/cjr/x-white.svg) center / calc(22 * var(--u)) no-repeat;
+    --b: #B8322D; order: 0; flex: none; width: calc(40 * var(--u)); background: #E5534B url(assets/cjr/x-white.svg) center / calc(22 * var(--u)) no-repeat;
 }
 
 /* ---------- Zona de trabajo ---------- */
