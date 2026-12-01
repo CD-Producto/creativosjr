@@ -8,7 +8,9 @@
 // - a la derecha, las opciones: formas, grosor y colores. Formas y grosor
 //   se atenuan si no se esta dibujando (tocarlas vuelve a dibujar); los
 //   colores sirven siempre (el nucleo pasa solo a rellenar al elegir uno);
-// - sobre la hoja, una ayuda corta segun la herramienta.
+// - sobre la hoja, una ayuda corta segun la herramienta;
+// - en la barra, un boton Volver (arriba a la izquierda) que cierra sin
+//   guardar, preguntando antes si el dibujo tiene cambios.
 // Solo se mueven elementos de lugar: el nucleo busca las herramientas
 // recorriendo los cuatro grupos por id (Paint.selectButton), asi que no
 // importa en cual quede cada una, y no se les agregan clases (Paint.getClass
@@ -18,6 +20,9 @@ import Paint from '../../src/painteditor/Paint.js';
 import Path from '../../src/painteditor/Path.js';
 import Camera from '../../src/painteditor/Camera.js';
 import ScratchAudio from '../../src/utils/ScratchAudio.js';
+import PaintUndo from '../../src/painteditor/PaintUndo.js';
+import PaintAction from '../../src/painteditor/PaintAction.js';
+import ScratchJr from '../../src/editor/ScratchJr.js';
 import css from './theme/paint.css';
 import {text} from './ui.js';
 
@@ -27,6 +32,9 @@ const HINTS = {
     scissors: 'hintScissors', camera: 'hintCamera'
 };
 let lastShape = 'path';
+// Paso de deshacer donde termino de cargar el dibujo: el nucleo registra la
+// carga con record(true) y cada cambio del chico con record()
+let loadedAt = 0;
 
 function label (key) {
     const el = document.createElement('div');
@@ -90,6 +98,97 @@ function drawButton () {
     return box;
 }
 
+// Cerrar sin guardar: lo mismo que hace Listo (Paint.backToProject) pero
+// sin el paso de guardar.
+function discard () {
+    Path.quitEditMode();
+    Camera.close();
+    PaintAction.clearDragGroup();
+    ScratchJr.unfocus();
+    Paint.close();
+    ScratchJr.onBackButtonCallback.pop();
+}
+
+// Para que el nucleo no tome los toques sobre nuestros elementos como el
+// comienzo de un trazo (escucha en window)
+function keepTouches (el) {
+    const stop = (e) => e.stopPropagation();
+    el.addEventListener('mousedown', stop);
+    el.addEventListener('touchstart', stop);
+}
+
+function askDiscard () {
+    const frame = document.getElementById('paintframe');
+    const back = document.createElement('div');
+    back.id = 'cjr-paintask';
+    keepTouches(back);
+    const box = document.createElement('div');
+    box.className = 'cjr-pdialog';
+    const icon = document.createElement('div');
+    icon.className = 'cjr-pdialog-icon';
+    const question = document.createElement('p');
+    question.textContent = text('discardAsk');
+    const row = document.createElement('div');
+    row.className = 'cjr-pdialog-buttons';
+    const keep = document.createElement('button');
+    keep.className = 'cjr-keep';
+    keep.textContent = text('keepDrawing');
+    const leave = document.createElement('button');
+    leave.className = 'cjr-leave';
+    leave.textContent = text('discardLeave');
+    row.appendChild(keep);
+    row.appendChild(leave);
+    box.appendChild(icon);
+    box.appendChild(question);
+    box.appendChild(row);
+    back.appendChild(box);
+    frame.appendChild(back);
+    const close = () => back.remove();
+    keep.onclick = () => {
+        ScratchAudio.sndFX('tap.wav');
+        close();
+    };
+    leave.onclick = () => {
+        ScratchAudio.sndFX('tap.wav');
+        close();
+        discard();
+    };
+    back.onclick = (e) => {
+        if (e.target === back) {
+            close();
+        }
+    };
+    keep.focus();
+}
+
+function goBack (e) {
+    if (e.touches && e.touches.length > 1) {
+        return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    if (Paint.saving || PaintAction.dragGroup.length > 0 || document.getElementById('cjr-paintask')) {
+        return;
+    }
+    ScratchAudio.sndFX('tap.wav');
+    // Si el dibujo cambio desde que se abrio (y no se deshizo), se pregunta
+    if (PaintUndo.index > loadedAt) {
+        askDiscard();
+    } else {
+        discard();
+    }
+}
+
+function backButton () {
+    const button = document.createElement('div');
+    button.id = 'cjr-back';
+    button.title = text('paintBack');
+    // Con ontouchstart el nucleo no toma el toque como inicio de un trazo
+    button.ontouchstart = goBack;
+    button.onmousedown = goBack;
+    return button;
+}
+
 function skin () {
     const options = document.getElementById('paintpalette');
     const shapes = document.getElementById('painttools');
@@ -136,6 +235,9 @@ function skin () {
     for (const icon of document.querySelectorAll('#paintframe .tool[key]')) {
         icon.title = text(icon.getAttribute('key'));
     }
+    const top = document.querySelector('#paintframe .paintop');
+    top.insertBefore(backButton(), top.firstChild);
+
     const done = document.getElementById('donecheck');
     done.setAttribute('data-label', text('paintDone'));
     done.title = text('paintDone');
@@ -171,6 +273,13 @@ if (window.scratchJrPage === 'editor') {
         layout.apply(Paint, arguments);
         skin();
         showMode('path');
+    };
+    const record = PaintUndo.record;
+    PaintUndo.record = function (loading) {
+        record.apply(PaintUndo, arguments);
+        if (loading) {
+            loadedAt = PaintUndo.index;
+        }
     };
     const selectButton = Paint.selectButton;
     Paint.selectButton = function (key) {

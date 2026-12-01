@@ -67,7 +67,9 @@ Object.assign(TEXT.es, {
     hintRotate: 'Toca una forma y arrástrala para girarla',
     hintStamper: 'Toca una forma para duplicarla',
     hintScissors: 'Toca una forma para quitarla',
-    hintCamera: 'Toca una forma para ponerle una foto'
+    hintCamera: 'Toca una forma para ponerle una foto',
+    paintBack: 'Volver', discardAsk: '¿Salir sin guardar los cambios del dibujo?', keepDrawing: 'Seguir dibujando',
+    discardLeave: 'Salir sin guardar'
 });
 Object.assign(TEXT.en, {
     paintShapes: 'Shapes', paintSize: 'Size', paintColors: 'Colors', paintDone: 'Done', undo: 'Undo',
@@ -79,7 +81,9 @@ Object.assign(TEXT.en, {
     hintRotate: 'Tap a shape and drag it to turn it',
     hintStamper: 'Tap a shape to duplicate it',
     hintScissors: 'Tap a shape to remove it',
-    hintCamera: 'Tap a shape to put a photo in it'
+    hintCamera: 'Tap a shape to put a photo in it',
+    paintBack: 'Back', discardAsk: 'Leave without saving your drawing?', keepDrawing: 'Keep drawing',
+    discardLeave: 'Leave without saving'
 });
 Object.assign(TEXT.pt, {saveShort: 'Guardar', sprites: 'Personagens', scenes: 'Cenas'});
 Object.assign(TEXT['pt-br'], {saveShort: 'Salvar', sprites: 'Personagens', scenes: 'Cenas'});
