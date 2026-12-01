@@ -36,7 +36,10 @@ html.cjr #paintframe :is(.undocircle, .paintdone, .tool, .pensizeholder, #cjr-dr
 /* ---------- Barra superior: Volver | nombre (centrado) | deshacer y rehacer, Listo ---------- */
 html.cjr #paintframe .paintop {
     top: 0; left: 0; width: 100%; height: var(--bar); box-sizing: border-box; z-index: 5;
-    display: flex; align-items: center; gap: calc(10 * var(--u)); padding: 0 var(--pad);
+    display: flex; align-items: center; gap: calc(10 * var(--u));
+    /* A los costados, alineada con los botones de las herramientas de abajo
+       (margen del panel + su borde + su relleno) */
+    padding: 0 calc(var(--pad) + 15 * var(--u));
     background: var(--azul); box-shadow: var(--sombra);
 }
 html.cjr #paintframe .paintundo {
@@ -51,6 +54,10 @@ html.cjr #paintframe .undocircle > div {
     width: 100%; height: 100%; background: url(assets/cjr/undo-white.svg) center / calc(22 * var(--u)) no-repeat !important;
 }
 html.cjr #paintframe .undocircle > div.redo { background-image: url(assets/cjr/redo-white.svg) !important; }
+/* El que se puede usar resalta: blanco con el icono azul */
+html.cjr #paintframe #paintundocontrols .undocircle:has(> .on) { --b: #7FB6D3; background: #fff; }
+html.cjr #paintframe .undocircle > div.undo.on { background-image: url(assets/cjr/undo-blue.svg) !important; }
+html.cjr #paintframe .undocircle > div.redo.on { background-image: url(assets/cjr/redo-blue.svg) !important; }
 /* El nombre, centrado en la barra sin importar lo que haya a los lados */
 html.cjr #paintframe .spriteform {
     position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin: auto;
@@ -78,7 +85,7 @@ html.cjr #paintframe .paintdone::before {
 html.cjr #paintframe .paintdone::after { content: attr(data-label); }
 /* Volver (cierra sin guardar), arriba a la izquierda */
 html.cjr #paintframe #cjr-back {
-    order: 0; flex: none; background: #1C7DB2 url(assets/cjr/back-white.svg) center / calc(24 * var(--u)) no-repeat;
+    --b: #B8322D; order: 0; flex: none; background: #E5534B url(assets/cjr/x-white.svg) center / calc(22 * var(--u)) no-repeat;
 }
 
 /* ---------- Zona de trabajo ---------- */
@@ -287,7 +294,7 @@ html.cjr #cjr-paintask .cjr-pdialog {
 }
 html.cjr #cjr-paintask .cjr-pdialog-icon {
     width: calc(56 * var(--u)); height: calc(56 * var(--u)); margin: 0 auto calc(10 * var(--u)); border-radius: 50%;
-    background: #FFEEDB url(assets/cjr/back-orange.svg) center / calc(28 * var(--u)) no-repeat;
+    background: #FDE7E6 url(assets/cjr/x-red.svg) center / calc(26 * var(--u)) no-repeat;
 }
 html.cjr #cjr-paintask p { margin: 0 0 calc(18 * var(--u)); font-weight: 700; font-size: calc(17 * var(--u)); line-height: 1.35; }
 html.cjr #cjr-paintask .cjr-pdialog-buttons { display: flex; gap: calc(10 * var(--u)); padding-top: calc(4 * var(--u)); }
