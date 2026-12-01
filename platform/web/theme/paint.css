@@ -24,12 +24,12 @@ html.cjr #paintframe {
 }
 
 /* Relieve comun: --b es el tono del borde y de la franja de abajo */
-html.cjr #paintframe :is(.undocircle, .paintdone, .tool, .pensizeholder) {
+html.cjr #paintframe :is(.undocircle, .paintdone, .tool, .pensizeholder, #cjr-draw) {
     position: relative; top: calc(-4 * var(--u)); box-sizing: border-box; cursor: pointer;
     border: calc(1 * var(--u)) solid var(--b); box-shadow: 0 calc(4 * var(--u)) 0 var(--b);
     transition: top 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
 }
-html.cjr #paintframe :is(.undocircle, .paintdone, .tool, .pensizeholder):active {
+html.cjr #paintframe :is(.undocircle, .paintdone, .tool, .pensizeholder, #cjr-draw):active {
     top: 0; box-shadow: 0 0 0 var(--b); transition-duration: 50ms;
 }
 
@@ -84,7 +84,7 @@ html.cjr #paintframe .innerpaint { top: var(--bar); width: 100%; height: calc(10
    apoyada sobre los puntos. Al hacer zoom la hoja puede ocupar el margen:
    la recorta la tarjeta. */
 html.cjr #paintframe .workspacebkg-container {
-    top: var(--pad); bottom: var(--pad); left: calc(var(--izq) + 2 * var(--pad)); right: calc(var(--der) + 2 * var(--pad));
+    top: var(--pad); bottom: var(--pad); left: calc(var(--der) + 2 * var(--pad)); right: calc(var(--izq) + 2 * var(--pad));
     width: auto; box-sizing: border-box; overflow: hidden;
     border: calc(3 * var(--u)) solid var(--celB); border-radius: calc(22 * var(--u)); box-shadow: var(--sombra);
     background: #fff radial-gradient(circle, rgba(9, 163, 211, .28) calc(1.3 * var(--u)), transparent calc(1.6 * var(--u)))
@@ -104,9 +104,9 @@ html.cjr #paintframe .side {
     border-radius: calc(22 * var(--u)); box-shadow: var(--sombra); overflow: visible;
 }
 
-/* Izquierda: Dibujar, Grosor y Colores */
+/* Derecha: las opciones de la herramienta (formas, grosor y colores) */
 html.cjr #paintframe .side.up {
-    left: var(--pad); right: auto; width: var(--izq); padding: calc(18 * var(--u)) calc(18 * var(--u)) 0;
+    left: auto; right: var(--pad); width: var(--izq); padding: calc(18 * var(--u)) calc(18 * var(--u)) 0;
     background: #fff; border: calc(3 * var(--u)) solid var(--celB); overflow-y: auto; scrollbar-width: thin;
 }
 html.cjr #paintframe #paintpalette { position: static; display: block; width: auto; height: auto; overflow: visible; }
@@ -141,8 +141,8 @@ html.cjr #paintframe .tool.rect { --i: url(assets/cjr/rect-blue.svg); }
 html.cjr #paintframe .tool.rect.on { --i: url(assets/cjr/rect-white.svg); }
 html.cjr #paintframe .tool.tri { --i: url(assets/cjr/tri-blue.svg); }
 html.cjr #paintframe .tool.tri.on { --i: url(assets/cjr/tri-white.svg); }
-html.cjr #paintframe .tool.select { --i: url(assets/cjr/select-blue.svg); }
-html.cjr #paintframe .tool.select.on { --i: url(assets/cjr/select-white.svg); }
+html.cjr #paintframe .tool.select { --i: url(assets/cjr/hand-blue.svg); }
+html.cjr #paintframe .tool.select.on { --i: url(assets/cjr/hand-white.svg); }
 html.cjr #paintframe .tool.paintbucket { --i: url(assets/cjr/bucket-blue.svg); }
 html.cjr #paintframe .tool.paintbucket.on { --i: url(assets/cjr/bucket-white.svg); }
 html.cjr #paintframe .tool.rotate { --i: url(assets/cjr/rotate-blue.svg); }
@@ -194,9 +194,9 @@ html.cjr #paintframe .splasharea.on {
     box-shadow: 0 0 0 calc(3 * var(--u)) #fff, 0 0 0 calc(6 * var(--u)) var(--naranja), 0 calc(7 * var(--u)) 0 #D57A0A;
 }
 
-/* Derecha: panel azul con botones blancos */
+/* Izquierda: las herramientas, panel azul con botones blancos */
 html.cjr #paintframe .side:not(.up) {
-    right: var(--pad); width: var(--der); padding: calc(18 * var(--u)) calc(12 * var(--u));
+    left: var(--pad); right: auto; width: var(--der); padding: calc(18 * var(--u)) calc(12 * var(--u));
     background: var(--azul); border: calc(3 * var(--u)) solid var(--azulOsc);
 }
 html.cjr #paintframe .paintpalette.short {
@@ -211,3 +211,36 @@ html.cjr #paintframe .paintpalette.short + .paintpalette.short:not(:empty) {
 html.cjr #paintframe .paintpalette.short .element { height: calc(54 * var(--u)); }
 html.cjr #paintframe .paintpalette.short .tool { --b: #7FB6D3; background-color: #fff; }
 html.cjr #paintframe .paintpalette.short .tool.on { --b: #D57A0A; background-color: var(--naranja); }
+
+/* Boton propio "Dibujar" (paint.js): primero de las herramientas, naranja
+   mientras se usa cualquiera de las formas */
+html.cjr #paintframe .cjr-drawbox { margin-bottom: calc(12 * var(--u)); }
+html.cjr #paintframe #cjr-draw {
+    --b: #7FB6D3; height: calc(54 * var(--u)); border-radius: calc(14 * var(--u));
+    background: #fff url(assets/cjr/pencil-blue.svg) center / calc(28 * var(--u)) no-repeat;
+}
+html.cjr #paintframe[data-cjr-mode="draw"] #cjr-draw {
+    --b: #D57A0A; background-color: var(--naranja); background-image: url(assets/cjr/pencil-white.svg);
+}
+
+/* Formas y grosor solo sirven para dibujar: con otra herramienta se ven
+   atenuados (tocarlos vuelve a dibujar). Los colores siguen igual. */
+html.cjr #paintframe :is(.cjr-drawonly, #painttools, #sizeSelector) { transition: opacity 150ms ease, filter 150ms ease; }
+html.cjr #paintframe:not([data-cjr-mode="draw"]) :is(.cjr-drawonly, #painttools, #sizeSelector) {
+    opacity: .38; filter: grayscale(1);
+}
+html.cjr #paintframe:not([data-cjr-mode="draw"]) :is(#painttools .tool, .pensizeholder) {
+    --b: var(--celB); background-color: var(--cel);
+}
+html.cjr #paintframe:not([data-cjr-mode="draw"]) .pensizeholder.on .line { background: var(--tinta) !important; }
+
+/* Ayuda segun la herramienta, arriba de la hoja (no recibe toques) */
+html.cjr #paintframe #cjr-hint {
+    position: absolute; top: calc(10 * var(--u)); left: 50%; z-index: 10; pointer-events: none;
+    max-width: 80%; box-sizing: border-box; padding: calc(7 * var(--u)) calc(16 * var(--u));
+    width: max-content; translate: -50% 0;
+    border-radius: calc(16 * var(--u)); background: var(--azul); color: #fff;
+    font-weight: 700; font-size: calc(14 * var(--u)); text-align: center;
+    box-shadow: 0 calc(3 * var(--u)) 0 #09557E;
+}
+html.cjr #paintframe #cjr-hint:empty { display: none; }

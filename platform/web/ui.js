@@ -58,14 +58,28 @@ Object.assign(TEXT.en, {
 });
 // Editor de pintura (platform/web/paint.js)
 Object.assign(TEXT.es, {
-    paintDraw: 'Dibujar', paintSize: 'Grosor', paintColors: 'Colores', paintDone: 'Listo', undo: 'Deshacer',
-    redo: 'Rehacer', path: 'Lápiz', ellipse: 'Círculo', rect: 'Rectángulo', tri: 'Triángulo', select: 'Mover',
-    paintbucket: 'Rellenar', rotate: 'Girar', stamper: 'Duplicar', scissors: 'Cortar', camera: 'Foto'
+    paintShapes: 'Formas', paintSize: 'Grosor', paintColors: 'Colores', paintDone: 'Listo', undo: 'Deshacer',
+    redo: 'Rehacer', draw: 'Dibujar', path: 'Lápiz', ellipse: 'Círculo', rect: 'Rectángulo', tri: 'Triángulo',
+    select: 'Mover', paintbucket: 'Rellenar', rotate: 'Girar', stamper: 'Duplicar', scissors: 'Cortar',
+    camera: 'Foto',
+    hintSelect: 'Toca una forma y arrástrala para moverla',
+    hintPaintbucket: 'Elige un color y toca una forma para pintarla',
+    hintRotate: 'Toca una forma y arrástrala para girarla',
+    hintStamper: 'Toca una forma para duplicarla',
+    hintScissors: 'Toca una forma para quitarla',
+    hintCamera: 'Toca una forma para ponerle una foto'
 });
 Object.assign(TEXT.en, {
-    paintDraw: 'Draw', paintSize: 'Size', paintColors: 'Colors', paintDone: 'Done', undo: 'Undo',
-    redo: 'Redo', path: 'Pencil', ellipse: 'Circle', rect: 'Rectangle', tri: 'Triangle', select: 'Move',
-    paintbucket: 'Fill', rotate: 'Rotate', stamper: 'Duplicate', scissors: 'Cut', camera: 'Photo'
+    paintShapes: 'Shapes', paintSize: 'Size', paintColors: 'Colors', paintDone: 'Done', undo: 'Undo',
+    redo: 'Redo', draw: 'Draw', path: 'Pencil', ellipse: 'Circle', rect: 'Rectangle', tri: 'Triangle',
+    select: 'Move', paintbucket: 'Fill', rotate: 'Rotate', stamper: 'Duplicate', scissors: 'Cut',
+    camera: 'Photo',
+    hintSelect: 'Tap a shape and drag it to move it',
+    hintPaintbucket: 'Pick a color and tap a shape to fill it',
+    hintRotate: 'Tap a shape and drag it to turn it',
+    hintStamper: 'Tap a shape to duplicate it',
+    hintScissors: 'Tap a shape to remove it',
+    hintCamera: 'Tap a shape to put a photo in it'
 });
 Object.assign(TEXT.pt, {saveShort: 'Guardar', sprites: 'Personagens', scenes: 'Cenas'});
 Object.assign(TEXT['pt-br'], {saveShort: 'Salvar', sprites: 'Personagens', scenes: 'Cenas'});
