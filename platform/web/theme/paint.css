@@ -29,6 +29,21 @@ html.cjr #paintframe :is(.undocircle, .paintdone, .tool, .pensizeholder, #cjr-dr
     border: calc(1 * var(--u)) solid var(--b); box-shadow: 0 calc(4 * var(--u)) 0 var(--b);
     transition: top 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
 }
+/* Con el cursor encima (como en Mis proyectos): baja hasta la mitad del
+   relieve y cambia un poco el color (--h). Al apretar se hunde del todo.
+   Solo con mouse: en pantallas tactiles el hover quedaria "pegado". */
+@media (hover: hover) {
+    html.cjr #paintframe :is(.tool, .pensizeholder, #cjr-draw):hover:not(:active) {
+        top: calc(-2 * var(--u)); box-shadow: 0 calc(2 * var(--u)) 0 var(--b); background-color: var(--h) !important;
+    }
+    /* Los de la barra estan levantados solo la mitad: bajan hasta su lugar */
+    html.cjr #paintframe :is(.paintdone, #cjr-back, .undocircle:not(:has(.off))):hover:not(:active):not([data-pressed]) {
+        top: 0; box-shadow: 0 calc(2 * var(--u)) 0 var(--b); background-color: var(--h) !important;
+    }
+    html.cjr #cjr-paintask button:hover:not(:active) {
+        top: calc(-2 * var(--u)); box-shadow: 0 calc(2 * var(--u)) 0 var(--b); background-color: var(--h);
+    }
+}
 html.cjr #paintframe :is(.undocircle, .paintdone, .tool, .pensizeholder, #cjr-draw, #cjr-back):is(:active, [data-pressed]) {
     top: 0; box-shadow: 0 0 0 var(--b); transition-duration: 50ms;
 }
@@ -46,7 +61,7 @@ html.cjr #paintframe .paintundo {
     order: 3; margin-left: auto !important; float: none; display: flex; gap: calc(10 * var(--u)); margin: 0; width: auto; height: auto;
 }
 html.cjr #paintframe :is(.undocircle, #cjr-back) {
-    --b: #09557E; top: calc(-2 * var(--u)); margin: 0; width: calc(44 * var(--u)); height: calc(40 * var(--u));
+    --b: #09557E; --h: #2788BD; top: calc(-2 * var(--u)); margin: 0; width: calc(44 * var(--u)); height: calc(40 * var(--u));
     border-radius: calc(12 * var(--u)); background: #1C7DB2;
 }
 html.cjr #paintframe .undocircle:has(.off) { opacity: .45; }
@@ -55,7 +70,7 @@ html.cjr #paintframe .undocircle > div {
 }
 html.cjr #paintframe .undocircle > div.redo { background-image: url(assets/cjr/redo-white.svg) !important; }
 /* El que se puede usar resalta: blanco con el icono azul */
-html.cjr #paintframe #paintundocontrols .undocircle:has(> .on) { --b: #5592BA; background: #fff; }
+html.cjr #paintframe #paintundocontrols .undocircle:has(> .on) { --b: #5592BA; --h: #E3F2FA; background: #fff; }
 html.cjr #paintframe .undocircle > div.undo.on { background-image: url(assets/cjr/undo-blue.svg) !important; }
 html.cjr #paintframe .undocircle > div.redo.on { background-image: url(assets/cjr/redo-blue.svg) !important; }
 /* El nombre, centrado en la barra sin importar lo que haya a los lados */
@@ -71,8 +86,8 @@ html.cjr #paintframe .spriteform input {
     -webkit-user-select: text; user-select: text;
 }
 html.cjr #paintframe .spriteform input:focus { box-shadow: 0 0 0 calc(3 * var(--u)) var(--celeste); }
-html.cjr #paintframe .paintdone {
-    --b: #D57A0A; order: 4; margin-left: calc(14 * var(--u)) !important; float: none; top: calc(-2 * var(--u)); display: flex; align-items: center;
+html.cjr #paintframe #donecheck.paintdone {
+    --b: #D57A0A; --h: #FF9F1A; order: 4; margin-left: calc(14 * var(--u)) !important; float: none; top: calc(-2 * var(--u)); display: flex; align-items: center;
     gap: calc(8 * var(--u)); margin: 0; width: auto; height: calc(42 * var(--u));
     /* Mas relleno a la derecha: el check trae aire propio a su izquierda */
     padding: 0 calc(21 * var(--u)) 0 calc(16 * var(--u));
@@ -87,7 +102,7 @@ html.cjr #paintframe .paintdone::before {
 html.cjr #paintframe .paintdone::after { content: attr(data-label); }
 /* Volver (cierra sin guardar), arriba a la izquierda */
 html.cjr #paintframe #cjr-back {
-    --b: #B8322D; order: 0; flex: none; width: calc(40 * var(--u)); background: #E5534B url(assets/cjr/x-white.svg) center / calc(22 * var(--u)) no-repeat;
+    --b: #B8322D; --h: #EC625A; order: 0; flex: none; width: calc(40 * var(--u)); background: #E5534B url(assets/cjr/x-white.svg) center / calc(22 * var(--u)) no-repeat;
 }
 
 /* ---------- Zona de trabajo ---------- */
@@ -144,10 +159,10 @@ html.cjr #paintframe .paintpalette .element {
     position: relative; margin: 0; padding: 0; width: auto; height: calc(56 * var(--u));
 }
 html.cjr #paintframe .tool {
-    --b: var(--celB); position: absolute; left: 0; width: 100%; height: 100%; border-radius: calc(14 * var(--u));
+    --b: var(--celB); --h: var(--celL); position: absolute; left: 0; width: 100%; height: 100%; border-radius: calc(14 * var(--u));
     background: var(--cel) var(--i) center / calc(28 * var(--u)) no-repeat;
 }
-html.cjr #paintframe .tool.on { --b: #D57A0A; background-color: var(--naranja); }
+html.cjr #paintframe .tool.on { --b: #D57A0A; --h: #FF9F1A; background-color: var(--naranja); }
 html.cjr #paintframe .tool.path { --i: url(assets/cjr/line-blue.svg); }
 html.cjr #paintframe .tool.path.on { --i: url(assets/cjr/line-white.svg); }
 html.cjr #paintframe .tool.ellipse { --i: url(assets/cjr/ellipse-blue.svg); }
@@ -172,10 +187,10 @@ html.cjr #paintframe .tool.camera.on { --i: url(assets/cjr/camera-white.svg); }
 /* Grosor: la linea siempre oscura (blanca en el elegido); el nucleo la
    pinta del color elegido, que podia no verse sobre el boton */
 html.cjr #paintframe .pensizeholder, html.cjr #paintframe .pensizeholder.off {
-    --b: var(--celB); display: flex; align-items: center; justify-content: center; margin: 0;
+    --b: var(--celB); --h: var(--celL); display: flex; align-items: center; justify-content: center; margin: 0;
     width: auto; height: calc(40 * var(--u)); border-radius: calc(11 * var(--u)); background: var(--cel);
 }
-html.cjr #paintframe .pensizeholder.on { --b: #D57A0A; background: var(--naranja); }
+html.cjr #paintframe .pensizeholder.on { --b: #D57A0A; --h: #FF9F1A; background: var(--naranja); }
 html.cjr #paintframe .pensizeholder .line {
     margin: 0; width: 62%; border-radius: calc(6 * var(--u)); background: var(--tinta) !important;
     box-shadow: none; -webkit-box-shadow: none;
@@ -224,18 +239,18 @@ html.cjr #paintframe .paintpalette.short + .paintpalette.short:not(:empty) {
     border-top: calc(2 * var(--u)) solid rgba(255, 255, 255, .22);
 }
 html.cjr #paintframe .paintpalette.short .element { height: calc(54 * var(--u)); }
-html.cjr #paintframe .paintpalette.short .tool { --b: #5592BA; background-color: #fff; }
-html.cjr #paintframe .paintpalette.short .tool.on { --b: #D57A0A; background-color: var(--naranja); }
+html.cjr #paintframe .paintpalette.short .tool { --b: #5592BA; --h: #E3F2FA; background-color: #fff; }
+html.cjr #paintframe .paintpalette.short .tool.on { --b: #D57A0A; --h: #FF9F1A; background-color: var(--naranja); }
 
 /* Boton propio "Dibujar" (paint.js): primero de las herramientas, naranja
    mientras se usa cualquiera de las formas */
 html.cjr #paintframe .cjr-drawbox { margin-bottom: calc(12 * var(--u)); }
 html.cjr #paintframe #cjr-draw {
-    --b: #5592BA; height: calc(54 * var(--u)); border-radius: calc(14 * var(--u));
+    --b: #5592BA; --h: #E3F2FA; height: calc(54 * var(--u)); border-radius: calc(14 * var(--u));
     background: #fff url(assets/cjr/pencil-blue.svg) center / calc(28 * var(--u)) no-repeat;
 }
 html.cjr #paintframe[data-cjr-mode="draw"] #cjr-draw {
-    --b: #D57A0A; background-color: var(--naranja); background-image: url(assets/cjr/pencil-white.svg);
+    --b: #D57A0A; --h: #FF9F1A; background-color: var(--naranja); background-image: url(assets/cjr/pencil-white.svg);
 }
 
 /* Formas y grosor solo sirven para dibujar: con otra herramienta se ven
@@ -245,7 +260,7 @@ html.cjr #paintframe:not([data-cjr-mode="draw"]) :is(.cjr-drawonly, #painttools,
     opacity: .38; filter: grayscale(1);
 }
 html.cjr #paintframe:not([data-cjr-mode="draw"]) :is(#painttools .tool, .pensizeholder) {
-    --b: var(--celB); background-color: var(--cel);
+    --b: var(--celB); --h: var(--celL); background-color: var(--cel);
 }
 html.cjr #paintframe:not([data-cjr-mode="draw"]) .pensizeholder.on .line { background: var(--tinta) !important; }
 
@@ -310,5 +325,5 @@ html.cjr #cjr-paintask button {
 html.cjr #cjr-paintask button:active { top: 0; box-shadow: 0 0 0 var(--b); transition-duration: 50ms; }
 html.cjr #cjr-paintask button:focus { outline: none; }
 html.cjr #cjr-paintask button:focus-visible { outline: calc(3 * var(--u)) solid var(--celeste); outline-offset: calc(2 * var(--u)); }
-html.cjr #cjr-paintask .cjr-keep { background: var(--cel); color: var(--azul); }
-html.cjr #cjr-paintask .cjr-leave { --b: #B8322D; background: #E5534B; color: #fff; }
+html.cjr #cjr-paintask .cjr-keep { --h: var(--celL); background: var(--cel); color: var(--azul); }
+html.cjr #cjr-paintask .cjr-leave { --b: #B8322D; --h: #EC625A; background: #E5534B; color: #fff; }
