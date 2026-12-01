@@ -23,6 +23,7 @@ import ScratchAudio from '../../src/utils/ScratchAudio.js';
 import PaintUndo from '../../src/painteditor/PaintUndo.js';
 import PaintAction from '../../src/painteditor/PaintAction.js';
 import ScratchJr from '../../src/editor/ScratchJr.js';
+import Ghost from '../../src/painteditor/Ghost.js';
 import css from './theme/paint.css';
 import {text} from './ui.js';
 
@@ -308,7 +309,53 @@ function confirmNameOnOutsideTouch (e) {
     }
 }
 
+// Balde: el nucleo busca que se toco en una mascara donde cada figura esta
+// pintada como se ve, asi que un trazo a mano que no se cerro (sin relleno)
+// solo existe como linea, y tocar adentro no pintaba nada (habia que tocar
+// la linea). Si con el balde se toca adentro del contorno de un trazo
+// abierto, se le pasa ese trazo al nucleo como si se hubiera tocado su linea
+// (lo rellena igual que antes). Se mira de arriba hacia abajo: si arriba
+// hay otra figura en ese punto, gana esa.
+function isOpenStroke (el) {
+    const fill = el.getAttribute('fill');
+    return el.tagName === 'path' && (fill === null || fill === 'none') && el.getAttribute('fixed') !== 'yes';
+}
+
+function fillInsideOpenStrokes () {
+    const findTarget = Ghost.findTarget;
+    Ghost.findTarget = function (evt) {
+        const hit = findTarget.apply(Ghost, arguments);
+        const layer = document.getElementById('layer1');
+        if (Paint.mode !== 'paintbucket' || !evt || !layer) {
+            return hit;
+        }
+        const touch = (evt.touches && evt.touches[0]) || (evt.changedTouches && evt.changedTouches[0]) || evt;
+        if (touch.clientX === undefined) {
+            return hit;
+        }
+        const shapes = Array.from(layer.querySelectorAll('path, ellipse, rect, polygon, circle')).reverse();
+        for (const shape of shapes) {
+            if (hit && (shape === hit || hit.contains(shape))) {
+                return hit;
+            }
+            if (!isOpenStroke(shape) || typeof shape.isPointInFill !== 'function') {
+                continue;
+            }
+            const screen = shape.getScreenCTM();
+            if (!screen) {
+                continue;
+            }
+            const point = new DOMPoint(touch.clientX, touch.clientY).matrixTransform(screen.inverse());
+            if (shape.isPointInFill(point)) {
+                return shape;
+            }
+        }
+        return hit;
+    };
+}
+
 if (window.scratchJrPage === 'editor') {
+    fillInsideOpenStrokes();
     window.addEventListener('mousedown', confirmNameOnOutsideTouch, true);
     window.addEventListener('touchstart', confirmNameOnOutsideTouch, true);
     const style = document.createElement('style');

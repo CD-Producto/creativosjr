@@ -329,28 +329,28 @@ html.cjr #cjr-paintask .cjr-keep { --h: var(--celL); background: var(--cel); col
 html.cjr #cjr-paintask .cjr-leave { --b: #B8322D; --h: #EC625A; background: #E5534B; color: #fff; }
 
 /* Cursor sobre la hoja segun la herramienta (data-cjr-mode, paint.js).
-   Los propios salen de scripts/iconos.mjs (cursor-*.svg, 32x32); los
+   Los propios salen de scripts/iconos.mjs (cursor-*.svg, 40x40); los
    numeros son su punto activo: la punta del lapiz, la gota del balde, el
    cruce de la tijera, el centro de girar, de la camara y de la mano, y la
    esquina de las hojas de duplicar. */
 html.cjr #paintframe[data-cjr-mode="draw"] :is(.workspacebkg-container, .workspacebkg-container *) {
-    cursor: url(assets/cjr/cursor-pencil.svg) 7 25, crosshair !important;
+    cursor: url(assets/cjr/cursor-pencil.svg) 9 31, crosshair !important;
 }
 html.cjr #paintframe[data-cjr-mode="paintbucket"] :is(.workspacebkg-container, .workspacebkg-container *) {
-    cursor: url(assets/cjr/cursor-bucket.svg) 23 23, pointer !important;
+    cursor: url(assets/cjr/cursor-bucket.svg) 31 31, pointer !important;
 }
 html.cjr #paintframe[data-cjr-mode="select"] :is(.workspacebkg-container, .workspacebkg-container *) {
-    cursor: url(assets/cjr/cursor-hand.svg) 17 18, grab !important;
+    cursor: url(assets/cjr/cursor-hand.svg) 21 23, grab !important;
 }
 html.cjr #paintframe[data-cjr-mode="rotate"] :is(.workspacebkg-container, .workspacebkg-container *) {
-    cursor: url(assets/cjr/cursor-rotate.svg) 16 16, pointer !important;
+    cursor: url(assets/cjr/cursor-rotate.svg) 20 20, pointer !important;
 }
 html.cjr #paintframe[data-cjr-mode="stamper"] :is(.workspacebkg-container, .workspacebkg-container *) {
-    cursor: url(assets/cjr/cursor-copy.svg) 7 7, copy !important;
+    cursor: url(assets/cjr/cursor-copy.svg) 9 9, copy !important;
 }
 html.cjr #paintframe[data-cjr-mode="scissors"] :is(.workspacebkg-container, .workspacebkg-container *) {
-    cursor: url(assets/cjr/cursor-scissors.svg) 15 16, pointer !important;
+    cursor: url(assets/cjr/cursor-scissors.svg) 21 20, pointer !important;
 }
 html.cjr #paintframe[data-cjr-mode="camera"] :is(.workspacebkg-container, .workspacebkg-container *) {
-    cursor: url(assets/cjr/cursor-camera.svg) 16 17, pointer !important;
+    cursor: url(assets/cjr/cursor-camera.svg) 20 21, pointer !important;
 }
