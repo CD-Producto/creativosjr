@@ -321,6 +321,59 @@ function isOpenStroke (el) {
     return el.tagName === 'path' && (fill === null || fill === 'none') && el.getAttribute('fixed') !== 'yes';
 }
 
+function pointOf (evt) {
+    const touch = (evt.touches && evt.touches[0]) || (evt.changedTouches && evt.changedTouches[0]) || evt;
+    return touch && touch.clientX !== undefined ? touch : null;
+}
+
+function shapesFromTop (layer) {
+    return Array.from(layer.querySelectorAll('path, ellipse, rect, polygon, circle')).reverse();
+}
+
+function localPoint (shape, touch) {
+    const screen = shape.getScreenCTM();
+    return screen ? new DOMPoint(touch.clientX, touch.clientY).matrixTransform(screen.inverse()) : null;
+}
+
+function hasStroke (shape) {
+    const stroke = shape.getAttribute('stroke');
+    return stroke && stroke !== 'none' && Number(shape.getAttribute('stroke-width')) > 0 &&
+        shape.getAttribute('fixed') !== 'yes';
+}
+
+// Balde sobre el borde: el nucleo siempre pinta el relleno (el borde se
+// cambiaba tocando la figura con el lapiz). Si lo primero que hay en el
+// punto tocado, de arriba hacia abajo, es el borde de una figura, se pinta
+// ese borde; si es el relleno de una figura, sigue el nucleo.
+function paintStrokes () {
+    const paintRegion = PaintAction.paintRegion;
+    PaintAction.paintRegion = function (evt) {
+        const layer = document.getElementById('layer1');
+        const touch = evt && pointOf(evt);
+        if (layer && touch) {
+            for (const shape of shapesFromTop(layer)) {
+                const point = localPoint(shape, touch);
+                if (!point || typeof shape.isPointInStroke !== 'function') {
+                    continue;
+                }
+                if (hasStroke(shape) && shape.isPointInStroke(point)) {
+                    ScratchAudio.sndFX('splash.wav');
+                    shape.setAttribute('stroke', Paint.fillcolor);
+                    PaintUndo.record();
+                    return;
+                }
+                // El relleno de una figura (o el interior de un trazo abierto,
+                // que se va a rellenar) tapa lo que hay debajo: sigue el nucleo
+                const fill = shape.getAttribute('fill');
+                if ((isOpenStroke(shape) || (fill !== null && fill !== 'none')) && shape.isPointInFill(point)) {
+                    break;
+                }
+            }
+        }
+        paintRegion.apply(PaintAction, arguments);
+    };
+}
+
 function fillInsideOpenStrokes () {
     const findTarget = Ghost.findTarget;
     Ghost.findTarget = function (evt) {
@@ -329,24 +382,19 @@ function fillInsideOpenStrokes () {
         if (Paint.mode !== 'paintbucket' || !evt || !layer) {
             return hit;
         }
-        const touch = (evt.touches && evt.touches[0]) || (evt.changedTouches && evt.changedTouches[0]) || evt;
-        if (touch.clientX === undefined) {
+        const touch = pointOf(evt);
+        if (!touch) {
             return hit;
         }
-        const shapes = Array.from(layer.querySelectorAll('path, ellipse, rect, polygon, circle')).reverse();
-        for (const shape of shapes) {
+        for (const shape of shapesFromTop(layer)) {
             if (hit && (shape === hit || hit.contains(shape))) {
                 return hit;
             }
             if (!isOpenStroke(shape) || typeof shape.isPointInFill !== 'function') {
                 continue;
             }
-            const screen = shape.getScreenCTM();
-            if (!screen) {
-                continue;
-            }
-            const point = new DOMPoint(touch.clientX, touch.clientY).matrixTransform(screen.inverse());
-            if (shape.isPointInFill(point)) {
+            const point = localPoint(shape, touch);
+            if (point && shape.isPointInFill(point)) {
                 return shape;
             }
         }
@@ -356,6 +404,7 @@ function fillInsideOpenStrokes () {
 
 if (window.scratchJrPage === 'editor') {
     fillInsideOpenStrokes();
+    paintStrokes();
     window.addEventListener('mousedown', confirmNameOnOutsideTouch, true);
     window.addEventListener('touchstart', confirmNameOnOutsideTouch, true);
     const style = document.createElement('style');

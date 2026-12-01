@@ -44,7 +44,9 @@ const P = {
     hand: 'M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 5.5v-2a1.5 1.5 0 0 1 3 0V12M14 5.5a1.5 1.5 0 0 1 3 0V12' +
         'M17 7.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2 .208a6 6 0 0 1-5.012-2.7L7 19c-.312-.479-1.407-2.388' +
         '-3.286-5.728a1.5 1.5 0 0 1 .536-2.022 1.867 1.867 0 0 1 2.28.28L8 13',
-    bucket: 'M5 11l6.5-6.5 7 7L12 18zM5 11h13.5M19.5 15c0 1.4 1 2.3 1 3.3a1 1 0 0 1-2 0c0-1 1-1.9 1-3.3z',
+    // Balde inclinado: cuerpo, borde grueso arriba, manija y la gota a la derecha (la punta que pinta)
+    bucket: 'M7.6 5.65 3.1 13.45 11.9 18.5 16.4 10.7M6.5 5 7.15 3.87 18.15 10.22 17.5 11.35zM9.75 12.05 3.25 8.3' +
+        'M20.5 13.5c0 1.5 1.5 2.4 1.5 3.7a1.5 1.5 0 0 1-3 0c0-1.3 1.5-2.2 1.5-3.7z',
     gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8'
 };
 
@@ -72,11 +74,19 @@ const CURSORS = {
     // Duplicar: las dos hojas con un "+" en la de adelante
     copy: P.copy + 'M13.5 11v5M11 13.5h5'
 };
+// Interior blanco de cada cursor (por defecto, el mismo dibujo relleno)
+const CURSOR_FILL = {
+    rotate: 'M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14z',
+    copy: 'M5 5h11v11H5zM8 8h11v11H8z'
+};
 for (const [name, d] of Object.entries(CURSORS)) {
-    const line = (color, width, extra = '') => `<path d="${d}" fill="none" stroke="${color}" ` +
-        `stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"${extra}/>`;
+    const line = (color, width) => `<path d="${d}" fill="none" stroke="${color}" ` +
+        `stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    // Contorno e interior en blanco al 80 % (en un grupo, para que donde se
+    // superponen no se vea mas opaco)
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="-1 -1 26 26">' +
-        line('#FFFFFF', 4.4, ' stroke-opacity=".55"') + line('#006BA2', 2.4) + '</svg>\n';
+        `<g opacity=".8"><path d="${CURSOR_FILL[name] || d}" fill="#FFFFFF"/>${line('#FFFFFF', 4.4)}</g>` +
+        line('#006BA2', 2.4) + '</svg>\n';
     fs.writeFileSync(path.join(out, `cursor-${name}.svg`), svg);
 }
 console.log('iconos generados en', out);

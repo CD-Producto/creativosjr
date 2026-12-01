@@ -337,7 +337,7 @@ html.cjr #paintframe[data-cjr-mode="draw"] :is(.workspacebkg-container, .workspa
     cursor: url(assets/cjr/cursor-pencil.svg) 9 31, crosshair !important;
 }
 html.cjr #paintframe[data-cjr-mode="paintbucket"] :is(.workspacebkg-container, .workspacebkg-container *) {
-    cursor: url(assets/cjr/cursor-bucket.svg) 31 31, pointer !important;
+    cursor: url(assets/cjr/cursor-bucket.svg) 33 30, pointer !important;
 }
 html.cjr #paintframe[data-cjr-mode="select"] :is(.workspacebkg-container, .workspacebkg-container *) {
     cursor: url(assets/cjr/cursor-hand.svg) 21 23, grab !important;
