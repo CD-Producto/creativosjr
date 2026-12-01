@@ -305,21 +305,26 @@ html.cjr #cjr-paintask {
     background: rgba(0, 40, 70, .30); -webkit-backdrop-filter: blur(calc(5 * var(--u))); backdrop-filter: blur(calc(5 * var(--u)));
 }
 html.cjr #cjr-paintask .cjr-pdialog {
-    width: min(90vw, calc(400 * var(--u))); box-sizing: border-box; padding: calc(24 * var(--u));
+    width: min(92vw, calc(500 * var(--u))); box-sizing: border-box; padding: calc(26 * var(--u)) calc(28 * var(--u));
     border-radius: calc(22 * var(--u)); background: #fff; text-align: center; color: var(--tinta);
     box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(0, 40, 70, .25);
 }
 html.cjr #cjr-paintask .cjr-pdialog-icon {
-    width: calc(56 * var(--u)); height: calc(56 * var(--u)); margin: 0 auto calc(10 * var(--u)); border-radius: 50%;
+    width: calc(56 * var(--u)); height: calc(56 * var(--u)); margin: 0 auto calc(16 * var(--u)); border-radius: 50%;
+    box-sizing: border-box; border: calc(1.5 * var(--u)) solid #F2A09A;
     background: #FDE7E6 url(assets/cjr/x-red.svg) center / calc(26 * var(--u)) no-repeat;
 }
-html.cjr #cjr-paintask p { margin: 0 0 calc(18 * var(--u)); font-weight: 700; font-size: calc(17 * var(--u)); line-height: 1.35; }
+/* En mayusculas, como el resto de los textos para los chicos */
+html.cjr #cjr-paintask p {
+    margin: 0 0 calc(24 * var(--u)); font-weight: 700; font-size: calc(16 * var(--u)); line-height: 1.35;
+    text-transform: uppercase; letter-spacing: .02em;
+}
 html.cjr #cjr-paintask .cjr-pdialog-buttons { display: flex; gap: calc(10 * var(--u)); padding-top: calc(4 * var(--u)); }
 html.cjr #cjr-paintask button {
     --b: var(--celB); flex: 1; position: relative; top: calc(-4 * var(--u)); min-height: calc(44 * var(--u));
     padding: calc(6 * var(--u)) calc(10 * var(--u)); cursor: pointer;
     border: calc(1 * var(--u)) solid var(--b); border-radius: calc(12 * var(--u)); box-shadow: 0 calc(4 * var(--u)) 0 var(--b);
-    font: 700 calc(15 * var(--u)) Montserrat, Roboto, sans-serif;
+    font: 600 calc(13 * var(--u)) Montserrat, Roboto, sans-serif; text-transform: uppercase; letter-spacing: .03em;
     transition: top 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
 }
 html.cjr #cjr-paintask button:active { top: 0; box-shadow: 0 0 0 var(--b); transition-duration: 50ms; }

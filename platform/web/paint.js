@@ -159,7 +159,6 @@ function askDiscard () {
             close();
         }
     };
-    keep.focus();
 }
 
 // Botones que actuan al soltar (como el resto de la app) y mientras se
