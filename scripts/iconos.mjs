@@ -82,10 +82,10 @@ const CURSOR_FILL = {
 for (const [name, d] of Object.entries(CURSORS)) {
     const line = (color, width) => `<path d="${d}" fill="none" stroke="${color}" ` +
         `stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
-    // Contorno e interior en blanco al 80 % (en un grupo, para que donde se
-    // superponen no se vea mas opaco)
+    // Contorno e interior en blanco opaco: Windows oscurece las partes
+    // semitransparentes de un cursor (un blanco al 80 % se ve gris)
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="-1 -1 26 26">' +
-        `<g opacity=".8"><path d="${CURSOR_FILL[name] || d}" fill="#FFFFFF"/>${line('#FFFFFF', 4.4)}</g>` +
+        `<g><path d="${CURSOR_FILL[name] || d}" fill="#FFFFFF"/>${line('#FFFFFF', 4.4)}</g>` +
         line('#006BA2', 2.4) + '</svg>\n';
     fs.writeFileSync(path.join(out, `cursor-${name}.svg`), svg);
 }
