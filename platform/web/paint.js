@@ -297,7 +297,20 @@ function fitToWindow () {
     Paint.scaleToFit();
 }
 
+// Nombre del dibujo: el nucleo anula el clic sobre la hoja (preventDefault),
+// asi que el campo no perdia el foco al tocar fuera y solo se confirmaba con
+// Enter. Antes que el nucleo, si el campo esta activo y se toca otra cosa,
+// se suelta (eso confirma el nombre, igual que Enter).
+function confirmNameOnOutsideTouch (e) {
+    const field = document.activeElement;
+    if (field && field.tagName === 'INPUT' && field.closest('#paintframe') && e.target !== field) {
+        field.blur();
+    }
+}
+
 if (window.scratchJrPage === 'editor') {
+    window.addEventListener('mousedown', confirmNameOnOutsideTouch, true);
+    window.addEventListener('touchstart', confirmNameOnOutsideTouch, true);
     const style = document.createElement('style');
     style.textContent = css;
     document.head.appendChild(style);

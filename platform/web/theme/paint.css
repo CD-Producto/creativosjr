@@ -55,7 +55,7 @@ html.cjr #paintframe .undocircle > div {
 }
 html.cjr #paintframe .undocircle > div.redo { background-image: url(assets/cjr/redo-white.svg) !important; }
 /* El que se puede usar resalta: blanco con el icono azul */
-html.cjr #paintframe #paintundocontrols .undocircle:has(> .on) { --b: #7FB6D3; background: #fff; }
+html.cjr #paintframe #paintundocontrols .undocircle:has(> .on) { --b: #5592BA; background: #fff; }
 html.cjr #paintframe .undocircle > div.undo.on { background-image: url(assets/cjr/undo-blue.svg) !important; }
 html.cjr #paintframe .undocircle > div.redo.on { background-image: url(assets/cjr/redo-blue.svg) !important; }
 /* El nombre, centrado en la barra sin importar lo que haya a los lados */
@@ -224,14 +224,14 @@ html.cjr #paintframe .paintpalette.short + .paintpalette.short:not(:empty) {
     border-top: calc(2 * var(--u)) solid rgba(255, 255, 255, .22);
 }
 html.cjr #paintframe .paintpalette.short .element { height: calc(54 * var(--u)); }
-html.cjr #paintframe .paintpalette.short .tool { --b: #7FB6D3; background-color: #fff; }
+html.cjr #paintframe .paintpalette.short .tool { --b: #5592BA; background-color: #fff; }
 html.cjr #paintframe .paintpalette.short .tool.on { --b: #D57A0A; background-color: var(--naranja); }
 
 /* Boton propio "Dibujar" (paint.js): primero de las herramientas, naranja
    mientras se usa cualquiera de las formas */
 html.cjr #paintframe .cjr-drawbox { margin-bottom: calc(12 * var(--u)); }
 html.cjr #paintframe #cjr-draw {
-    --b: #7FB6D3; height: calc(54 * var(--u)); border-radius: calc(14 * var(--u));
+    --b: #5592BA; height: calc(54 * var(--u)); border-radius: calc(14 * var(--u));
     background: #fff url(assets/cjr/pencil-blue.svg) center / calc(28 * var(--u)) no-repeat;
 }
 html.cjr #paintframe[data-cjr-mode="draw"] #cjr-draw {
