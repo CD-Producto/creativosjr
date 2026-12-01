@@ -63,14 +63,20 @@ for (const [name, d] of Object.entries(P)) {
         fs.writeFileSync(path.join(out, `${name}-${colorName}.svg`), svg);
     }
 }
-// Cursores del editor de pintura (cursor-<icono>.svg, 32x32): el icono en
-// azul con un borde blanco para que se vea sobre cualquier color. El punto
-// activo de cada uno esta en theme/paint.css.
-for (const name of ['pencil', 'bucket', 'rotate', 'scissors', 'camera']) {
-    const line = (color, width) => `<path d="${P[name]}" fill="none" stroke="${color}" stroke-width="${width}" ` +
-        'stroke-linecap="round" stroke-linejoin="round"/>';
+// Cursores del editor de pintura (cursor-<nombre>.svg, 32x32): el icono en
+// azul con un contorno blanco fino y algo transparente, para que se vea
+// sobre cualquier color sin parecer una calcomania. El punto activo de cada
+// uno esta en theme/paint.css.
+const CURSORS = {
+    pencil: P.pencil, bucket: P.bucket, rotate: P.rotate, scissors: P.scissors, camera: P.camera, hand: P.hand,
+    // Duplicar: las dos hojas con un "+" en la de adelante
+    copy: P.copy + 'M13.5 11v5M11 13.5h5'
+};
+for (const [name, d] of Object.entries(CURSORS)) {
+    const line = (color, width, extra = '') => `<path d="${d}" fill="none" stroke="${color}" ` +
+        `stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"${extra}/>`;
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="-1 -1 26 26">' +
-        line('#FFFFFF', 5.6) + line('#006BA2', 2.4) + '</svg>\n';
+        line('#FFFFFF', 4.4, ' stroke-opacity=".8"') + line('#006BA2', 2.4) + '</svg>\n';
     fs.writeFileSync(path.join(out, `cursor-${name}.svg`), svg);
 }
 console.log('iconos generados en', out);
