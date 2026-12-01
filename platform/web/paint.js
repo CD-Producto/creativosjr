@@ -55,6 +55,10 @@ function showMode (key) {
     const hint = document.getElementById('cjr-hint');
     if (hint) {
         hint.textContent = HINTS[key] ? text(HINTS[key]) : '';
+        // Volver a mostrarla desde el principio (aunque se repita la herramienta)
+        hint.classList.remove('show');
+        void hint.offsetWidth;
+        hint.classList.add('show');
     }
 }
 

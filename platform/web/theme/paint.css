@@ -235,12 +235,28 @@ html.cjr #paintframe:not([data-cjr-mode="draw"]) :is(#painttools .tool, .pensize
 html.cjr #paintframe:not([data-cjr-mode="draw"]) .pensizeholder.on .line { background: var(--tinta) !important; }
 
 /* Ayuda segun la herramienta, arriba de la hoja (no recibe toques) */
+/* Ayuda segun la herramienta, arriba de la hoja (no recibe toques). En
+   mayusculas: muchos chicos recien empiezan a leer y conocen solo esas.
+   Aparece con un fundido y un leve descenso, queda unos segundos y se va
+   (paint.js reinicia la animacion con la clase "show" en cada eleccion). */
 html.cjr #paintframe #cjr-hint {
     position: absolute; top: calc(10 * var(--u)); left: 50%; z-index: 10; pointer-events: none;
-    max-width: 80%; box-sizing: border-box; padding: calc(7 * var(--u)) calc(16 * var(--u));
-    width: max-content; translate: -50% 0;
-    border-radius: calc(16 * var(--u)); background: var(--azul); color: #fff;
-    font-weight: 700; font-size: calc(14 * var(--u)); text-align: center;
-    box-shadow: 0 calc(3 * var(--u)) 0 #09557E;
+    max-width: 80%; box-sizing: border-box; padding: calc(8 * var(--u)) calc(20 * var(--u));
+    width: max-content; translate: -50% 0; opacity: 0;
+    border-radius: calc(16 * var(--u)); background: #FD9326; color: #fff;
+    font-weight: 700; font-size: calc(13 * var(--u)); text-transform: uppercase; letter-spacing: .2px;
+    text-align: center; box-shadow: 0 calc(3 * var(--u)) 0 #D47920;
 }
 html.cjr #paintframe #cjr-hint:empty { display: none; }
+html.cjr #paintframe #cjr-hint.show { animation: cjr-hint 4.5s ease both; }
+@keyframes cjr-hint {
+    0% { opacity: 0; transform: translateY(calc(-10 * var(--u))) scale(.94); }
+    8% { opacity: 1; transform: translateY(calc(2 * var(--u))) scale(1.02); }
+    13% { transform: none; }
+    86% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: translateY(calc(-6 * var(--u))); }
+}
+@media (prefers-reduced-motion: reduce) {
+    html.cjr #paintframe #cjr-hint.show { animation-name: cjr-hint-quieto; }
+    @keyframes cjr-hint-quieto { 0%, 100% { opacity: 0; } 8%, 86% { opacity: 1; } }
+}
