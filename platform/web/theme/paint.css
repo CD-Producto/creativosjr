@@ -18,6 +18,9 @@ html.cjr #paintframe {
     --pad: calc(14 * var(--u)); --bar: calc(62 * var(--u));
     --izq: calc(322 * var(--u)); --der: calc(86 * var(--u));
     background: var(--fondo); font-family: Montserrat, Roboto, sans-serif; color: var(--tinta);
+    /* Ocupa siempre la ventana (el nucleo fija el tamano en pixeles al
+       cargar); al cambiarla, paint.js recalcula --u */
+    width: 100vw; height: 100vh; min-height: 0;
 }
 
 /* Relieve comun: --b es el tono del borde y de la franja de abajo */

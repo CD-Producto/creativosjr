@@ -65,6 +65,21 @@ function skin () {
     }
 }
 
+// La ventana cambio de tamano (o de zoom) con el editor de pintura abierto.
+// resize.js no recarga en ese momento para no cortar el dibujo (recarga al
+// cerrarlo), asi que el editor de pintura se reacomoda solo: recalcula su
+// propia --u (la misma cuenta que scaleMultiplier) y la hoja vuelve a
+// encajar en el lugar nuevo con la funcion del nucleo.
+function fitToWindow () {
+    const frame = document.getElementById('paintframe');
+    if (!frame || !/\bappear\b/.test(frame.className)) {
+        return;
+    }
+    const scale = Math.min(window.innerHeight, window.innerWidth * 768 / 1024) / 768;
+    frame.style.setProperty('--u', scale + 'px');
+    Paint.scaleToFit();
+}
+
 if (window.scratchJrPage === 'editor') {
     const style = document.createElement('style');
     style.textContent = css;
@@ -74,4 +89,9 @@ if (window.scratchJrPage === 'editor') {
         layout.apply(Paint, arguments);
         skin();
     };
+    let timer = null;
+    window.addEventListener('resize', () => {
+        clearTimeout(timer);
+        timer = setTimeout(fitToWindow, 150);
+    });
 }
