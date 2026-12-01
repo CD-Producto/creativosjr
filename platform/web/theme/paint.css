@@ -327,3 +327,32 @@ html.cjr #cjr-paintask button:focus { outline: none; }
 html.cjr #cjr-paintask button:focus-visible { outline: calc(3 * var(--u)) solid var(--celeste); outline-offset: calc(2 * var(--u)); }
 html.cjr #cjr-paintask .cjr-keep { --h: var(--celL); background: var(--cel); color: var(--azul); }
 html.cjr #cjr-paintask .cjr-leave { --b: #B8322D; --h: #EC625A; background: #E5534B; color: #fff; }
+
+/* Cursor sobre la hoja segun la herramienta (data-cjr-mode, paint.js).
+   Los propios salen de scripts/iconos.mjs (cursor-*.svg, 32x32); los
+   numeros son su punto activo: la punta del lapiz, la gota del balde, el
+   cruce de la tijera, el centro de girar y de la camara. Mover y duplicar
+   usan los cursores del sistema (mano y flecha con "+"). */
+html.cjr #paintframe[data-cjr-mode="draw"] :is(.workspacebkg-container, .workspacebkg-container *) {
+    cursor: url(assets/cjr/cursor-pencil.svg) 7 25, crosshair !important;
+}
+html.cjr #paintframe[data-cjr-mode="paintbucket"] :is(.workspacebkg-container, .workspacebkg-container *) {
+    cursor: url(assets/cjr/cursor-bucket.svg) 23 23, pointer !important;
+}
+html.cjr #paintframe[data-cjr-mode="select"] :is(.workspacebkg-container, .workspacebkg-container *) {
+    cursor: grab !important;
+}
+html.cjr #paintframe[data-cjr-mode="select"] .workspacebkg-container:active,
+html.cjr #paintframe[data-cjr-mode="select"] .workspacebkg-container :active { cursor: grabbing !important; }
+html.cjr #paintframe[data-cjr-mode="rotate"] :is(.workspacebkg-container, .workspacebkg-container *) {
+    cursor: url(assets/cjr/cursor-rotate.svg) 16 16, pointer !important;
+}
+html.cjr #paintframe[data-cjr-mode="stamper"] :is(.workspacebkg-container, .workspacebkg-container *) {
+    cursor: copy !important;
+}
+html.cjr #paintframe[data-cjr-mode="scissors"] :is(.workspacebkg-container, .workspacebkg-container *) {
+    cursor: url(assets/cjr/cursor-scissors.svg) 15 16, pointer !important;
+}
+html.cjr #paintframe[data-cjr-mode="camera"] :is(.workspacebkg-container, .workspacebkg-container *) {
+    cursor: url(assets/cjr/cursor-camera.svg) 16 17, pointer !important;
+}
